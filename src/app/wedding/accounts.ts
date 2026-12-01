@@ -18,6 +18,8 @@ export type WeddingAccount = {
   eventDays?: string[];
   /** Image filling the cover behind the monogram and names. */
   coverImage?: string;
+  /** Photo filling this wedding's card on the /wedding index, in place of the monogram. */
+  cardImage?: string;
 };
 
 export const Accounts = {
@@ -110,20 +112,20 @@ export const Accounts = {
     displayWedding: true,
     showUpload: true,
   },
-  "jasmin-byron": {
+  "jasmine-byron": {
     name: "Jasmin & Byron Azizi's Wedding",
-    slug: "jasmin-byron",
-    // shortcut: placeholder date and monogram; replace both, then set
-    // displayWedding (the index sort needs a real date).
+    slug: "jasmine-byron",
+    // shortcut: placeholder date and monogram; replace both once known.
     date: "Date to be announced",
     couple: "Jasmin & Byron",
-    logo: "/wedding/jasmin-byron.png",
+    logo: "/wedding/jasmine-byron.png",
     // The lace's plain centre as paper; its shadow brown taken deep enough
     // for 6.9:1 there and 4.7:1 over the darkest lace.
     textColor: "#4a3a2a",
     backgroundColor: "#dfcbb8",
-    coverImage: "/wedding/jasmin-byron-lace.jpg",
-    displayWedding: false,
+    coverImage: "/wedding/jasmine-byron-lace.jpg",
+    cardImage: "/wedding/jasmine-byron-card.jpg",
+    displayWedding: true,
     showUpload: false,
   },
 } satisfies Record<string, WeddingAccount>;
@@ -134,10 +136,11 @@ export const weddingSlugs = Object.keys(Accounts) as WeddingSlug[];
 
 /**
  * Dates are written for people ("March 23rd, 2025"), and the ordinal suffix
- * makes Date return NaN - which silently scrambles a sort.
+ * makes Date return NaN - which silently scrambles a sort. A date not yet
+ * set ("Date to be announced") is still to come, so it sorts newest.
  */
 const dateValue = (date: string) =>
-  new Date(date.replace(/(\d)(st|nd|rd|th)\b/, "$1")).getTime();
+  new Date(date.replace(/(\d)(st|nd|rd|th)\b/, "$1")).getTime() || Infinity;
 
 /** Weddings listed on the /wedding index, newest first. */
 export const displayedWeddings: WeddingAccount[] = Object.values(Accounts)
