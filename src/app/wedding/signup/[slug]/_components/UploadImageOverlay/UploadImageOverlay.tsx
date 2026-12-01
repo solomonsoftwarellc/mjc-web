@@ -2,10 +2,10 @@
 
 import React, { useEffect, useState } from "react";
 import type { WeddingAccount } from "~/app/wedding/accounts";
-import {
-  useUploadQueue,
-  type UploadItem,
-} from "./useUploadQueue";
+import { useUploadQueue, type UploadItem } from "./useUploadQueue";
+import { isShabbat } from "./shabbat";
+
+export { isShabbat, loadShabbatTimes } from "./shabbat";
 
 type UploadModalProps = {
   isOpen: boolean;
@@ -30,20 +30,14 @@ const ASKED_KEY = "uploaderNameAsked";
 /** The upload server rejects a blank name, so anonymous uploads carry this. */
 const ANONYMOUS_NAME = "Guest";
 
-/** Posting is paused over this Shabbat (New York time); the upload server enforces the same window. */
-const SHABBAT_START = Date.parse("2026-11-13T17:00:00-05:00");
-const SHABBAT_END = Date.parse("2026-11-14T18:00:00-05:00");
-
-export const isShabbat = () =>
-  Date.now() >= SHABBAT_START && Date.now() < SHABBAT_END;
-
 export const openPicker = (inputId: string) =>
   document.getElementById(inputId)?.click();
 
 const formatBytes = (bytes: number) => {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
-  if (bytes < 1024 * 1024 * 1024) return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+  if (bytes < 1024 * 1024 * 1024)
+    return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
   return `${(bytes / 1024 / 1024 / 1024).toFixed(2)} GB`;
 };
 
@@ -150,8 +144,15 @@ export default function UploadModal({
    */
   const [hasAnswered, setHasAnswered] = useState(false);
   const [isEditingName, setIsEditingName] = useState(false);
-  const { items, summary, addFiles, removeItem, clearCompleted, start, cancel } =
-    useUploadQueue(slug);
+  const {
+    items,
+    summary,
+    addFiles,
+    removeItem,
+    clearCompleted,
+    start,
+    cancel,
+  } = useUploadQueue(slug);
 
   useEffect(() => {
     const saved = localStorage.getItem(NAME_KEY);
@@ -299,7 +300,10 @@ export default function UploadModal({
                       couple to know who shared them.
                     </p>
                   )}
-                  <label htmlFor="uploader-name" className={`${label} block opacity-70`}>
+                  <label
+                    htmlFor="uploader-name"
+                    className={`${label} block opacity-70`}
+                  >
                     Your name (optional)
                   </label>
                   <input
@@ -390,11 +394,15 @@ export default function UploadModal({
                   <span>
                     {summary.done} of {summary.total} shared
                     {summary.failed > 0 && (
-                      <span className="text-red-700"> · {summary.failed} failed</span>
+                      <span className="text-red-700">
+                        {" "}
+                        · {summary.failed} failed
+                      </span>
                     )}
                   </span>
                   <span className="text-sm tabular-nums opacity-60">
-                    {formatBytes(summary.bytesSent)} / {formatBytes(summary.bytesTotal)}
+                    {formatBytes(summary.bytesSent)} /{" "}
+                    {formatBytes(summary.bytesTotal)}
                   </span>
                 </div>
 
@@ -408,7 +416,11 @@ export default function UploadModal({
                 <div className="mt-4 flex gap-3">
                   {allDone ? (
                     <>
-                      <button type="button" onClick={clearCompleted} className={button}>
+                      <button
+                        type="button"
+                        onClick={clearCompleted}
+                        className={button}
+                      >
                         Add more
                       </button>
                       <button
@@ -442,7 +454,9 @@ export default function UploadModal({
                           : () => void start(name.trim() || ANONYMOUS_NAME)
                       }
                       className={`${button} ${
-                        summary.isRunning ? "" : "bg-[var(--ink)] text-[color:var(--paper)]"
+                        summary.isRunning
+                          ? ""
+                          : "bg-[var(--ink)] text-[color:var(--paper)]"
                       }`}
                     >
                       {summary.isRunning
