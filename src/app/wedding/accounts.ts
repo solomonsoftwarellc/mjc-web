@@ -16,12 +16,10 @@ export type WeddingAccount = {
   dateLabel?: string;
   /** ISO dates (YYYY-MM-DD) of each day of the celebration, for the day tabs. */
   eventDays?: string[];
-  /** Image filling the cover behind the monogram and names. */
+  /** Seamless tile behind the cover (mirrored so its edges meet), drawn at 2x. */
   coverImage?: string;
   /** Photo filling this wedding's card on the /wedding index, in place of the monogram. */
   cardImage?: string;
-  /** Photo shown whole on the cover, in place of the monogram. */
-  coverPhoto?: string;
 };
 
 export const Accounts = {
@@ -122,7 +120,7 @@ export const Accounts = {
     dateLabel: "December 10 - 12, 2026",
     eventDays: ["2026-12-10", "2026-12-11", "2026-12-12"],
     couple: "Jasmin & Byron",
-    // shortcut: placeholder monogram, only seen in link previews; swap in theirs.
+    // shortcut: placeholder monogram; swap in theirs when it arrives.
     logo: "/wedding/jasmine-byron.png",
     // The lace's plain centre as paper; its shadow brown taken deep enough
     // for 6.9:1 there and 4.7:1 over the darkest lace.
@@ -130,7 +128,6 @@ export const Accounts = {
     backgroundColor: "#dfcbb8",
     coverImage: "/wedding/jasmine-byron-lace.jpg",
     cardImage: "/wedding/jasmine-byron-photo.jpg",
-    coverPhoto: "/wedding/jasmine-byron-photo.jpg",
     displayWedding: true,
     showUpload: false,
   },

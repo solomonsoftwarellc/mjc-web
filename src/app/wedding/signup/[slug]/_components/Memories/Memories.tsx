@@ -350,10 +350,12 @@ export default function Memories({
     >
       {/* The front door */}
       <div
-        className="bg-cover bg-center"
+        className="bg-center"
         style={
           account.coverImage
-            ? { backgroundImage: `url(${account.coverImage})` }
+            ? // Tiled at half its pixel size so it stays sharp on 2x screens
+              // instead of being stretched to cover the screen.
+              { backgroundImage: `image-set(url(${account.coverImage}) 2x)` }
             : undefined
         }
       >
@@ -362,24 +364,14 @@ export default function Memories({
             account.showUpload ? "pb-48" : "pb-12"
           }`}
         >
-          {account.coverPhoto ? (
-            // The whole photo, uncropped, at its own resolution - no resampling.
+          {account.logo && (
+            // Monograms come in every shape, so they are sized by height.
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={account.coverPhoto}
-              alt={account.couple}
-              className="max-h-[52svh] w-auto max-w-full rounded-sm shadow-[0_18px_40px_-20px_rgba(60,40,20,0.55)]"
+              src={account.logo}
+              alt=""
+              className="h-[7.5rem] w-auto max-w-[80%] object-contain"
             />
-          ) : (
-            account.logo && (
-              // Monograms come in every shape, so they are sized by height.
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={account.logo}
-                alt=""
-                className="h-[7.5rem] w-auto max-w-[80%] object-contain"
-              />
-            )
           )}
           <p className={`${label} mt-7 opacity-60`}>The wedding of</p>
           <h1 className="mt-3 text-6xl leading-[1.1]" style={script}>
