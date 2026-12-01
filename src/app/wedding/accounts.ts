@@ -122,10 +122,9 @@ export const Accounts = {
     couple: "Jasmin & Byron",
     // shortcut: placeholder monogram; swap in theirs when it arrives.
     logo: "/wedding/jasmine-byron.png",
-    // The lace's plain centre as paper; its shadow brown taken deep enough
-    // for 6.9:1 there and 4.7:1 over the darkest lace.
+    // Cream card paper on the lace, inked in the lace's shadow brown: 9.6:1.
     textColor: "#4a3a2a",
-    backgroundColor: "#dfcbb8",
+    backgroundColor: "#f7f0e6",
     coverImage: "/wedding/jasmine-byron-lace.jpg",
     cardImage: "/wedding/jasmine-byron-photo.jpg",
     displayWedding: true,

@@ -350,7 +350,7 @@ export default function Memories({
     >
       {/* The front door */}
       <div
-        className="bg-center"
+        className={`bg-center ${account.coverImage ? "px-4 py-6 sm:py-10" : ""}`}
         style={
           account.coverImage
             ? // Tiled at half its pixel size so it stays sharp on 2x screens
@@ -360,8 +360,14 @@ export default function Memories({
         }
       >
         <section
-          className={`relative mx-auto flex min-h-[100svh] max-w-md flex-col items-center justify-center px-8 pt-12 text-center ${
+          className={`relative mx-auto flex max-w-md flex-col items-center justify-center px-8 pt-12 text-center ${
             account.showUpload ? "pb-48" : "pb-12"
+          } ${
+            // Over a pattern, the words sit on a plain invitation card with an
+            // inset hairline, so the pattern frames them instead of crossing them.
+            account.coverImage
+              ? "min-h-[calc(100svh-3rem)] rounded-[3px] bg-[var(--paper)] shadow-[0_24px_60px_-28px_rgba(60,40,20,0.55)] outline outline-1 -outline-offset-[10px] outline-[color:var(--line)] sm:min-h-[calc(100svh-5rem)]"
+              : "min-h-[100svh]"
           }`}
         >
           {account.logo && (
