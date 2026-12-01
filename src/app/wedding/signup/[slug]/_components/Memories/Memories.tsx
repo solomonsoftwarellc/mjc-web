@@ -23,6 +23,7 @@ import UploadModal, {
   CAMERA_INPUT_ID,
   VIDEO_INPUT_ID,
   isShabbat,
+  loadShabbatTimes,
   openPicker,
 } from "../UploadImageOverlay/UploadImageOverlay";
 import Lightbox from "./Lightbox";
@@ -139,6 +140,9 @@ export default function Memories({
   /** Every way into posting goes through here; looking is never blocked. */
   const post = (action: () => void) => () =>
     isShabbat() ? setShowShabbatNotice(true) : action();
+  useEffect(() => {
+    if (account.showUpload) void loadShabbatTimes();
+  }, [account.showUpload]);
   const galleryRef = useRef<HTMLElement>(null);
 
   /** Posts that arrived while the guest was looking further down. */
@@ -370,14 +374,27 @@ export default function Memories({
               : "min-h-[100svh]"
           }`}
         >
-          {account.logo && (
-            // Monograms come in every shape, so they are sized by height.
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={account.logo}
-              alt=""
-              className="h-[7.5rem] w-auto max-w-[80%] object-contain"
-            />
+          {account.coverPhoto ? (
+            // An arched portrait in a hairline mat, kept small enough that the
+            // names still sit on the first screen.
+            <div className="rounded-t-full p-1.5 ring-1 ring-[color:var(--line)]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={account.coverPhoto}
+                alt={account.couple}
+                className="h-[min(18rem,36svh)] w-auto rounded-t-full"
+              />
+            </div>
+          ) : (
+            account.logo && (
+              // Monograms come in every shape, so they are sized by height.
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={account.logo}
+                alt=""
+                className="h-[7.5rem] w-auto max-w-[80%] object-contain"
+              />
+            )
           )}
           <p className={`${label} mt-7 opacity-60`}>The wedding of</p>
           <h1 className="mt-3 text-6xl leading-[1.1]" style={script}>

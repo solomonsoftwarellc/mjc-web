@@ -20,6 +20,8 @@ export type WeddingAccount = {
   coverImage?: string;
   /** Photo filling this wedding's card on the /wedding index, in place of the monogram. */
   cardImage?: string;
+  /** Photo on the cover card in place of the monogram. */
+  coverPhoto?: string;
 };
 
 export const Accounts = {
@@ -113,22 +115,23 @@ export const Accounts = {
     showUpload: true,
   },
   "jasmine-byron": {
-    name: "Jasmin & Byron Azizi's Wedding",
+    name: "Jasmine & Byron Azizi's Wedding",
     slug: "jasmine-byron",
     // Kept as a single day: the /wedding index sorts by parsing this string.
     date: "December 12, 2026",
     dateLabel: "December 10 - 12, 2026",
     eventDays: ["2026-12-10", "2026-12-11", "2026-12-12"],
-    couple: "Jasmin & Byron",
-    // shortcut: placeholder monogram; swap in theirs when it arrives.
+    couple: "Jasmine & Byron",
+    // Monogram for link previews; the cover shows their photo instead.
     logo: "/wedding/jasmine-byron.png",
     // Cream card paper on the lace, inked in the lace's shadow brown: 9.6:1.
     textColor: "#4a3a2a",
     backgroundColor: "#f7f0e6",
     coverImage: "/wedding/jasmine-byron-lace.jpg",
     cardImage: "/wedding/jasmine-byron-photo.jpg",
+    coverPhoto: "/wedding/jasmine-byron-photo.jpg",
     displayWedding: true,
-    showUpload: false,
+    showUpload: true,
   },
 } satisfies Record<string, WeddingAccount>;
 
