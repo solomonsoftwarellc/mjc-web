@@ -375,14 +375,14 @@ export default function Memories({
           }`}
         >
           {account.coverPhoto ? (
-            // An arched portrait in a hairline mat, kept small enough that the
+            // The photo whole in a hairline mat, kept small enough that the
             // names still sit on the first screen.
-            <div className="rounded-t-full p-1.5 ring-1 ring-[color:var(--line)]">
+            <div className="p-1.5 ring-1 ring-[color:var(--line)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={account.coverPhoto}
                 alt={account.couple}
-                className="h-[min(18rem,36svh)] w-auto rounded-t-full"
+                className="h-[min(18rem,36svh)] w-auto"
               />
             </div>
           ) : (
