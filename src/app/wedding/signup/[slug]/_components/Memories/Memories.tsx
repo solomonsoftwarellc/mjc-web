@@ -362,14 +362,24 @@ export default function Memories({
             account.showUpload ? "pb-48" : "pb-12"
           }`}
         >
-          {account.logo && (
-            // Monograms come in every shape, so they are sized by height.
+          {account.coverPhoto ? (
+            // The whole photo, uncropped, at its own resolution - no resampling.
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={account.logo}
-              alt=""
-              className="h-[7.5rem] w-auto max-w-[80%] object-contain"
+              src={account.coverPhoto}
+              alt={account.couple}
+              className="max-h-[52svh] w-auto max-w-full rounded-sm shadow-[0_18px_40px_-20px_rgba(60,40,20,0.55)]"
             />
+          ) : (
+            account.logo && (
+              // Monograms come in every shape, so they are sized by height.
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={account.logo}
+                alt=""
+                className="h-[7.5rem] w-auto max-w-[80%] object-contain"
+              />
+            )
           )}
           <p className={`${label} mt-7 opacity-60`}>The wedding of</p>
           <h1 className="mt-3 text-6xl leading-[1.1]" style={script}>
