@@ -22,6 +22,8 @@ export type WeddingAccount = {
   cardImage?: string;
   /** Photo on the cover card in place of the monogram. */
   coverPhoto?: string;
+  /** 1200x630 link-preview image, replacing the generated monogram card. */
+  ogImage?: string;
 };
 
 export const Accounts = {
@@ -122,7 +124,6 @@ export const Accounts = {
     dateLabel: "December 10 - 12, 2026",
     eventDays: ["2026-12-10", "2026-12-11", "2026-12-12"],
     couple: "Jasmine & Byron",
-    // Monogram for link previews; the cover shows their photo instead.
     logo: "/wedding/jasmine-byron.png",
     // Cream card paper on the lace, inked in the lace's shadow brown: 9.6:1.
     textColor: "#4a3a2a",
@@ -130,6 +131,8 @@ export const Accounts = {
     coverImage: "/wedding/jasmine-byron-lace.jpg",
     cardImage: "/wedding/jasmine-byron-photo.jpg",
     coverPhoto: "/wedding/jasmine-byron-photo.jpg",
+    // Their faces, cropped from the cover photo, for shared links.
+    ogImage: "/wedding/og/jasmine-byron-photo.jpg",
     displayWedding: true,
     showUpload: true,
   },

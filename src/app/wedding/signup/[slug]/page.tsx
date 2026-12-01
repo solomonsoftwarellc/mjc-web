@@ -25,7 +25,7 @@ export function generateMetadata({
 
   // A flattened 1200x630 card, not the transparent banner - messaging apps
   // composite transparency onto black. See scripts/generate-og-images.js.
-  const card = `/wedding/og/${params.slug}.png`;
+  const card = account.ogImage ?? `/wedding/og/${params.slug}.png`;
   const url = `/wedding/signup/${params.slug}`;
 
   return {
@@ -40,7 +40,12 @@ export function generateMetadata({
       type: "website",
       siteName: "mashadi.io",
       images: [
-        { url: card, width: 1200, height: 630, alt: `${account.name} monogram` },
+        {
+          url: card,
+          width: 1200,
+          height: 630,
+          alt: account.ogImage ? account.couple : `${account.name} monogram`,
+        },
       ],
     },
     twitter: {
