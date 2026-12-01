@@ -16,8 +16,10 @@ export type WeddingAccount = {
   dateLabel?: string;
   /** ISO dates (YYYY-MM-DD) of each day of the celebration, for the day tabs. */
   eventDays?: string[];
-  /** Image filling the cover behind the monogram and names. */
+  /** Seamless tile behind the cover (mirrored so its edges meet), drawn at 2x. */
   coverImage?: string;
+  /** Photo filling this wedding's card on the /wedding index, in place of the monogram. */
+  cardImage?: string;
 };
 
 export const Accounts = {
@@ -110,20 +112,22 @@ export const Accounts = {
     displayWedding: true,
     showUpload: true,
   },
-  "jasmin-byron": {
+  "jasmine-byron": {
     name: "Jasmin & Byron Azizi's Wedding",
-    slug: "jasmin-byron",
-    // shortcut: placeholder date and monogram; replace both, then set
-    // displayWedding (the index sort needs a real date).
-    date: "Date to be announced",
+    slug: "jasmine-byron",
+    // Kept as a single day: the /wedding index sorts by parsing this string.
+    date: "December 12, 2026",
+    dateLabel: "December 10 - 12, 2026",
+    eventDays: ["2026-12-10", "2026-12-11", "2026-12-12"],
     couple: "Jasmin & Byron",
-    logo: "/wedding/jasmin-byron.png",
-    // The lace's plain centre as paper; its shadow brown taken deep enough
-    // for 6.9:1 there and 4.7:1 over the darkest lace.
+    // shortcut: placeholder monogram; swap in theirs when it arrives.
+    logo: "/wedding/jasmine-byron.png",
+    // Cream card paper on the lace, inked in the lace's shadow brown: 9.6:1.
     textColor: "#4a3a2a",
-    backgroundColor: "#dfcbb8",
-    coverImage: "/wedding/jasmin-byron-lace.jpg",
-    displayWedding: false,
+    backgroundColor: "#f7f0e6",
+    coverImage: "/wedding/jasmine-byron-lace.jpg",
+    cardImage: "/wedding/jasmine-byron-photo.jpg",
+    displayWedding: true,
     showUpload: false,
   },
 } satisfies Record<string, WeddingAccount>;
@@ -134,10 +138,11 @@ export const weddingSlugs = Object.keys(Accounts) as WeddingSlug[];
 
 /**
  * Dates are written for people ("March 23rd, 2025"), and the ordinal suffix
- * makes Date return NaN - which silently scrambles a sort.
+ * makes Date return NaN - which silently scrambles a sort. A date not yet
+ * set ("Date to be announced") is still to come, so it sorts newest.
  */
 const dateValue = (date: string) =>
-  new Date(date.replace(/(\d)(st|nd|rd|th)\b/, "$1")).getTime();
+  new Date(date.replace(/(\d)(st|nd|rd|th)\b/, "$1")).getTime() || Infinity;
 
 /** Weddings listed on the /wedding index, newest first. */
 export const displayedWeddings: WeddingAccount[] = Object.values(Accounts)
