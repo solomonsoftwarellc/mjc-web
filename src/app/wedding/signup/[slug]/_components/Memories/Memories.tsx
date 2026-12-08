@@ -31,10 +31,10 @@ import Lightbox from "./Lightbox";
 const ITEMS_PER_PAGE = 50;
 
 /**
- * A "day" of the celebration runs 5am to 5am, so photos from the dance floor
- * at 1am stay with the night they belong to.
+ * The wedding day runs 5am to 5am, so photos from the dance floor at 1am stay
+ * with the night they belong to.
  */
-// shortcut: fixed UTC-5 (New York in winter), move the offset onto the account when a summer or non-Eastern wedding uses day tabs
+// shortcut: fixed UTC-5 (New York in winter), move the offset onto the account when a summer or non-Eastern wedding sets weddingDay
 const DAY_START_UTC = "T10:00:00.000Z";
 
 function dayBounds(day: string) {
@@ -43,11 +43,22 @@ function dayBounds(day: string) {
   return [start.toISOString(), end.toISOString()] as const;
 }
 
-const weekday = (day: string, weekday: "long" | "short" = "long") =>
-  new Date(`${day}T12:00:00Z`).toLocaleDateString("en-US", {
-    weekday,
-    timeZone: "UTC",
-  });
+const TABS = [
+  { id: "before", name: "Pre-Wedding" },
+  { id: "day", name: "Wedding Day" },
+  { id: "after", name: "Post-Wedding" },
+  { id: "all", name: "All" },
+] as const;
+type Tab = (typeof TABS)[number]["id"];
+
+/** The slice of the gallery a tab shows, as bounds on the post's timestamp. */
+function tabRange(tab: Tab, weddingDay: string | undefined) {
+  if (!weddingDay || tab === "all") return [];
+  const [start, end] = dayBounds(weddingDay);
+  if (tab === "before") return [where("timestamp", "<", start)];
+  if (tab === "after") return [where("timestamp", ">=", end)];
+  return [where("timestamp", ">=", start), where("timestamp", "<", end)];
+}
 
 /** Height over width assumed for a photo until it has loaded. */
 const DEFAULT_RATIO = 1.25;
@@ -125,7 +136,7 @@ export default function Memories({
   account: WeddingAccount;
 }) {
   const [items, setItems] = useState<GalleryEntry[]>([]);
-  const [day, setDay] = useState<string | null>(null);
+  const [tab, setTab] = useState<Tab>("all");
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(false);
   /** The page the server has answered for; behind `page` while one loads. */
@@ -160,23 +171,14 @@ export default function Memories({
   /** Height over width of each thumbnail that has loaded. */
   const ratios = useRef(new Map<string, number>());
 
-  const firstDay = account.eventDays?.[0];
+  const { weddingDay } = account;
 
   useEffect(() => {
     const pageSize = page * ITEMS_PER_PAGE;
     const gallery = collection(db, "weddings", slug, "gallery");
-    // The range is on the same field the query orders by, so a day tab needs
-    // no composite index.
-    // The first day has no lower bound, so anything shared (or dated) before
-    // the celebration lands there instead of only under "All".
-    const range = day
-      ? [
-          ...(day === firstDay
-            ? []
-            : [where("timestamp", ">=", dayBounds(day)[0])]),
-          where("timestamp", "<", dayBounds(day)[1]),
-        ]
-      : [];
+    // The range is on the same field the query orders by, so a tab needs no
+    // composite index.
+    const range = tabRange(tab, weddingDay);
 
     let isActive = true;
     // Over-fetch by one document so "is there another page?" is answered by
@@ -260,7 +262,7 @@ export default function Memories({
       isActive = false;
       unsubscribe();
     };
-  }, [slug, page, day, firstDay]);
+  }, [slug, page, tab, weddingDay]);
 
   const visible =
     heldIds.size === 0 ? items : items.filter((item) => !heldIds.has(item.id));
@@ -321,10 +323,10 @@ export default function Memories({
     [visible.length, hasMore],
   );
 
-  const pickDay = (next: string | null) => {
+  const pickTab = (next: Tab) => {
     // Re-tapping the current tab must not clear a gallery that will not reload.
-    if (next === day) return;
-    setDay(next);
+    if (next === tab) return;
+    setTab(next);
     setPage(1);
     setLoadedPage(0);
     setTotal(0);
@@ -471,24 +473,25 @@ export default function Memories({
         aria-label="Gallery"
         className="mx-auto min-h-[100svh] max-w-3xl pb-16"
       >
-        {account.eventDays && (
+        {weddingDay && (
           <nav
-            aria-label="Filter by day"
+            aria-label="Filter by part of the celebration"
             className="sticky top-0 z-30 flex justify-between border-b border-[color:var(--line)] bg-[var(--paper)] px-5 pt-[max(1rem,env(safe-area-inset-top))] sm:justify-center sm:gap-8"
           >
-            {[null, ...account.eventDays].map((option) => (
+            {TABS.map(({ id, name }) => (
               <button
-                key={option ?? "all"}
+                key={id}
                 type="button"
-                onClick={() => pickDay(option)}
-                aria-pressed={day === option}
-                className={`${label} -mb-px shrink-0 border-b pb-3 pt-1 ${
-                  day === option
+                onClick={() => pickTab(id)}
+                aria-pressed={tab === id}
+                // Tighter than `label`, so all four fit across a small phone.
+                className={`-mb-px shrink-0 whitespace-nowrap border-b pb-3 pt-1 text-[10px] font-semibold uppercase tracking-normal min-[360px]:tracking-[0.08em] min-[390px]:text-[11px] sm:tracking-[0.28em] ${
+                  tab === id
                     ? "border-[color:var(--ink)]"
                     : "border-transparent opacity-50"
                 }`}
               >
-                {option ? weekday(option, "short") : "All"}
+                {name}
               </button>
             ))}
           </nav>
@@ -529,9 +532,9 @@ export default function Memories({
 
           {!isLoading && !fetchError && items.length === 0 && (
             <p className="px-6 py-24 text-center text-2xl italic opacity-70">
-              {day
-                ? `Nothing from ${weekday(day)} yet.`
-                : "The first memory is yours to share."}
+              {tab === "all"
+                ? "The first memory is yours to share."
+                : "Nothing here yet."}
             </p>
           )}
 
