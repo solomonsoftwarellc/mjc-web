@@ -14,6 +14,8 @@ export type WeddingAccount = {
   logo?: string;
   /** Shown instead of `date` where a multi-day celebration needs a range. */
   dateLabel?: string;
+  /** ISO dates (YYYY-MM-DD) of each day of the celebration, for weekday tabs. */
+  eventDays?: string[];
   /** ISO date (YYYY-MM-DD) of the wedding itself; splits the gallery into before, day-of and after tabs. */
   weddingDay?: string;
   /** Seamless tile behind the cover (mirrored so its edges meet), drawn at 2x. */
@@ -101,7 +103,13 @@ export const Accounts = {
     // Kept as a single day: the /wedding index sorts by parsing this string.
     date: "November 15, 2026",
     dateLabel: "November 12 - 15, 2026",
-    weddingDay: "2026-11-12",
+    eventDays: [
+      "2026-11-11",
+      "2026-11-12",
+      "2026-11-13",
+      "2026-11-14",
+      "2026-11-15",
+    ],
     couple: "Gabrielle & Noah",
     logo: "/wedding/gabrielle-noah.svg",
     // The palm green and paper white of the couple's invitation suite.

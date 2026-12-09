@@ -31,10 +31,10 @@ import Lightbox from "./Lightbox";
 const ITEMS_PER_PAGE = 50;
 
 /**
- * The wedding day runs 5am to 5am, so photos from the dance floor at 1am stay
- * with the night they belong to.
+ * A day of the celebration runs 5am to 5am, so photos from the dance floor at
+ * 1am stay with the night they belong to.
  */
-// shortcut: fixed UTC-5 (New York in winter), move the offset onto the account when a summer or non-Eastern wedding sets weddingDay
+// shortcut: fixed UTC-5 (New York in winter), move the offset onto the account when a summer or non-Eastern wedding uses tabs
 const DAY_START_UTC = "T10:00:00.000Z";
 
 function dayBounds(day: string) {
@@ -43,21 +43,49 @@ function dayBounds(day: string) {
   return [start.toISOString(), end.toISOString()] as const;
 }
 
-const TABS = [
+const weekday = (day: string, weekday: "long" | "short" = "long") =>
+  new Date(`${day}T12:00:00Z`).toLocaleDateString("en-US", {
+    weekday,
+    timeZone: "UTC",
+  });
+
+const PHASES = [
   { id: "before", name: "Pre-Wedding" },
   { id: "day", name: "Wedding Day" },
   { id: "after", name: "Post-Wedding" },
-  { id: "all", name: "All" },
-] as const;
-type Tab = (typeof TABS)[number]["id"];
+];
+
+/**
+ * A tab is "all", a phase id, or an ISO date. `eventDays` gives one tab per
+ * day after "All"; `weddingDay` gives the phases with "All" last.
+ */
+function tabsFor({ eventDays, weddingDay }: WeddingAccount) {
+  if (eventDays) {
+    return [
+      { id: "all", name: "All" },
+      ...eventDays.map((day) => ({ id: day, name: weekday(day, "short") })),
+    ];
+  }
+  return weddingDay ? [...PHASES, { id: "all", name: "All" }] : [];
+}
 
 /** The slice of the gallery a tab shows, as bounds on the post's timestamp. */
-function tabRange(tab: Tab, weddingDay: string | undefined) {
-  if (!weddingDay || tab === "all") return [];
-  const [start, end] = dayBounds(weddingDay);
-  if (tab === "before") return [where("timestamp", "<", start)];
-  if (tab === "after") return [where("timestamp", ">=", end)];
-  return [where("timestamp", ">=", start), where("timestamp", "<", end)];
+function tabRange(tab: string, weddingDay?: string, firstDay?: string) {
+  if (tab === "all") return [];
+  if (tab === "before" || tab === "day" || tab === "after") {
+    if (!weddingDay) return [];
+    const [start, end] = dayBounds(weddingDay);
+    if (tab === "before") return [where("timestamp", "<", start)];
+    if (tab === "after") return [where("timestamp", ">=", end)];
+    return [where("timestamp", ">=", start), where("timestamp", "<", end)];
+  }
+  // The first day has no lower bound, so anything shared (or dated) before
+  // the celebration lands there instead of only under "All".
+  const [start, end] = dayBounds(tab);
+  return [
+    ...(tab === firstDay ? [] : [where("timestamp", ">=", start)]),
+    where("timestamp", "<", end),
+  ];
 }
 
 /** Height over width assumed for a photo until it has loaded. */
@@ -136,7 +164,7 @@ export default function Memories({
   account: WeddingAccount;
 }) {
   const [items, setItems] = useState<GalleryEntry[]>([]);
-  const [tab, setTab] = useState<Tab>("all");
+  const [tab, setTab] = useState("all");
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(false);
   /** The page the server has answered for; behind `page` while one loads. */
@@ -172,13 +200,15 @@ export default function Memories({
   const ratios = useRef(new Map<string, number>());
 
   const { weddingDay } = account;
+  const firstDay = account.eventDays?.[0];
+  const tabs = tabsFor(account);
 
   useEffect(() => {
     const pageSize = page * ITEMS_PER_PAGE;
     const gallery = collection(db, "weddings", slug, "gallery");
     // The range is on the same field the query orders by, so a tab needs no
     // composite index.
-    const range = tabRange(tab, weddingDay);
+    const range = tabRange(tab, weddingDay, firstDay);
 
     let isActive = true;
     // Over-fetch by one document so "is there another page?" is answered by
@@ -262,7 +292,7 @@ export default function Memories({
       isActive = false;
       unsubscribe();
     };
-  }, [slug, page, tab, weddingDay]);
+  }, [slug, page, tab, weddingDay, firstDay]);
 
   const visible =
     heldIds.size === 0 ? items : items.filter((item) => !heldIds.has(item.id));
@@ -323,7 +353,7 @@ export default function Memories({
     [visible.length, hasMore],
   );
 
-  const pickTab = (next: Tab) => {
+  const pickTab = (next: string) => {
     // Re-tapping the current tab must not clear a gallery that will not reload.
     if (next === tab) return;
     setTab(next);
@@ -473,19 +503,23 @@ export default function Memories({
         aria-label="Gallery"
         className="mx-auto min-h-[100svh] max-w-3xl pb-16"
       >
-        {weddingDay && (
+        {tabs.length > 0 && (
           <nav
-            aria-label="Filter by part of the celebration"
+            aria-label="Filter by day"
             className="sticky top-0 z-30 flex justify-between border-b border-[color:var(--line)] bg-[var(--paper)] px-5 pt-[max(1rem,env(safe-area-inset-top))] sm:justify-center sm:gap-8"
           >
-            {TABS.map(({ id, name }) => (
+            {tabs.map(({ id, name }) => (
               <button
                 key={id}
                 type="button"
                 onClick={() => pickTab(id)}
                 aria-pressed={tab === id}
-                // Tighter than `label`, so all four fit across a small phone.
-                className={`-mb-px shrink-0 whitespace-nowrap border-b pb-3 pt-1 text-[10px] font-semibold uppercase tracking-normal min-[360px]:tracking-[0.08em] min-[390px]:text-[11px] sm:tracking-[0.28em] ${
+                className={`-mb-px shrink-0 border-b pb-3 pt-1 ${
+                  weddingDay && !account.eventDays
+                    ? // Tighter than `label`, so all four fit across a small phone.
+                      "whitespace-nowrap text-[10px] font-semibold uppercase tracking-normal min-[360px]:tracking-[0.08em] min-[390px]:text-[11px] sm:tracking-[0.28em]"
+                    : label
+                } ${
                   tab === id
                     ? "border-[color:var(--ink)]"
                     : "border-transparent opacity-50"
@@ -534,7 +568,9 @@ export default function Memories({
             <p className="px-6 py-24 text-center text-2xl italic opacity-70">
               {tab === "all"
                 ? "The first memory is yours to share."
-                : "Nothing here yet."}
+                : /^\d{4}-/.test(tab)
+                  ? `Nothing from ${weekday(tab)} yet.`
+                  : "Nothing here yet."}
             </p>
           )}
 
