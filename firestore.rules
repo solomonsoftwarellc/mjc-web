@@ -1,0 +1,174 @@
+rules_version = '2';
+// Deploy with: firebase deploy --only firestore:rules
+// Until this file is deployed, the live database is still open to unauthenticated writes.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function email() {
+      return signedIn() && request.auth.token.email is string
+        ? request.auth.token.email.lower()
+        : "";
+    }
+
+    function seededAdmin() {
+      return email() in [
+        "adam@mashadiyouth.org",
+        "adam.etessami@gmail.com"
+      ];
+    }
+
+    function extraAdmins() {
+      return exists(/databases/$(database)/documents/config/admins)
+        ? get(/databases/$(database)/documents/config/admins).data.emails
+        : [];
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && (seededAdmin() || email() in extraAdmins());
+    }
+
+    function isBlocked() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/blockedUsers/$(request.auth.uid));
+    }
+
+    function username() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.username;
+    }
+
+    function hasUsername() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && username() is string
+        && username().size() >= 3;
+    }
+
+    function bucket(ms) {
+      return int(ms / 30000);
+    }
+
+    // Wedding galleries do not use Firebase Auth (a page password only).
+    // Keep them open so deploying these rules does not break /wedding.
+    match /weddings/{slug}/{document=**} {
+      allow read, write: if true;
+    }
+
+    match /config/admins {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && request.resource.data.emails is list
+        && request.resource.data.emails.size() < 50;
+      allow delete: if false;
+    }
+
+    match /megillahs/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /megillahSubscribers/{emailId} {
+      allow create: if emailId == request.resource.data.email
+        && emailId.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")
+        && emailId.size() < 200
+        && request.resource.data.keys().hasOnly(["email", "name", "createdAt"])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.createdAt is timestamp;
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.username is string
+        && request.resource.data.usernameLower == request.resource.data.username.lower()
+        && request.resource.data.usernameLower.matches("^[a-z0-9_]{3,20}$")
+        && request.resource.data.keys().hasOnly(["username", "usernameLower", "email", "createdAt"])
+        && exists(/databases/$(database)/documents/usernames/$(request.resource.data.usernameLower))
+        && get(/databases/$(database)/documents/usernames/$(request.resource.data.usernameLower)).data.uid == uid;
+      allow update, delete: if isAdmin();
+    }
+
+    match /usernames/{name} {
+      allow get: if signedIn();
+      allow list: if isAdmin();
+      allow create: if signedIn()
+        && name.matches("^[a-z0-9_]{3,20}$")
+        && request.resource.data.keys().hasOnly(["uid"])
+        && request.resource.data.uid == request.auth.uid
+        && !exists(/databases/$(database)/documents/users/$(request.auth.uid));
+      allow delete: if isAdmin();
+      allow update: if false;
+    }
+
+    match /megillahComments/{id} {
+      allow read: if true;
+      allow create: if hasUsername()
+        && !isBlocked()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.username == username()
+        && request.resource.data.issue is int
+        && request.resource.data.issue > 0
+        && request.resource.data.issue < 10000
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 2000
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.keys().hasOnly(["uid", "username", "issue", "text", "createdAt"])
+        && (
+          id == request.auth.uid + "_" + string(bucket(request.time.toMillis()))
+          || id == request.auth.uid + "_" + string(bucket(request.time.toMillis()) - 1)
+          || id == request.auth.uid + "_" + string(bucket(request.time.toMillis()) + 1)
+        );
+      allow delete: if isAdmin();
+      allow update: if false;
+    }
+
+    match /megillahLikes/{id} {
+      allow read: if true;
+      allow create: if hasUsername()
+        && !isBlocked()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.issue is int
+        && id == string(int(request.resource.data.issue)) + "_" + request.auth.uid
+        && request.resource.data.keys().hasOnly(["uid", "issue", "createdAt"]);
+      allow delete: if signedIn() && (
+        id.matches("^\\d+_" + request.auth.uid + "$") || isAdmin()
+      );
+      allow update: if false;
+    }
+
+    match /blockedUsers/{uid} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow create: if isAdmin()
+        && request.resource.data.uid == uid
+        && request.resource.data.keys().hasOnly(["uid", "blockedAt", "blockedBy"]);
+      allow delete: if isAdmin();
+      allow update: if false;
+    }
+
+    match /megillahArticleEdits/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && request.resource.data.issue is int
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() < 200;
+      allow delete: if isAdmin();
+    }
+
+    match /megillahBlurbs/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && request.resource.data.blurb is string
+        && request.resource.data.blurb.size() <= 500;
+      allow delete: if isAdmin();
+    }
+  }
+}

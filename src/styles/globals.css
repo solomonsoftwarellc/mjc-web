@@ -133,3 +133,50 @@
     height: 100%;
   }
 }
+
+.megillah-stage {
+  perspective: 2200px;
+}
+
+.megillah-leaf {
+  transform-style: preserve-3d;
+  animation: megillah-turn-next 0.55s ease-in-out forwards;
+}
+
+.megillah-leaf.prev {
+  animation-name: megillah-turn-prev;
+  transform-origin: right center;
+}
+
+.megillah-leaf.next {
+  transform-origin: left center;
+}
+
+.megillah-leaf .face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  overflow: hidden;
+  background: #f7f3ea;
+}
+
+.megillah-leaf .back {
+  transform: rotateY(180deg);
+  background:
+    linear-gradient(90deg, rgba(13, 34, 79, 0.08), transparent 18%),
+    #f3ecdf;
+}
+
+@keyframes megillah-turn-next {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(-180deg); }
+}
+
+@keyframes megillah-turn-prev {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(180deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .megillah-leaf { animation: none; }
+}

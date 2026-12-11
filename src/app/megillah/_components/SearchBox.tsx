@@ -1,0 +1,177 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { SUBJECT_TAGS, type EntityKind } from "~/lib/megillah-public";
+
+type Hit = {
+  articleId: string;
+  title: string;
+  authors: string[];
+  page: number;
+  snippet: string;
+  tags: string[];
+  matchedName?: string;
+};
+
+type Group = {
+  issue: number;
+  dateLabel: string;
+  decade: string;
+  year: number | null;
+  items: Hit[];
+};
+
+type Suggestion = { name: string; kind: EntityKind };
+
+const DECADES = ["all", "2020s", "2010s", "2000s", "1990s", "1980s"];
+
+export default function SearchBox() {
+  const [q, setQ] = useState("");
+  const [tag, setTag] = useState("all");
+  const [decade, setDecade] = useState("all");
+  const [year, setYear] = useState("");
+  const [author, setAuthor] = useState("");
+  const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
+  const [matchedPeople, setMatchedPeople] = useState<string[]>([]);
+  const [groups, setGroups] = useState<Group[] | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const query = q.trim();
+    const hasFilter = tag !== "all" || decade !== "all" || year.trim() !== "" || author.trim() !== "";
+    if (query.length < 2 && !hasFilter) {
+      setGroups(null);
+      setSuggestions([]);
+      setMatchedPeople([]);
+      return;
+    }
+    const handle = window.setTimeout(() => {
+      const params = new URLSearchParams();
+      if (query) params.set("q", query);
+      if (tag !== "all") params.set("tag", tag);
+      if (decade !== "all") params.set("decade", decade);
+      if (year.trim()) params.set("year", year.trim());
+      if (author.trim()) params.set("author", author.trim());
+      setLoading(true);
+      void fetch(`/api/megillah/search?${params.toString()}`)
+        .then((response) => response.json())
+        .then((body: { suggestions?: Suggestion[]; matchedPeople?: string[]; groups?: Group[] }) => {
+          setSuggestions(body.suggestions ?? []);
+          setMatchedPeople(body.matchedPeople ?? []);
+          setGroups(body.groups ?? []);
+        })
+        .catch(() => setGroups([]))
+        .finally(() => setLoading(false));
+    }, 250);
+    return () => window.clearTimeout(handle);
+  }, [q, tag, decade, year, author]);
+
+  const resultCount = groups?.reduce((sum, group) => sum + group.items.length, 0) ?? 0;
+
+  return (
+    <section aria-label="Search the archive" className="mx-auto mt-10 max-w-2xl text-left">
+      <label htmlFor="megillah-search" className="eyebrow text-muted-foreground">
+        Search the archive
+      </label>
+      <input
+        id="megillah-search"
+        value={q}
+        onChange={(event) => setQ(event.target.value)}
+        placeholder="A family name, place, or phrase"
+        className="mt-2 h-12 w-full rounded-md border border-input bg-background px-4 font-sans text-base shadow-sm outline-none ring-brand focus:ring-2"
+        autoComplete="off"
+      />
+      {suggestions.length > 0 && (
+        <ul className="mt-2 flex flex-wrap gap-2" aria-label="Name suggestions">
+          {suggestions.map((person) => (
+            <li key={`${person.kind}-${person.name}`}>
+              <button
+                type="button"
+                className="rounded-full border border-border px-3 py-1 font-sans text-sm hover:border-brand"
+                onClick={() => setQ(person.name)}
+              >
+                {person.name}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="mt-3 grid gap-2 font-sans text-sm sm:grid-cols-4">
+        <select aria-label="Subject" value={tag} onChange={(event) => setTag(event.target.value)} className="h-10 rounded-md border border-input bg-background px-2">
+          <option value="all">All subjects</option>
+          {SUBJECT_TAGS.map((item) => (
+            <option key={item} value={item}>
+              {item}
+            </option>
+          ))}
+        </select>
+        <select aria-label="Decade" value={decade} onChange={(event) => setDecade(event.target.value)} className="h-10 rounded-md border border-input bg-background px-2">
+          {DECADES.map((item) => (
+            <option key={item} value={item}>
+              {item === "all" ? "All decades" : item}
+            </option>
+          ))}
+        </select>
+        <input
+          aria-label="Year"
+          inputMode="numeric"
+          placeholder="Year"
+          value={year}
+          onChange={(event) => setYear(event.target.value.replace(/[^\d]/g, "").slice(0, 4))}
+          className="h-10 rounded-md border border-input bg-background px-3"
+        />
+        <input
+          aria-label="Author"
+          placeholder="Author"
+          value={author}
+          onChange={(event) => setAuthor(event.target.value)}
+          className="h-10 rounded-md border border-input bg-background px-3"
+        />
+      </div>
+      <div aria-live="polite" className="mt-4">
+        {loading && <p className="text-sm text-muted-foreground">Searching…</p>}
+        {groups && !loading && (
+          <p className="text-sm text-muted-foreground">
+            {resultCount === 0
+              ? "No matches yet."
+              : `${resultCount} ${resultCount === 1 ? "match" : "matches"}${
+                  matchedPeople.length ? ` · names: ${matchedPeople.join(", ")}` : ""
+                }`}
+          </p>
+        )}
+        {groups && groups.length > 0 && (
+          <div className="mt-4 space-y-6">
+            {groups.map((group) => (
+              <section key={group.issue}>
+                <h3 className="font-serif text-2xl">
+                  Issue {group.issue}
+                  <span className="eyebrow ml-3 text-muted-foreground">{group.dateLabel}</span>
+                </h3>
+                <ul className="mt-2 divide-y divide-border border-y border-border">
+                  {group.items.map((item) => (
+                    <li key={`${item.articleId}-${item.page}-${item.matchedName ?? "text"}`}>
+                      <Link
+                        href={`/megillah/${group.issue}?page=${item.page}`}
+                        className="block py-3 hover:bg-secondary/60"
+                      >
+                        <p className="font-serif text-lg">
+                          {item.title}
+                          <span className="eyebrow ml-2 text-muted-foreground">p. {item.page}</span>
+                        </p>
+                        {item.authors.length > 0 && (
+                          <p className="font-sans text-xs text-muted-foreground">{item.authors.join(", ")}</p>
+                        )}
+                        <p className="mt-1 font-sans text-sm leading-relaxed text-muted-foreground">{item.snippet}</p>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}

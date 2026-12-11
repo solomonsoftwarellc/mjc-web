@@ -6,12 +6,14 @@ type MegillahItemProps = {
   priority?: boolean;
   /** The newest issue is shown larger, so it needs a larger image. */
   sizes?: string;
+  blurb?: string | null;
 };
 
 export default function MegillahItem({
   megillah,
   priority = false,
   sizes = "(max-width: 640px) 45vw, (max-width: 768px) 30vw, 22vw",
+  blurb,
 }: MegillahItemProps) {
   const date = megillah.releaseDate ? new Date(megillah.releaseDate) : null;
 
@@ -20,6 +22,7 @@ export default function MegillahItem({
         year: "numeric",
         month: "short",
         day: "numeric",
+        timeZone: "UTC",
       })
     : "No date recorded";
 
@@ -47,6 +50,11 @@ export default function MegillahItem({
       <div className="text-center">
         <p className="text-xl">Issue {megillah.issue}</p>
         <p className="eyebrow mt-1 text-muted-foreground">{formattedDate}</p>
+        {blurb && (
+          <p className="mt-2 line-clamp-1 font-sans text-sm text-muted-foreground" title={blurb}>
+            {blurb}
+          </p>
+        )}
       </div>
     </div>
   );
