@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { buildArticles, extractToc, namesFuzzyMatch, searchArticles } from "./megillah-text";
+import { buildArticles, displayTitle, extractToc, isReadableTitle, namesFuzzyMatch, searchArticles } from "./megillah-text";
 
 const tocPage = `
 TABLE OF CONTENTS
@@ -23,6 +23,13 @@ assert.equal(namesFuzzyMatch("Hakimi", "Hakimy"), true);
 assert.equal(namesFuzzyMatch("Dilamani", "Dilmanian"), true);
 assert.equal(namesFuzzyMatch("Hakim", "Kayla Hakimian"), true);
 assert.equal(namesFuzzyMatch("Lev", "Orange"), false);
+assert.equal(namesFuzzyMatch("Dilmanian", "Ania Nassimi"), false);
+assert.equal(isReadableTitle("Memories of the Yom Kippur War"), true);
+assert.equal(isReadableTitle("vga MR OE eee. em"), false);
+assert.equal(isReadableTitle("ss EEE EEE"), false);
+assert.equal(isReadableTitle("The Housing Crisis:"), false);
+assert.equal(displayTitle("vga MR OE eee. em", 4, "Community Values"), "Community Values");
+assert.equal(displayTitle("Staff", 11), "Page 11");
 
 const articles = buildArticles({
   issue: 100,

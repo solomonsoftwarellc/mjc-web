@@ -141,10 +141,10 @@ export default function BookViewer({
     <div
       id="reader"
       ref={stageRef}
-      className={full ? "flex h-[100dvh] max-h-[100dvh] flex-col overflow-hidden bg-[#0b1b33] px-3 py-3 text-white" : "mt-8"}
+      className={full ? "flex h-[100dvh] max-h-[100dvh] flex-col overflow-hidden bg-[#0b1b33] text-white" : "mt-8"}
     >
       <div
-        className={`megillah-stage relative mx-auto flex w-full items-center justify-center ${full ? "min-h-0 flex-1" : ""}`}
+        className={`megillah-stage relative mx-auto w-full items-center justify-center ${full ? "grid h-full min-h-0 flex-1 place-items-center bg-[#f4efe4]" : "flex"}`}
         onTouchStart={(event) => {
           const t = event.changedTouches[0];
           if (t) touch.current = { x: t.clientX, y: t.clientY };
@@ -161,7 +161,12 @@ export default function BookViewer({
         }}
       >
         {shown.length === 1 && (
-          <PageFrame issue={issue} page={shown[0] ?? 1} full={full} className="max-w-xl" />
+          <PageFrame
+            issue={issue}
+            page={shown[0] ?? 1}
+            full={full}
+            className={full ? "flex h-full w-full items-center justify-center" : "max-w-xl"}
+          />
         )}
         {shown.length === 2 && (
           <div className="flex w-full max-w-5xl items-center justify-center">
@@ -185,7 +190,7 @@ export default function BookViewer({
           </div>
         )}
       </div>
-      <div className={`mx-auto mt-4 flex max-w-3xl flex-wrap items-center justify-center gap-2 font-sans text-sm ${full ? "text-white" : ""}`}>
+      <div className={`mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-2 font-sans text-sm ${full ? "mt-2 px-2 pb-2 text-white" : "mt-4"}`}>
         <button type="button" className="h-11 rounded-md border border-current/20 px-4" onClick={prev} disabled={page <= 1}>
           Previous
         </button>
@@ -263,9 +268,9 @@ function PageFrame({
           <img
             src={pageImageUrl(issue, page)}
             alt={`Issue ${issue}, page ${page}`}
-            className={`mx-auto block h-auto w-auto max-w-full object-contain ${
-              full ? "max-h-[calc(100dvh-8rem)]" : "max-h-[72vh]"
-            } ${loaded ? "" : "min-h-[40vh] opacity-0"}`}
+            className={`relative mx-auto block object-contain ${
+              full ? "max-h-full max-w-full" : "h-auto max-h-[72vh] w-auto max-w-full"
+            }`}
             draggable={false}
             onLoad={() => setLoaded(true)}
             onError={() => setFailed(true)}

@@ -1,11 +1,11 @@
-import { blurbFor, loadArticles, loadBundledBlurbs } from "~/lib/megillah-data";
+import { blurbFor, loadSearchArticles, loadBundledBlurbs } from "~/lib/megillah-data";
 import { selectThrowbacks } from "~/lib/megillah-text";
 import { getMegillahs } from "~/lib/megillahs";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const [issues, articles] = await Promise.all([getMegillahs(), Promise.resolve(loadArticles())]);
+  const [issues, articles] = await Promise.all([getMegillahs(), Promise.resolve(loadSearchArticles())]);
   const blurbs = new Map(loadBundledBlurbs().map((item) => [item.issue, item.blurb]));
   const result = selectThrowbacks(
     issues.map((issue) => ({

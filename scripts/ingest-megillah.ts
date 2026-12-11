@@ -13,7 +13,7 @@ import { promisify } from "node:util";
 import { mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildArticles, collectPeople, extractToc } from "../src/lib/megillah-text";
+import { buildArticles, collectPeople, compactArticle, compactPeople, extractToc } from "../src/lib/megillah-text";
 import {
   pageImagePath,
   storageMediaUrl,
@@ -309,12 +309,24 @@ async function writePeopleRollup() {
   const articles = [];
   for (const file of files) {
     const parsed = JSON.parse(await readFile(path.join(indexDir, file), "utf8")) as IssueIndex;
-    articles.push(...parsed.articles);
+    for (const article of parsed.articles) {
+      articles.push(compactArticle({ ...article, issueDate: article.issueDate ?? parsed.releaseDate }, parsed.toc));
+    }
   }
   const people = collectPeople(articles);
+  const searchPeople = compactPeople(articles);
   await writeFile(
     path.join(root, "data", "megillah-people.json"),
     JSON.stringify({ generatedAt: new Date().toISOString(), people }, null, 2),
+  );
+  await writeFile(
+    path.join(root, "data", "megillah-search.json"),
+    JSON.stringify({
+      generatedAt: new Date().toISOString(),
+      articles,
+      people: searchPeople.people,
+      popular: searchPeople.popular,
+    }),
   );
   console.log(`\npeople index: ${people.length} names from ${articles.length} articles`);
 }

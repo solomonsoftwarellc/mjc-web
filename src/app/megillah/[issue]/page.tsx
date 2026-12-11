@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { blurbFor, loadBundledBlurbs, loadIssueIndex } from "~/lib/megillah-data";
-import { applyArticleEdit, type ArticleEdit } from "~/lib/megillah-text";
+import { applyArticleEdit, tagText, type ArticleEdit } from "~/lib/megillah-text";
 import { formatIssueDate, storageMediaUrl } from "~/lib/megillah-public";
 import { firestoreQuery } from "~/lib/firestore-rest";
 import { getLikeCounts, getMegillah } from "~/lib/megillahs";
@@ -95,7 +95,7 @@ export default async function IssuePage({
       authors: merged.authors,
       pageStart: merged.pageStart,
       pageEnd: merged.pageEnd,
-      tags: merged.tags,
+      tags: tagText(merged.title, merged.text),
       mentions: merged.mentions,
     };
   });

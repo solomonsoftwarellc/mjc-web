@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { blurbFor, loadArticles, loadBundledBlurbs } from "~/lib/megillah-data";
+import { blurbFor, loadSearchArticles, loadBundledBlurbs } from "~/lib/megillah-data";
 import { selectThrowbacks } from "~/lib/megillah-text";
 import { decadeLabel, decadeSlug } from "~/lib/megillah-public";
 import { firestoreQuery } from "~/lib/firestore-rest";
@@ -64,7 +64,7 @@ export default async function MegillahPage() {
           : megillah.releaseDate,
       blurb: megillah.blurb,
     })),
-    loadArticles(),
+    loadSearchArticles(),
   );
 
   return (

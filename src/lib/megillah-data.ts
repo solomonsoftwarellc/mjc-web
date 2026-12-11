@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "fs";
 import path from "path";
-import type { Article, BlurbRecord, IssueIndex, PersonRecord } from "./megillah-public";
-import { collectPeople } from "./megillah-text";
+import type { Article, BlurbRecord, EntityKind, IssueIndex, PersonRecord } from "./megillah-public";
+import { collectPeople, popularPeople, type SearchPerson } from "./megillah-text";
 
 const INDEX_DIR = path.join(process.cwd(), "data", "megillah-index");
 const BLURB_FILE = path.join(process.cwd(), "data", "megillah-blurbs.json");
@@ -40,6 +40,46 @@ export function loadIssueIndex(issue: number): IssueIndex | null {
 
 export function loadArticles(): Article[] {
   return loadIssueIndexes().flatMap((issue) => issue.articles);
+}
+
+const SEARCH_FILE = path.join(process.cwd(), "data", "megillah-search.json");
+let searchCache: {
+  mtime: number;
+  articles: Article[];
+  people: SearchPerson[];
+  popular: { name: string; kind: EntityKind }[];
+} | null = null;
+
+export type SearchBundle = {
+  articles: Article[];
+  people: SearchPerson[];
+  popular: { name: string; kind: EntityKind }[];
+};
+
+/** Compact article list for search. The full issue files include every page and are slow to parse. */
+export function loadSearchBundle(): SearchBundle {
+  if (!existsSync(SEARCH_FILE)) {
+    const articles = loadArticles();
+    return { articles, people: [], popular: popularPeople(articles) };
+  }
+  const mtime = statSync(SEARCH_FILE).mtimeMs;
+  if (searchCache && searchCache.mtime === mtime) {
+    return { articles: searchCache.articles, people: searchCache.people, popular: searchCache.popular };
+  }
+  const parsed = JSON.parse(readFileSync(SEARCH_FILE, "utf8")) as {
+    articles?: Article[];
+    people?: SearchPerson[];
+    popular?: { name: string; kind: EntityKind }[];
+  };
+  const articles = parsed.articles ?? [];
+  const people = parsed.people ?? [];
+  const popular = parsed.popular ?? [];
+  searchCache = { mtime, articles, people, popular };
+  return { articles, people, popular };
+}
+
+export function loadSearchArticles(): Article[] {
+  return loadSearchBundle().articles;
 }
 
 export function loadPeople(): PersonRecord[] {

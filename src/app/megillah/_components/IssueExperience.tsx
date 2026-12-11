@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { SUBJECT_TAGS, type Mention } from "~/lib/megillah-public";
+import { goodTitle } from "~/lib/megillah-text";
 import { Button } from "~/components/ui/button";
 import BookViewer from "./BookViewer";
 import Comments from "./Comments";
@@ -45,6 +46,7 @@ export default function IssueExperience({
   articles: PublicArticle[];
 }) {
   const router = useRouter();
+  const visibleArticles = articles.filter((article) => goodTitle(article.title));
   const { session, authFetch } = useMegillah();
   const [pageNote, setPageNote] = useState(initialPage);
 
@@ -92,13 +94,13 @@ export default function IssueExperience({
             }
           />
         )}
-        {articles.length === 0 ? (
+        {visibleArticles.length === 0 ? (
           <p className="mt-6 text-muted-foreground">
             Article records appear here after this issue is ingested.
           </p>
         ) : (
           <ol className="mt-8 divide-y divide-border border-y border-border">
-            {articles.map((article) => (
+            {visibleArticles.map((article) => (
               <li key={article.id} className="py-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-3">
                   <button

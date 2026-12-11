@@ -42,9 +42,9 @@ export default function SearchBox() {
   const [decade, setDecade] = useState("all");
   const [year, setYear] = useState("");
   const [author, setAuthor] = useState("");
+  const [sort, setSort] = useState<"relevance" | "newest" | "oldest">("relevance");
   const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
   const [popular, setPopular] = useState<Suggestion[]>([]);
-  const [matchedPeople, setMatchedPeople] = useState<string[]>([]);
   const [groups, setGroups] = useState<Group[] | null>(null);
   const [loading, setLoading] = useState(false);
   const [offset, setOffset] = useState(0);
@@ -52,7 +52,7 @@ export default function SearchBox() {
 
   useEffect(() => {
     setOffset(0);
-  }, [q, tag, decade, year, author]);
+  }, [q, tag, decade, year, author, sort]);
 
   useEffect(() => {
     void fetch("/api/megillah/search")
@@ -67,7 +67,7 @@ export default function SearchBox() {
     if (query.length < 2 && !hasFilter) {
       setGroups(null);
       setSuggestions([]);
-      setMatchedPeople([]);
+      setTotal(0);
       return;
     }
     const handle = window.setTimeout(() => {
@@ -77,13 +77,13 @@ export default function SearchBox() {
       if (decade !== "all") params.set("decade", decade);
       if (year.trim()) params.set("year", year.trim());
       if (author.trim()) params.set("author", author.trim());
+      params.set("sort", sort);
       params.set("offset", String(offset));
       setLoading(true);
       void fetch(`/api/megillah/search?${params.toString()}`)
         .then((response) => response.json())
         .then((body: { suggestions?: Suggestion[]; matchedPeople?: string[]; groups?: Group[]; total?: number }) => {
           setSuggestions(body.suggestions ?? []);
-          setMatchedPeople(body.matchedPeople ?? []);
           setTotal(body.total ?? 0);
           setGroups((current) => (offset === 0 ? (body.groups ?? []) : mergeGroups(current ?? [], body.groups ?? [])));
         })
@@ -93,7 +93,7 @@ export default function SearchBox() {
         .finally(() => setLoading(false));
     }, 250);
     return () => window.clearTimeout(handle);
-  }, [q, tag, decade, year, author, offset]);
+  }, [q, tag, decade, year, author, offset, sort]);
 
   const resultCount = groups?.reduce((sum, group) => sum + group.items.length, 0) ?? 0;
 
@@ -143,7 +143,7 @@ export default function SearchBox() {
           ))}
         </ul>
       )}
-      <div className="mt-3 grid gap-2 font-sans text-sm sm:grid-cols-4">
+      <div className="mt-3 grid gap-2 font-sans text-sm sm:grid-cols-5">
         <select aria-label="Subject" value={tag} onChange={(event) => setTag(event.target.value)} className="h-10 rounded-md border border-input bg-background px-2">
           <option value="all">All subjects</option>
           {SUBJECT_TAGS.map((item) => (
@@ -174,6 +174,11 @@ export default function SearchBox() {
           onChange={(event) => setAuthor(event.target.value)}
           className="h-10 rounded-md border border-input bg-background px-3"
         />
+        <select aria-label="Sort" value={sort} onChange={(event) => setSort(event.target.value as "relevance" | "newest" | "oldest")} className="h-10 rounded-md border border-input bg-background px-2">
+          <option value="relevance">Relevance</option>
+          <option value="newest">Newest</option>
+          <option value="oldest">Oldest</option>
+        </select>
       </div>
       <div aria-live="polite" className="mt-4">
         {loading && (
@@ -186,11 +191,9 @@ export default function SearchBox() {
         )}
         {groups && !loading && (
           <p className="text-sm text-muted-foreground">
-            {resultCount === 0
+            {total === 0
               ? "No matches yet."
-              : `${resultCount} ${resultCount === 1 ? "match" : "matches"}${
-                  matchedPeople.length ? ` · names: ${matchedPeople.join(", ")}` : ""
-                }`}
+              : `${total} ${total === 1 ? "match" : "matches"}`}
           </p>
         )}
         {groups && groups.length > 0 && (

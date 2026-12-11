@@ -30,7 +30,7 @@ Newest issues are processed first. An issue that was already ingested is skipped
 
 If you only change how articles or names are parsed, `npx tsx scripts/rebuild-articles.ts` rebuilds those records from the page text already saved, without downloading the PDFs again.
 
-There is no separate search vendor. The site searches these files on the server. Admin corrections (titles, tags, authors, people) are saved in Firestore and override the files without a new ingest.
+There is no separate search vendor. The site searches `data/megillah-search.json`, a compact index written at the end of ingest. Rebuild it with `npx tsx scripts/build-search-index.ts` after `rebuild-articles`. Admin corrections (titles, tags, authors, people) are saved in Firestore and override the files without a new ingest.
 
 ## Highlight blurbs
 

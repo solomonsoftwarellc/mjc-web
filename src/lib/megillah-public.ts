@@ -26,6 +26,8 @@ export type Mention = {
   name: string;
   kind: EntityKind;
   page: number;
+  /** Folded name tokens, stored on the compact search index so a query does not re-fold every mention. */
+  keys?: string[];
 };
 
 export type Article = {
@@ -42,6 +44,12 @@ export type Article = {
   tags: string[];
   text: string;
   mentions: Mention[];
+  /** Readable table-of-contents heading for this page, when the OCR title is not usable. */
+  heading?: string | null;
+  /** Precomputed by scripts/build-search-index.ts. Absent on the full issue files. */
+  foldedTitle?: string;
+  foldedText?: string;
+  foldedAuthors?: string;
 };
 
 export type TocEntry = { title: string; page: number };
