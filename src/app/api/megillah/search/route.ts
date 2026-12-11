@@ -1,5 +1,5 @@
 import { loadArticles } from "~/lib/megillah-data";
-import { applyArticleEdit, searchArticles, type ArticleEdit } from "~/lib/megillah-text";
+import { applyArticleEdit, popularPeople, searchArticles, type ArticleEdit } from "~/lib/megillah-text";
 import { firestoreQuery } from "~/lib/firestore-rest";
 import type { Article } from "~/lib/megillah-public";
 
@@ -28,12 +28,13 @@ function stringList(value: unknown) {
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const year = Number(url.searchParams.get("year"));
-  const result = searchArticles(await articlesWithEdits(), {
+  const articles = await articlesWithEdits();
+  const result = searchArticles(articles, {
     q: url.searchParams.get("q") ?? "",
     tag: url.searchParams.get("tag") ?? "",
     decade: url.searchParams.get("decade") ?? "",
     year: Number.isFinite(year) && year > 1800 ? year : undefined,
     author: url.searchParams.get("author") ?? "",
   });
-  return Response.json(result);
+  return Response.json({ ...result, popular: popularPeople(articles) });
 }

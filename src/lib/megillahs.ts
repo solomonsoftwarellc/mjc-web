@@ -27,6 +27,22 @@ function fromDoc(id: string, data: Record<string, unknown>): Megillah {
   };
 }
 
+/** Issue numbers and dates only, without resolving cover or PDF URLs. */
+export async function listMegillahMeta(): Promise<
+  { issue: number; releaseDate: Date | null }[]
+> {
+  const snapshot = await getDocs(
+    query(collection(db, "megillahs"), orderBy("issue", "desc")),
+  );
+  return snapshot.docs.map((item) => {
+    const data = item.data();
+    return {
+      issue: Number(data.issue),
+      releaseDate: parseReleaseDate(data.releaseDate),
+    };
+  });
+}
+
 export async function getMegillahs(): Promise<ResolvedMegillah[]> {
   const snapshot = await getDocs(
     query(collection(db, "megillahs"), orderBy("issue", "desc")),

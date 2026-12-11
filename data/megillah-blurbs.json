@@ -116,8 +116,14 @@
   {
     "issue": 82,
     "date": "Jul 2004",
-    "blurb": "Siddur reading class, wedding ceremonies, Money Matters, brainteasers",
-    "source_notes": "Scanned; RapidOCR of pp.1-4 (TOC p.3; cover says Tammuz 5764, July 2004). Thin: only TOC read. Simchas not counted."
+    "blurb": "'The Role of Rabbis' editorial, Rabbi Yosef Bitton joins as the community's new rabbi after the rabbi search committee, first-ever Purim Masquerade Ball, Sisterhood Chanukah and Purim parties, Siddur reading class",
+    "source_notes": "Scanned newsletter; RapidOCR of pp.1-12. Simchas not counted. Site date Jul 2004."
+  },
+  {
+    "issue": 81,
+    "date": "Jan 2004",
+    "blurb": "Mashadi Youth Committee issue, mostly ads in the OCR'd pages",
+    "source_notes": "Scanned newsletter; RapidOCR of pp.1-12. Simchas not counted. THIN: only ads readable in pp.1-8. Content not confirmed."
   },
   {
     "issue": 80,
@@ -164,14 +170,14 @@
   {
     "issue": 73,
     "date": "Jul 2001",
-    "blurb": "Community synagogue approved, Board Members' questionnaire, Talmud Torah report, Tufts graduate profile",
-    "source_notes": "Scanned; RapidOCR of pp.1-4 (TOC p.3 partly cut off; cover Av 5761, July 2001). THIN: TOC incomplete. Simchas not counted."
+    "blurb": "Central Board engages Rabbi Hayyim Kassorla, editorial on boards and committees, summer Israel tour plans, Israel Day Parade, Photos of Israel contest, Talmud Torah report, Tufts graduate profile",
+    "source_notes": "Scanned newsletter; RapidOCR of pp.1-12. Simchas not counted."
   },
   {
     "issue": 72,
     "date": "Apr 2001",
-    "blurb": "Central Board, Sisterhood and Youth Committee reports, Mazal Tov, Viewpoints",
-    "source_notes": "Scanned; RapidOCR of pp.1-4 (TOC p.3). THIN: only section names readable, no article titles. Simchas not counted."
+    "blurb": "Welcome to Rabbi Hayyim Kassorla, group Bar Mitzvah Nov 2000, New Year's Revelation Party, Purim past and present, Israel Tour 2001, Israel Corner",
+    "source_notes": "Scanned newsletter; RapidOCR of pp.1-12. Simchas not counted."
   },
   {
     "issue": 71,
@@ -184,5 +190,335 @@
     "date": "Oct 2000",
     "blurb": "Graduation ceremony, Higher Education report, piece on Moshe Katsav, Talmud Torah and MYC financial reports",
     "source_notes": "Scanned; RapidOCR of pp.1-4 (TOC p.3; cover Cheshvan 5761, October 2000). Simchas not counted."
+  },
+  {
+    "issue": 69,
+    "date": "Jul 2000",
+    "blurb": "Editorial 'Who Wants to Be a Millionaire?', SHANS school update, push to encourage weddings among the youth",
+    "source_notes": "Scanned; RapidOCR of pp.1-4 (TOC on p.3/4). Simchas not counted."
+  },
+  {
+    "issue": 68,
+    "date": "Apr 2000",
+    "blurb": "Editorial 'The Death of Elian's Mother', Yom HaAtzmaut dinner, synagogue construction at 130 Steamboat Road, excessive parties in the community",
+    "source_notes": "Scanned; RapidOCR of pp.1-4 (TOC on p.3/4). Simchas not counted."
+  },
+  {
+    "issue": 67,
+    "date": "Jan 2000",
+    "blurb": "Editorial 'What We Did to Great Neck', North Shore Hebrew Academy position report, 1999 Community Bar Mitzvah",
+    "source_notes": "Scanned; RapidOCR of pp.1-4 (TOC on p.3/4). Simchas not counted. Cover says Shevat 5760, January 2000."
+  },
+  {
+    "issue": 66,
+    "date": "Oct 1999",
+    "blurb": "Editorial 'Breaking the Mold' on Mashadi weddings, MYC Israel Trip (July 1999), Y2K",
+    "source_notes": "Scanned; RapidOCR of pp.1-4 (TOC on p.3/4). Simchas not counted. Cover says Tishri-Cheshvan 5760, October 1999."
+  },
+  {
+    "issue": 65,
+    "date": "Jul 1999",
+    "blurb": "Editorial 'Free Your Mind', MYC Israel trip update, proposal to limit gifts at simchas, Higher Education Committee report",
+    "source_notes": "Scanned; RapidOCR of pp.1-4 (TOC on p.3/4). Simchas not counted."
+  },
+  {
+    "issue": 64,
+    "date": "Apr 1999",
+    "blurb": "Editorial 'Silent Crisis', Supervisory Council report, 1998 Community Bar Mitzvah photos",
+    "source_notes": "Scanned; RapidOCR of pp.1-4 (TOC on p.3/4). Simchas not counted. Cover says Nisan-Iyar 5759, April 1999, so the site's 'Apr 1998' for this issue looks like a typo for Apr 1999."
+  },
+  {
+    "issue": 63,
+    "date": "Jan 1999",
+    "blurb": "Guest editorial by a Great Neck North High student, Central Board end-of-term report, synagogue fundraising dinner",
+    "source_notes": "Scanned; RapidOCR of pp.1-4 (TOC on p.3). Simchas not counted. Cover says Tevet-Shevat 5759, January 1999."
+  },
+  {
+    "issue": 62,
+    "date": "Oct 1998",
+    "blurb": "MYC Israel Trip 1998, graduation ceremony, Talmud Torah financial report",
+    "source_notes": "Scanned; RapidOCR of pp.1-4 (TOC on p.3). Simchas not counted. Cover says Tishri-Cheshvan 5759, October 1998."
+  },
+  {
+    "issue": 61,
+    "date": "Jul 1998",
+    "blurb": "Editorial 'Road to Nowhere', Israel's 50th Independence Day party, MYC Purim 'Mystery' party and Purim play",
+    "source_notes": "Scanned; RapidOCR of pp.1-4 (TOC on p.3). Simchas not counted. Cover says Tammuz-Av 5758, July 1998."
+  },
+  {
+    "issue": 60,
+    "date": "Apr 1998",
+    "blurb": "Editorial 'Israel Turns Fifty', Money Matters on casino gambling, Modern Orthodox education, MYC ski trip",
+    "source_notes": "Scanned; RapidOCR of pp.1-4 (TOC on p.3). Simchas not counted. Cover says Nisan-Iyar 5758, April 1998."
+  },
+  {
+    "issue": 59,
+    "date": "Jan 1998",
+    "blurb": "Editorial 'Some Rain O' Lord', promoting sports, synagogue construction report",
+    "source_notes": "Scanned; RapidOCR of pp.1-4 (TOC on p.3). Simchas not counted. Cover says Tevet-Shevat 5758, January 1998."
+  },
+  {
+    "issue": 58,
+    "date": "Oct 1997",
+    "blurb": "Editorial 'To Be a Zionist', MYC Israel Trips 1997, annual Great Adventure Trip",
+    "source_notes": "Scanned; RapidOCR of pp.1-4 (TOC on p.3). Simchas not counted. Cover says Tishrei 5758, October 1997."
+  },
+  {
+    "issue": 57,
+    "date": "Jul 1997",
+    "blurb": "Editorial 'Members Only', Sisterhood trip to Niagara Falls, children's and elderly Purim parties",
+    "source_notes": "Scanned; RapidOCR of pp.1-4 (TOC on p.3). Simchas not counted. Cover says Tammuz 5757, July 1997."
+  },
+  {
+    "issue": 56,
+    "date": "Apr 1997",
+    "blurb": "Editorial 'Racism in the Melting Pot', MYC MoMA trip, MYC ski trip to Windham",
+    "source_notes": "Scanned; RapidOCR of pp.1-4 (TOC on p.3). Simchas not counted. Cover says Nisan 5757, April 1997."
+  },
+  {
+    "issue": 55,
+    "date": "Jan 1997",
+    "blurb": "Editorial 'A Lesson in Tolerance', MYC dance party at Tallulah, children's Hanukkah party",
+    "source_notes": "Scanned; RapidOCR of pp.1-4 (TOC on p.3). Simchas not counted. Cover says Shevat 5757, January 1997."
+  },
+  {
+    "issue": 54,
+    "date": "Oct 1996",
+    "blurb": "Editorial 'Is It Time to Adjust', Bar Mitzvah trip to Israel '96, MYC summer party, hiking-barbecue trip",
+    "source_notes": "Scanned; RapidOCR of pp.1-4 (TOC on p.3). Simchas not counted. Cover says Cheshvan 5757, October 1996."
+  },
+  {
+    "issue": 53,
+    "date": "Jul 1996",
+    "blurb": "Editorial 'Swans on the Shore', Higher Education Committee report, Central Board fundraising dinner, MYC financial report",
+    "source_notes": "Scanned; RapidOCR of pp.1-4 (TOC on p.3). Simchas not counted. Cover says Av 5756, July 1996."
+  },
+  {
+    "issue": 52,
+    "date": "Apr 1996",
+    "blurb": "Editorial on youth behavior and alcohol, Purim masquerade party for kids, Mashadi Teen Club costume party",
+    "source_notes": "Scanned; RapidOCR of pp.1-4 (TOC on p.3). Simchas not counted. Cover says Nisan 5756, April 1996. Editorial title not legible."
+  },
+  {
+    "issue": 51,
+    "date": "Jan 1996",
+    "blurb": "Editorial on Rabin's assassination, Public Affairs Committee report, MYC 'Party of the Year', Bar Mitzvah program",
+    "source_notes": "Scanned; RapidOCR of pp.1-4 (TOC on p.2/3). Simchas not counted."
+  },
+  {
+    "issue": 50,
+    "date": "Oct 1995",
+    "blurb": "Editorial 'Brother, Brother!', MYC Israel Trip 1995, MYC boat party, community Bar Mitzvah",
+    "source_notes": "Scanned; RapidOCR of pp.1-4 (TOC on p.2/3). Simchas not counted."
+  },
+  {
+    "issue": 49,
+    "date": "Jul 1995",
+    "blurb": "Editorial 'Betting Our Brains', Sisterhood trip to Washington, Public Affairs Committee report, community Bar Mitzvah classes",
+    "source_notes": "Scanned; RapidOCR of pp.1-4 (TOC on p.2/3). Simchas not counted."
+  },
+  {
+    "issue": 48,
+    "date": "Apr 1995",
+    "blurb": "Editorial 'Mashadi Women's Rights', Sisterhood's children's Purim party, report from MORA",
+    "source_notes": "Scanned; RapidOCR of pp.1-4 (TOC on p.2/3). Simchas not counted."
+  },
+  {
+    "issue": 47,
+    "date": "Jan 1995",
+    "blurb": "Editorial 'The Other Dimension', Concerned Mashadi Parents report, Sisterhood Chanukah party for Bat Mitzvah girls",
+    "source_notes": "Scanned; RapidOCR of pp.1-4 (TOC on p.2/3). Simchas not counted. Chanukah party detail partly illegible."
+  },
+  {
+    "issue": 46,
+    "date": "Oct 1994",
+    "blurb": "Editorials 'Social Concern' and 'A Fruit-rich Branch Bows Down', Concerned Mashadi Parents report, community Bar Mitzvah celebration (26 boys split into two groups)",
+    "source_notes": "Scanned; RapidOCR of pp.1-4 (TOC on p.2/3). Simchas not counted."
+  },
+  {
+    "issue": 45,
+    "date": "Jul 1994",
+    "blurb": "Editorials 'Post Election Worries' and 'A Question of Priorities', Higher Education report on college graduates, 'Planning for the Future' report",
+    "source_notes": "Scanned; RapidOCR of pp.1-4 (contents on p.2/3). Simchas not counted. Cover says Av 5754, July 1994."
+  },
+  {
+    "issue": 44,
+    "date": "Apr 1994",
+    "blurb": "Megillah welcomes new editorial staff, MYC Purim masquerade party, children's Purim party, MYC 1993 financial report",
+    "source_notes": "Scanned; RapidOCR of pp.1-4 (contents on p.2/3). Simchas not counted. Cover says Iyar 5754, April 1994, so the site's 'Jul 1994' for issue 44 (same as issue 45) looks wrong."
+  },
+  {
+    "issue": 43,
+    "date": "Jan 1994",
+    "blurb": "MYC's first Formal Dance & Dinner, children's Chanukah party with an Israel-tickets raffle, Israel Trip 1994 plans",
+    "source_notes": "Scanned; RapidOCR of pp.1-4 (contents on p.2/3). Simchas not counted. Cover says Shevat 5754, January 1994."
+  },
+  {
+    "issue": 42,
+    "date": "Oct 1993",
+    "blurb": "Cover only",
+    "source_notes": "Scanned newsletter; RapidOCR of pp.1-12. Simchas not counted. THIN: the site's PDF is a single page (cover), so contents could not be read."
+  },
+  {
+    "issue": 41,
+    "date": "Jul 1993",
+    "blurb": "Editorial 'If Not Now, When?', Synagogue Construction Committee report, boys karate class end-of-season party, annual community bar mitzvah ceremony",
+    "source_notes": "Scanned; RapidOCR of pp.1-4 (contents on p.2/3). Simchas not counted. Cover says Tammuz 5753, July 1993."
+  },
+  {
+    "issue": 40,
+    "date": "Apr 1993",
+    "blurb": "Editorial 'The Lesson of Somalia', Sisterhood Purim party for children, MYC December 31st party, MYC 1992 financial report",
+    "source_notes": "Scanned; RapidOCR of pp.1-4 (contents on p.2/3). Simchas not counted. Cover says Nisan 5753, April 1993."
+  },
+  {
+    "issue": 39,
+    "date": "Jan 1993",
+    "blurb": "Editorial 'Year of the Women', community group Bar Mitzvah ceremony, MYC dance party at Shaare Tova Ballroom",
+    "source_notes": "Scanned; RapidOCR of pp.1-4 (contents on p.2/3). Simchas not counted. Cover says Tevet 5753, January 1993."
+  },
+  {
+    "issue": 38,
+    "date": "Oct 1992",
+    "blurb": "Editorial 'A Crossroads in Our History', MYC Israel trip report, boat party, Great Adventure trip, Hatzoloh raffle",
+    "source_notes": "Scanned; RapidOCR of pp.1-4 (contents on p.2). Simchas not counted. Cover says Tishri 5753, October 1992."
+  },
+  {
+    "issue": 37,
+    "date": "Jul 1992",
+    "blurb": "Editorial on guilt and fear as results of Diaspora, community group Bar Mitzvah ceremony (16 boys), Sisterhood Purim party, MYC sports and dance night",
+    "source_notes": "Scanned; RapidOCR of pp.1-4 (contents on p.2). Simchas not counted. Cover says Tammuz 5752, July 1992."
+  },
+  {
+    "issue": 36,
+    "date": "Apr 1992",
+    "blurb": "Editorial 'Let Us Be Counted', ten-day MYC trip visiting Maimonides' birthplace and the Jewish quarter, Sisterhood Chanukah party, MYC 'Party of the Year'",
+    "source_notes": "Scanned; RapidOCR of pp.1-4 (contents on p.2). Simchas not counted. Cover says Nisan 5752, April 1992."
+  },
+  {
+    "issue": 35,
+    "date": "Jan 1992",
+    "blurb": "Editorial 'The Silent Majority: Impartial or Apathetic?', MYC trip to Spain (Dec 24 - Jan 2), MYC Party of the Year on Dec 31",
+    "source_notes": "Scanned; RapidOCR of pp.1-4 (contents on p.2). Simchas not counted. Cover says Shevat 5752, January 1992."
+  },
+  {
+    "issue": 34,
+    "date": "Oct 1991",
+    "blurb": "Young Mashadis for Israel and Friends of the IDF pieces, rafting trip, youth committee financial report",
+    "source_notes": "Scanned newsletter; RapidOCR of pp.1-12. Simchas not counted. THIN: mostly ads and partly Farsi; low OCR confidence."
+  },
+  {
+    "issue": 33,
+    "date": "Jul 1991",
+    "blurb": "Israel & Zionism subcommittee report, Talmud Torah, summer greetings from advertisers",
+    "source_notes": "Scanned newsletter; RapidOCR of pp.1-12. Simchas not counted. THIN: mostly ads; low OCR confidence."
+  },
+  {
+    "issue": 32,
+    "date": "Apr 1991",
+    "blurb": "December 31st party discussion, Purim masquerade party, Sisterhood children's Chanukah party, lobbying trip to Washington",
+    "source_notes": "Scanned small-format issue; RapidOCR of pp.1-4. Simchas not counted. Page 2 has a contents list but no article titles beyond report names."
+  },
+  {
+    "issue": 31,
+    "date": "Sep 1990",
+    "blurb": "Editorial on publishing an annual budget report, 1990 graduation ceremony with graduates list, Yom HaAtzmaut dinner, summer Israel trip 1990",
+    "source_notes": "Scanned small-format issue; RapidOCR of pp.1-4. Simchas not counted."
+  },
+  {
+    "issue": 30,
+    "date": "Mar 1990",
+    "blurb": "First Annual Mashadi Art Exhibition, teenager party on Nov 18, NYC Marathon finishers from the community, Bar Mitzvah prep classes",
+    "source_notes": "Scanned small-format issue; RapidOCR of pp.1-4. Simchas not counted."
+  },
+  {
+    "issue": 29,
+    "date": "Nov 1989",
+    "blurb": "Graduation ceremony (high school and 13 college graduates), first annual Higher Education Committee fund-raising dinner, trip to Liberty Island",
+    "source_notes": "Scanned small-format issue; RapidOCR of pp.1-4. Simchas not counted. Cover says Cheshvan 5750, November 1989."
+  },
+  {
+    "issue": 28,
+    "date": "Jun 1989",
+    "blurb": "History of Mashadi Jews series, 'Fake Letters to the Fake Editor', two new community newsletters announced, Mazal Tov column",
+    "source_notes": "Scanned newsletter; RapidOCR of pp.1-12. Simchas not counted. Cover says Sivan 5749, June 1989."
+  },
+  {
+    "issue": 27,
+    "date": "Dec 1988",
+    "blurb": "Israel trip Summer 1988 (over 170 community members on trips), Higher Education graduation ceremony, History of Mashadi Jews series, Fake Letters to the Fake Editor",
+    "source_notes": "Scanned newsletter; RapidOCR of pp.1-12. Simchas not counted. Date is from the site."
+  },
+  {
+    "issue": 26,
+    "date": "Jul 1988",
+    "blurb": "Rally for Israeli solidarity at Shaare Tova, new Hebrew book on the history of the Mashadis, graduates lists, Hatzoloh appeal",
+    "source_notes": "Scanned newsletter; RapidOCR of pp.1-12. Simchas not counted. Date is from the site."
+  },
+  {
+    "issue": 25,
+    "date": "Jan 1988",
+    "blurb": "1987 graduation ceremony, tour of Brookhaven National Laboratory (Aug 31, 1987), special Chanukah visit to an old age home, youth Chanukah party",
+    "source_notes": "Scanned newsletter; RapidOCR of pp.1-12. Simchas not counted."
+  },
+  {
+    "issue": 24,
+    "date": "Sep 1987",
+    "blurb": "Youth trip to Israel 1987 recap, Israel Museum exhibition on Mashadi Jewish heritage, Talmud Torah report",
+    "source_notes": "Scanned newsletter; RapidOCR of pp.1-12. Simchas not counted. Cover shows Bat Chayil participants 1987-5747."
+  },
+  {
+    "issue": 23,
+    "date": "Apr 1987",
+    "blurb": "Passover quiz 'Who Knows One?', youth ping-pong tournament with Israel Bond prize, Israel trip plans, ski trip, Chanukah party",
+    "source_notes": "Scanned newsletter; RapidOCR of full pages listed. Simchas not counted. Pages 1-9 OCR'd."
+  },
+  {
+    "issue": 21,
+    "date": "Sep 1986",
+    "blurb": "A Diary of the Trip to Israel by Allen Hakim, 1986 youth group trip to Israel, library's new hours",
+    "source_notes": "Scanned newsletter; RapidOCR of full pages listed. Simchas not counted. Pages 1-9 OCR'd."
+  },
+  {
+    "issue": 20,
+    "date": "No date recorded",
+    "blurb": "Israel Independence Day party, youth trip to Israel and rafting trip, graduations",
+    "source_notes": "Scanned newsletter; RapidOCR of full pages listed. Simchas not counted. Pages 1-9 OCR'd. No date on the site or on the cover."
+  },
+  {
+    "issue": 19,
+    "date": "Apr 1986",
+    "blurb": "Photography contest devoted to Israel, ski trip with over 140 youngsters, Purim parties for children and for the elderly women",
+    "source_notes": "Scanned newsletter; RapidOCR of full pages listed. Simchas not counted. Pages 1-7 OCR'd. Cover says Nissan 5746, April 1986."
+  },
+  {
+    "issue": 18,
+    "date": "Feb 1986",
+    "blurb": "'A Mother's Letter from Israel', Tu B'Shvat (Ilanot) party, ski trip, plans for a retirement home in Israel",
+    "source_notes": "Scanned newsletter; RapidOCR of full pages listed. Simchas not counted. Pages 1-7 OCR'd."
+  },
+  {
+    "issue": 17,
+    "date": "Dec 1985",
+    "blurb": "Chanukah party, New Year's Eve party for the youth on Dec 31, tennis games, Board report on a retirement home in Israel",
+    "source_notes": "Scanned newsletter; RapidOCR of full pages listed. Simchas not counted. Pages 1-7 OCR'd."
+  },
+  {
+    "issue": 10,
+    "date": "Jun 1984",
+    "blurb": "Shavuot piece, library committee, Mazel Tov column",
+    "source_notes": "Scanned newsletter; RapidOCR of full pages listed. Simchas not counted. THIN: newsletter text mostly illegible; read from pp.1-6 only."
+  },
+  {
+    "issue": 6,
+    "date": "Feb 1984",
+    "blurb": "Israel Chamber Orchestra event (Feb 25), newsletter editorial, Israeli folk dance classes, congratulations column",
+    "source_notes": "Scanned newsletter; RapidOCR of full pages listed. Simchas not counted. Cover says Volume 1 No. 6, Feb 1984. Pp.1-6 read."
+  },
+  {
+    "issue": 1,
+    "date": "Sep 1983",
+    "blurb": "First newsletter, timed for Rosh Hashanah, High Holiday calendar, men's and women's sports nights at Usdan Center",
+    "source_notes": "Scanned newsletter; RapidOCR of full pages listed. Simchas not counted. 4-page issue fully OCR'd (cover: Congregation Shaare Tova Youth Committee Newsletter)."
   }
 ]

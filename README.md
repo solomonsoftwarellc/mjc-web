@@ -44,7 +44,7 @@ Short blurbs live in `data/megillah-blurbs.json` as `{ issue, date, blurb, sourc
 
 Search matches names in a forgiving way: case, punctuation, and common transliteration spellings (`Hakimi` / `Hakimy`, `Dilamani` / `Dilmanian`) still find each other, and the records stay separate. Results are grouped by issue, with the page, a snippet, and a link that opens the reader on that page. Filters cover subject, decade, year, and author. Name suggestions come from the people index.
 
-`GET /api/megillah/throwback` returns the “Today in Megillah history” selection as JSON, including `socialText` ready to paste into a post. The same section is on `/megillah`, with a **Copy for a social post** button. It prefers this calendar month in earlier years, then a stable daily throwback when nothing matches.
+`GET /api/megillah/throwback` returns the “Today in Megillah history” selection as JSON, including `socialText` ready to paste into a post. The same section is on `/megillah`, with a **Copy for a social post** button. It uses every ingested issue: this calendar month in earlier years, then a stable daily throwback when nothing matches. `/sitemap.xml` lists the archive and each issue page. Sharing an issue link uses that issue’s cover as the preview image.
 
 ## Accounts, comments, and likes
 
@@ -96,10 +96,11 @@ npm run export:subscribers
 
 ## Known archive metadata problems
 
-These are recorded, not corrected:
+Corrected from the printed covers: issue 64 is April 1999 (it had been stored as April 1998), and issue 44 is April 1994 (it had been stored as July 1994, the same month as issue 45).
 
-- Issue 64 is dated April 1998 but sits between issue 63 (January 1999) and issue 65 (July 1999). Issue 60 is also dated April 1998.
-- Issues 44 and 45 are both dated July 1994.
+Still recorded, not corrected:
+
+- Issue 60 is also dated April 1998.
 - Issues 8 and 9 are both dated May 1984, and their cover files are byte-identical. The shared cover reads “Volume 1 No. 8-9 April/May 1984”. Neither has a PDF.
 - Issues 4 and 5 share one cover file. The masthead on that image reads as issue 5, January–February 1985, while issue 4’s stored date is December 1983. Issue 5 has no release date and no PDF.
 - No release date: issues 5, 7, 11, 13–16, 20, 22, 86–90, and 97. Issue 97 does have a PDF and a cover; the PDF is the January 2011 issue (its pages say Number 97).

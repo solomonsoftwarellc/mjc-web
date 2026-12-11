@@ -289,15 +289,18 @@ async function uploadImage(issue: number, page: number, file: string) {
   const objectPath = pageImagePath(issue, page);
   const bytes = await readFile(file);
   const url = `https://firebasestorage.googleapis.com/v0/b/${bucket}/o?uploadType=media&name=${encodeURIComponent(objectPath)}`;
-  const response = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "image/jpeg" },
-    body: bytes,
-  });
-  if (!response.ok) {
-    const detail = await response.text();
-    throw new Error(`Upload failed for ${objectPath}: ${response.status} ${detail.slice(0, 200)}`);
+  let detail = "";
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "image/jpeg" },
+      body: bytes,
+    });
+    if (response.ok) return;
+    detail = await response.text();
+    await new Promise((resolve) => setTimeout(resolve, 1500 * attempt));
   }
+  throw new Error(`Upload failed for ${objectPath}: ${detail.slice(0, 200)}`);
 }
 
 async function writePeopleRollup() {

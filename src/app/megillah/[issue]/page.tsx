@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { blurbFor, loadBundledBlurbs, loadIssueIndex } from "~/lib/megillah-data";
 import { applyArticleEdit, type ArticleEdit } from "~/lib/megillah-text";
-import { formatIssueDate } from "~/lib/megillah-public";
+import { formatIssueDate, storageMediaUrl } from "~/lib/megillah-public";
 import { firestoreQuery } from "~/lib/firestore-rest";
 import { getLikeCounts, getMegillah } from "~/lib/megillahs";
 import SiteShell from "~/components/SiteShell";
@@ -15,9 +15,31 @@ type Search = { page?: string };
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const issue = Number(params.issue);
+  if (!Number.isInteger(issue) || issue <= 0) return { title: "Megillah" };
+  const megillah = await getMegillah(issue);
+  const dateLabel = formatIssueDate(megillah?.releaseDate ?? null);
+  const blurb = blurbFor(issue);
+  const description = blurb
+    ? `Issue ${issue}${dateLabel === "No date recorded" ? "" : `, ${dateLabel}`}. ${blurb}`
+    : `Read issue ${issue} of Megillah, the magazine of the Mashadi Youth Committee.`;
+  const cover = megillah?.thumbnailPathOnFirebaseStorage
+    ? storageMediaUrl(megillah.thumbnailPathOnFirebaseStorage)
+    : undefined;
   return {
-    title: Number.isFinite(issue) ? `Issue ${issue}` : "Megillah",
-    description: "Read this issue of Megillah, the magazine of the Mashadi Youth Committee.",
+    title: `Issue ${issue}`,
+    description,
+    openGraph: {
+      title: `Megillah issue ${issue}`,
+      description,
+      type: "article",
+      images: cover ? [{ url: cover, alt: `Cover of Megillah issue ${issue}` }] : undefined,
+    },
+    twitter: {
+      card: cover ? "summary_large_image" : "summary",
+      title: `Megillah issue ${issue}`,
+      description,
+      images: cover ? [cover] : undefined,
+    },
   };
 }
 

@@ -557,6 +557,15 @@ export function collectPeople(articles: Article[]): PersonRecord[] {
   return [...groups.values()].sort((a, b) => a.name.localeCompare(b.name));
 }
 
+/** Names that show up most often, for an empty search box. */
+export function popularPeople(articles: Article[], limit = 8) {
+  return collectPeople(articles)
+    .filter((person) => person.kind === "person" && person.name.split(/\s+/).length >= 2)
+    .sort((a, b) => b.mentions.length - a.mentions.length || a.name.localeCompare(b.name))
+    .slice(0, limit)
+    .map((person) => ({ name: person.name, kind: person.kind }));
+}
+
 export type ArticleEdit = {
   title?: string;
   authors?: string[];

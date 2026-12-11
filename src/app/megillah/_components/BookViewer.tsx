@@ -235,6 +235,11 @@ function PageFrame({
   spine?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    setLoaded(false);
+    setFailed(false);
+  }, [issue, page]);
   return (
     <div className={`relative bg-[#f7f3ea] shadow-[0_24px_50px_-28px_rgba(13,34,79,0.65)] ${spine ? "border-l border-[#0d224f]/10" : ""} ${className}`}>
       {failed ? (
@@ -242,15 +247,21 @@ function PageFrame({
           Page {page} isn’t available yet.
         </div>
       ) : (
-        // Already a sized JPEG in Storage; skip the image optimizer on page turns.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={pageImageUrl(issue, page)}
-          alt={`Issue ${issue}, page ${page}`}
-          className="max-h-[70vh] w-full object-contain"
-          draggable={false}
-          onError={() => setFailed(true)}
-        />
+        <>
+          {!loaded && (
+            <div className="absolute inset-0 min-h-[40vh] animate-pulse bg-[#efe8d8]" aria-hidden="true" />
+          )}
+          {/* Already a sized JPEG in Storage; skip the image optimizer on page turns. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={pageImageUrl(issue, page)}
+            alt={`Issue ${issue}, page ${page}`}
+            className={`max-h-[70vh] w-full object-contain ${loaded ? "" : "opacity-0"}`}
+            draggable={false}
+            onLoad={() => setLoaded(true)}
+            onError={() => setFailed(true)}
+          />
+        </>
       )}
     </div>
   );

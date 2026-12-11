@@ -33,9 +33,17 @@ export default function SearchBox() {
   const [year, setYear] = useState("");
   const [author, setAuthor] = useState("");
   const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
+  const [popular, setPopular] = useState<Suggestion[]>([]);
   const [matchedPeople, setMatchedPeople] = useState<string[]>([]);
   const [groups, setGroups] = useState<Group[] | null>(null);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    void fetch("/api/megillah/search")
+      .then((response) => response.json())
+      .then((body: { popular?: Suggestion[] }) => setPopular(body.popular ?? []))
+      .catch(() => setPopular([]));
+  }, []);
 
   useEffect(() => {
     const query = q.trim();
@@ -82,6 +90,24 @@ export default function SearchBox() {
         className="mt-2 h-12 w-full rounded-md border border-input bg-background px-4 font-sans text-base shadow-sm outline-none ring-brand focus:ring-2"
         autoComplete="off"
       />
+      {q.trim().length < 2 && popular.length > 0 && (
+        <div className="mt-3">
+          <p className="font-sans text-sm text-muted-foreground">Try a name</p>
+          <ul className="mt-2 flex flex-wrap gap-2" aria-label="Popular names">
+            {popular.map((person) => (
+              <li key={person.name}>
+                <button
+                  type="button"
+                  className="rounded-full border border-border px-3 py-1 font-sans text-sm hover:border-brand"
+                  onClick={() => setQ(person.name)}
+                >
+                  {person.name}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {suggestions.length > 0 && (
         <ul className="mt-2 flex flex-wrap gap-2" aria-label="Name suggestions">
           {suggestions.map((person) => (
@@ -130,7 +156,14 @@ export default function SearchBox() {
         />
       </div>
       <div aria-live="polite" className="mt-4">
-        {loading && <p className="text-sm text-muted-foreground">Searching…</p>}
+        {loading && (
+          <div className="space-y-3" aria-live="polite">
+            <p className="text-sm text-muted-foreground">Searching…</p>
+            <div className="h-4 w-40 animate-pulse rounded bg-muted" />
+            <div className="h-20 animate-pulse rounded bg-muted" />
+            <div className="h-20 animate-pulse rounded bg-muted" />
+          </div>
+        )}
         {groups && !loading && (
           <p className="text-sm text-muted-foreground">
             {resultCount === 0
