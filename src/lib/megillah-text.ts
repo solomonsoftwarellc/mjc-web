@@ -233,8 +233,7 @@ export function extractToc(pages: { page: number; text: string }[]): TocEntry[] 
       if (!match) continue;
       const title = cleanTitle(match[1] ?? "");
       const pageNumber = Number(match[2]);
-      if (!title || TOC_SKIP.test(title)) continue;
-      if (!/[A-Za-z]/.test(title) || title.length > 90) continue;
+      if (!plausibleTitle(title)) continue;
       if (!Number.isFinite(pageNumber) || pageNumber < 1 || pageNumber > 400) continue;
       const key = `${fold(title)}|${pageNumber}`;
       if (seen.has(key)) continue;
@@ -253,6 +252,21 @@ function cleanTitle(value: string) {
     .trim();
 }
 
+/** Drop OCR noise and staff-column mashups that are not article titles. */
+function plausibleTitle(title: string) {
+  if (title.length < 5 || title.length > 90) return false;
+  if (TOC_SKIP.test(title)) return false;
+  if (/^[^A-Za-z]/.test(title)) return false;
+  if (/[|@=<>]/.test(title) || (title.match(/:/g) ?? []).length > 1) return false;
+  if (/managing editors|associate editors|editorial staff|table of contents/i.test(title)) return false;
+  const words = title.split(/\s+/).filter(Boolean);
+  if (words.filter((word) => word.length === 1).length >= 2) return false;
+  const letters = (title.match(/\p{L}/gu) ?? []).length;
+  const minimum = words.length === 1 ? 5 : 8;
+  if (letters < minimum || letters / title.length < 0.55) return false;
+  return true;
+}
+
 function fallbackHeadings(pages: { page: number; text: string }[]): TocEntry[] {
   const entries: TocEntry[] = [];
   const seen = new Set<string>();
@@ -262,12 +276,10 @@ function fallbackHeadings(pages: { page: number; text: string }[]): TocEntry[] {
       .map((line) => line.trim())
       .filter(Boolean);
     const heading = lines.find((line) => {
-      if (line.length < 8 || line.length > 70) return false;
-      if (!/[A-Za-z]/.test(line)) return false;
       if (/megillah|page\s+\d|number\s+#?\d|published by|disclaimer/i.test(line))
         return false;
       if ((line.match(/\s/g) ?? []).length > 10) return false;
-      return true;
+      return plausibleTitle(cleanTitle(line));
     });
     if (!heading) continue;
     const title = cleanTitle(heading);
@@ -280,9 +292,32 @@ function fallbackHeadings(pages: { page: number; text: string }[]): TocEntry[] {
   return entries;
 }
 
+function articleBody(text: string) {
+  return text
+    .split("\n")
+    .filter((line) => {
+      const trimmed = line.trim();
+      if (!trimmed) return false;
+      // Running headers and contents leaders mention every subject in the issue.
+      if (/^megillah\b/i.test(trimmed)) return false;
+      if (/(?:[.\u2026\u00b7]\s*){4,}\d{1,3}\s*$/.test(trimmed)) return false;
+      return true;
+    })
+    .join("\n")
+    .slice(0, 4000);
+}
+
 export function tagText(title: string, text: string): string[] {
-  const haystack = `${title}\n${text.slice(0, 4000)}`;
-  return TAG_RULES.filter((rule) => rule.re.test(haystack)).map((rule) => rule.tag);
+  const body = articleBody(text);
+  // Shabbat appears in running headers, so it only counts in the title.
+  const tags = TAG_RULES.filter((rule) => {
+    if (rule.tag === "holiday" && /\bshabbat\b/i.test(body) && !rule.re.test(title.replace(/\bshabbat\b/gi, ""))) {
+      const withoutShabbat = body.replace(/\bshabbat\b/gi, "");
+      return rule.re.test(title) || rule.re.test(withoutShabbat);
+    }
+    return rule.re.test(title) || rule.re.test(body);
+  }).map((rule) => rule.tag);
+  return tags;
 }
 
 export function extractEventDate(text: string, issueDate: string | null): string | null {
@@ -315,11 +350,27 @@ export function extractEventDate(text: string, issueDate: string | null): string
   return null;
 }
 
+const NOT_NAMES = new Set([
+  "dating", "reading", "empire", "disaster", "chair", "high", "baby", "girls",
+  "chicken", "index", "price", "consumer", "medical", "emergency", "certified",
+  "development", "ancient", "advanced", "contests", "models", "times", "deep",
+  "love", "story", "within", "report", "board", "section", "photos", "humor",
+  "advice", "education", "women", "snakes", "return", "message", "committee",
+  "youth", "persian", "blue", "sky", "charcoal", "sales", "boost", "free",
+  "rides", "year", "community", "through", "endowment", "future", "securing",
+]);
+
 export function extractAuthors(text: string): string[] {
+  const head = text.replace(/\s+/g, " ").slice(0, 500);
   const match =
-    /\b[Bb]y[:\s]+([A-Z][a-z'’.-]+(?:\s+[A-Z][a-z'’.-]+){0,3})/.exec(text);
+    /(?:^|\.\s+)[Bb]y[:\s]+(?:(?:Mr|Mrs|Ms|Dr|Rabbi|President)\.?\s+)?([A-Z][a-z'’.-]+(?:\s+[A-Z][a-z'’.-]+){1,2})/.exec(
+      head,
+    );
   const name = cleanPersonName(match?.[1] ?? "");
-  if (!name || name.split(/\s+/).some((part) => STOP_WORDS.has(part.toLowerCase()))) {
+  const parts = name.split(/\s+/).filter(Boolean);
+  if (parts.length < 2) return [];
+  if (parts.some((part) => part.endsWith("-") || part.length < 2)) return [];
+  if (parts.some((part) => STOP_WORDS.has(part.toLowerCase()) || NOT_NAMES.has(part.toLowerCase()))) {
     return [];
   }
   return [name];
@@ -374,12 +425,12 @@ export function extractMentions(pages: { page: number; text: string }[]): Mentio
     for (const match of softened.matchAll(
       /\b(?:Mr|Mrs|Ms|Dr|Rabbi|President)\.?\s+([A-Z][a-z'’-]{2,}(?:\s+[A-Z][a-z'’-]{2,}){0,2})\b/g,
     )) {
-      considerPerson(match[1] ?? "", page.page, push);
+      considerPerson(match[1] ?? "", page.page, push, true);
     }
     for (const match of softened.matchAll(
-      /\b([A-Z][a-z'’-]{2,}\s+[A-Z][a-z'’-]{2,}(?:\s+[A-Z][a-z'’-]{2,})?)\b/g,
+      /\b([A-Z][a-z'’-]{2,}\s+[A-Z][a-z'’-]{2,})\b/g,
     )) {
-      considerPerson(match[1] ?? "", page.page, push);
+      considerPerson(match[1] ?? "", page.page, push, false);
     }
   }
   return mentions.slice(0, 80);
@@ -389,15 +440,45 @@ function considerPerson(
   raw: string,
   page: number,
   push: (name: string, kind: EntityKind, page: number) => void,
+  titled: boolean,
 ) {
   const name = cleanPersonName(raw);
-  const parts = name.split(/\s+/);
-  if (parts.length < 2 || parts.length > 3) return;
-  if (parts.some((part) => part.length > 18 || /(.)\1\1/i.test(part))) return;
-  if (parts.some((part) => STOP_WORDS.has(part.toLowerCase().replace(/[.'’]/g, "")))) return;
+  const parts = name.split(/\s+/).filter(Boolean);
+  if (parts.length < (titled ? 1 : 2) || parts.length > (titled ? 3 : 2)) return;
+  if (parts.some((part) => part.length > 18 || part.endsWith("-") || /(.)\1\1/i.test(part))) return;
+  if (
+    parts.some((part) => {
+      const word = part.toLowerCase().replace(/[.'’]/g, "");
+      return STOP_WORDS.has(word) || NOT_NAMES.has(word);
+    })
+  ) {
+    return;
+  }
   if (DICTIONARY.some((entry) => fold(entry.name) === fold(name))) return;
   if (!parts.every((part) => /\p{L}/u.test(part))) return;
   push(name, "person", page);
+}
+
+function nextTitleOnSameOrLater(sorted: TocEntry[], index: number) {
+  return sorted[index + 1]?.title ?? null;
+}
+
+/** Keep the words that belong to this title when several articles share a page. */
+function excerptForTitle(joined: string, title: string, nextTitle: string | null) {
+  const haystack = joined.toLowerCase();
+  const needle = title.toLowerCase().slice(0, 40);
+  const start = needle.length >= 8 ? haystack.indexOf(needle) : -1;
+  if (start < 0) return joined;
+  let end = joined.length;
+  if (nextTitle) {
+    const nextNeedle = nextTitle.toLowerCase().slice(0, 40);
+    if (nextNeedle.length >= 8) {
+      const nextAt = haystack.indexOf(nextNeedle, start + needle.length);
+      if (nextAt > start) end = nextAt;
+    }
+  }
+  const excerpt = joined.slice(start, end).trim();
+  return excerpt.length >= 40 ? excerpt : joined;
 }
 
 export function buildArticles(input: {
@@ -421,11 +502,11 @@ export function buildArticles(input: {
     const pageStart = entry.page;
     const pageEnd = next ? Math.max(pageStart, next.page - 1) : Math.max(pageStart, lastPage);
     const slice = input.pages.filter((page) => page.page >= pageStart && page.page <= pageEnd);
-    const text = slice
+    const joined = slice
       .map((page) => page.text.trim())
       .filter(Boolean)
-      .join("\n\n")
-      .slice(0, 100_000);
+      .join("\n\n");
+    const text = excerptForTitle(joined, entry.title, nextTitleOnSameOrLater(sorted, index)).slice(0, 100_000);
     let id = `${input.issue}-p${pageStart}-${slugify(entry.title)}`;
     if (usedIds.has(id)) id = `${id}-${index + 1}`;
     usedIds.add(id);

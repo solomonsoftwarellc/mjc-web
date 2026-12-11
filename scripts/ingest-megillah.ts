@@ -68,14 +68,25 @@ async function main() {
     queue.push(issue);
   }
   console.log(`ingesting ${queue.length} issue(s): ${queue.map((issue) => issue.issue).join(", ") || "(none)"}`);
+  const failures: { issue: number; error: string }[] = [];
   for (const issue of queue) {
     try {
       await ingestIssue(issue);
+      await writePeopleRollup();
     } catch (error) {
-      console.error(`issue ${issue.issue} failed`, error);
+      const message = error instanceof Error ? error.message : String(error);
+      console.error(`issue ${issue.issue} failed`, message);
+      failures.push({ issue: issue.issue, error: message });
+      await writeFile(
+        path.join(root, "data", "megillah-ingest-failures.json"),
+        JSON.stringify({ updatedAt: new Date().toISOString(), failures }, null, 2),
+      );
     }
   }
   await writePeopleRollup();
+  if (failures.length === 0) {
+    await rm(path.join(root, "data", "megillah-ingest-failures.json"), { force: true });
+  }
 }
 
 async function listIssues(): Promise<RemoteIssue[]> {

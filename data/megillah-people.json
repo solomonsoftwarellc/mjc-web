@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T17:38:57.144Z",
+  "generatedAt": "2026-12-11T17:44:45.604Z",
   "people": [
     {
       "name": "Aaron Aziz",
@@ -16,9 +16,9 @@
       ]
     },
     {
-      "name": "Abigail Wolkowicz Ohayon",
+      "name": "Abigail Wolkowicz",
       "kind": "person",
-      "looseKey": "bglwlkwczhn",
+      "looseKey": "bglwlkwcz",
       "aliases": [],
       "mentions": [
         {
@@ -26,6 +26,20 @@
           "articleId": "100-p19-engagements",
           "page": 19,
           "title": "Engagements"
+        }
+      ]
+    },
+    {
+      "name": "Abraham Efraim",
+      "kind": "person",
+      "looseKey": "brhmfrm",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p34-farsi-section",
+          "page": 36,
+          "title": "Farsi Section"
         }
       ]
     },
@@ -44,16 +58,22 @@
       ]
     },
     {
-      "name": "Achaemenid Empire",
+      "name": "Adam",
       "kind": "person",
-      "looseKey": "xmndmpr",
+      "looseKey": "dm",
       "aliases": [],
       "mentions": [
         {
+          "issue": 100,
+          "articleId": "100-p31-share-raxamim-board-report",
+          "page": 31,
+          "title": "Shaare Rachamim Board Report"
+        },
+        {
           "issue": 102,
-          "articleId": "102-p14-who-are-ur-role-models-edugation",
-          "page": 14,
-          "title": "Who are our Role Models: EDUGATION"
+          "articleId": "102-p21-this-section-has-bin-dedicated-by",
+          "page": 21,
+          "title": "This section has been dedicated by"
         }
       ]
     },
@@ -95,9 +115,9 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
@@ -105,26 +125,6 @@
       "name": "Adam Livi",
       "kind": "person",
       "looseKey": "dmlv",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 100,
-          "articleId": "100-p14-parasha-humor",
-          "page": 16,
-          "title": "Parasha Humor"
-        },
-        {
-          "issue": 100,
-          "articleId": "100-p19-engagements",
-          "page": 20,
-          "title": "Engagements"
-        }
-      ]
-    },
-    {
-      "name": "Adam Livi Dating",
-      "kind": "person",
-      "looseKey": "dmlvdtng",
       "aliases": [],
       "mentions": [
         {
@@ -138,6 +138,18 @@
           "articleId": "100-p3-the-return-of-megillah",
           "page": 3,
           "title": "The Return of Megillah"
+        },
+        {
+          "issue": 100,
+          "articleId": "100-p14-parasha-humor",
+          "page": 16,
+          "title": "Parasha Humor"
+        },
+        {
+          "issue": 100,
+          "articleId": "100-p19-engagements",
+          "page": 20,
+          "title": "Engagements"
         }
       ]
     },
@@ -156,20 +168,6 @@
       ]
     },
     {
-      "name": "Advanced Siddur Reading",
-      "kind": "person",
-      "looseKey": "dvncdsdrdng",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p24-va-j-fi",
-          "page": 33,
-          "title": "‘ Va J Fee"
-        }
-      ]
-    },
-    {
       "name": "Aes Ayes",
       "kind": "person",
       "looseKey": "s",
@@ -184,20 +182,6 @@
       ]
     },
     {
-      "name": "After Nebuchadnezzar",
-      "kind": "person",
-      "looseKey": "ftrnbxdnzr",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p11-iranian-jewry-the-end-and-the-heritage",
-          "page": 11,
-          "title": "Iranian Jewry: The End and the HERITAGE"
-        }
-      ]
-    },
-    {
       "name": "Aggressive Budget",
       "kind": "person",
       "looseKey": "grsvbdgt",
@@ -208,6 +192,20 @@
           "articleId": "100-p31-share-raxamim-board-report",
           "page": 31,
           "title": "Shaare Rachamim Board Report"
+        }
+      ]
+    },
+    {
+      "name": "Aharon Ben",
+      "kind": "person",
+      "looseKey": "hrnbn",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p34-farsi-section",
+          "page": 36,
+          "title": "Farsi Section"
         }
       ]
     },
@@ -240,9 +238,23 @@
       ]
     },
     {
-      "name": "Alessia Gabriel Kohanim",
+      "name": "Aharonoff Ashley",
       "kind": "person",
-      "looseKey": "lsgbrlkhnm",
+      "looseKey": "hrnfshl",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p19-engagements",
+          "page": 20,
+          "title": "Engagements"
+        }
+      ]
+    },
+    {
+      "name": "Alessia Gabriel",
+      "kind": "person",
+      "looseKey": "lsgbrl",
       "aliases": [],
       "mentions": [
         {
@@ -254,23 +266,9 @@
       ]
     },
     {
-      "name": "All Sergeant",
+      "name": "Allah Dadi",
       "kind": "person",
-      "looseKey": "lsrgnt",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p8-aliya-a-love-story-within-a-love-story-prom-es",
-          "page": 8,
-          "title": "Aliya: A Love Story Within A Love Story PROM ES"
-        }
-      ]
-    },
-    {
-      "name": "Allah Dadi Disaster",
-      "kind": "person",
-      "looseKey": "lhdstr",
+      "looseKey": "lhd",
       "aliases": [],
       "mentions": [
         {
@@ -289,9 +287,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 32,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -303,9 +301,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 30,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -338,25 +336,17 @@
       ]
     },
     {
-      "name": "Ancient Persian Empire",
-      "kind": "person",
-      "looseKey": "ncntprsnmpr",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 100,
-          "articleId": "100-p5-the-xallenges-that-lum",
-          "page": 6,
-          "title": "The Challenges that Loom"
-        }
-      ]
-    },
-    {
       "name": "Andy Levian",
       "kind": "person",
       "looseKey": "ndlvn",
       "aliases": [],
       "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p27-central-board-report",
+          "page": 28,
+          "title": "Central Board Report"
+        },
         {
           "issue": 100,
           "articleId": "100-p31-share-raxamim-board-report",
@@ -396,6 +386,12 @@
           "articleId": "100-p3-the-return-of-megillah",
           "page": 3,
           "title": "The Return of Megillah"
+        },
+        {
+          "issue": 100,
+          "articleId": "100-p34-farsi-section",
+          "page": 34,
+          "title": "Farsi Section"
         }
       ]
     },
@@ -414,9 +410,9 @@
       ]
     },
     {
-      "name": "Arezou Gorjian L'iluy",
+      "name": "Arezou Gorjian",
       "kind": "person",
-      "looseKey": "rzgrjnl",
+      "looseKey": "rzgrjn",
       "aliases": [],
       "mentions": [
         {
@@ -424,20 +420,6 @@
           "articleId": "100-p34-farsi-section",
           "page": 36,
           "title": "Farsi Section"
-        }
-      ]
-    },
-    {
-      "name": "Arie Will Contests",
-      "kind": "person",
-      "looseKey": "rwlcntsts",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
-          "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
         }
       ]
     },
@@ -463,9 +445,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p19-a-en-rat",
+          "articleId": "102-p19-tehila-rayhanian-xana-rubeni-shannon-kashimallak",
           "page": 19,
-          "title": "a = | ™ en =| rat"
+          "title": "Tehila Rayhanian Chana Roubeni Shannon Kashimallak Eve O’hana"
         }
       ]
     },
@@ -486,6 +468,12 @@
           "articleId": "100-p3-the-return-of-megillah",
           "page": 3,
           "title": "The Return of Megillah"
+        },
+        {
+          "issue": 100,
+          "articleId": "100-p34-farsi-section",
+          "page": 34,
+          "title": "Farsi Section"
         }
       ]
     },
@@ -497,9 +485,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p20-i-ia-ae-r",
+          "articleId": "102-p20-y-hy-ow-ll-eae",
           "page": 20,
-          "title": "EE ia! - ae r"
+          "title": "y Hy, ow ll eae"
         }
       ]
     },
@@ -532,9 +520,9 @@
       ]
     },
     {
-      "name": "Aryella Kovi Leiter",
+      "name": "Aryella Kovi",
       "kind": "person",
-      "looseKey": "rlkvltr",
+      "looseKey": "rlkv",
       "aliases": [],
       "mentions": [
         {
@@ -542,6 +530,20 @@
           "articleId": "100-p19-engagements",
           "page": 20,
           "title": "Engagements"
+        }
+      ]
+    },
+    {
+      "name": "Asher Ben",
+      "kind": "person",
+      "looseKey": "shrbn",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p34-farsi-section",
+          "page": 36,
+          "title": "Farsi Section"
         }
       ]
     },
@@ -570,20 +572,6 @@
           "articleId": "100-p34-farsi-section",
           "page": 38,
           "title": "Farsi Section"
-        }
-      ]
-    },
-    {
-      "name": "Assyrian Empire",
-      "kind": "person",
-      "looseKey": "srnmpr",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p11-iranian-jewry-the-end-and-the-heritage",
-          "page": 11,
-          "title": "Iranian Jewry: The End and the HERITAGE"
         }
       ]
     },
@@ -618,6 +606,32 @@
           "articleId": "100-p3-the-return-of-megillah",
           "page": 3,
           "title": "The Return of Megillah"
+        },
+        {
+          "issue": 100,
+          "articleId": "100-p33-mashadi-bikkur-xolim-voluntirs",
+          "page": 33,
+          "title": "Mashadi Bikkur Cholim Volunteers"
+        },
+        {
+          "issue": 100,
+          "articleId": "100-p33-umjca-senior-programming",
+          "page": 33,
+          "title": "UMJCA Senior Programming"
+        }
+      ]
+    },
+    {
+      "name": "Avraham Moose",
+      "kind": "person",
+      "looseKey": "vrhms",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p34-farsi-section",
+          "page": 36,
+          "title": "Farsi Section"
         }
       ]
     },
@@ -636,58 +650,30 @@
       ]
     },
     {
-      "name": "Baby Bottles",
+      "name": "Aziz Sohet",
       "kind": "person",
-      "looseKey": "btls",
+      "looseKey": "zsht",
       "aliases": [],
       "mentions": [
         {
-          "issue": 102,
-          "articleId": "102-p24-va-j-fi",
-          "page": 30,
-          "title": "‘ Va J Fee"
+          "issue": 100,
+          "articleId": "100-p19-engagements",
+          "page": 19,
+          "title": "Engagements"
         }
       ]
     },
     {
-      "name": "Baby High Chair",
+      "name": "Babak Kamali",
       "kind": "person",
-      "looseKey": "bhgxr",
+      "looseKey": "bkml",
       "aliases": [],
       "mentions": [
         {
-          "issue": 102,
-          "articleId": "102-p24-va-j-fi",
-          "page": 30,
-          "title": "‘ Va J Fee"
-        }
-      ]
-    },
-    {
-      "name": "Babylonian Empire",
-      "kind": "person",
-      "looseKey": "blnmpr",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p11-iranian-jewry-the-end-and-the-heritage",
-          "page": 11,
-          "title": "Iranian Jewry: The End and the HERITAGE"
-        }
-      ]
-    },
-    {
-      "name": "Babylonian Persian",
-      "kind": "person",
-      "looseKey": "blnprsn",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p11-iranian-jewry-the-end-and-the-heritage",
-          "page": 11,
-          "title": "Iranian Jewry: The End and the HERITAGE"
+          "issue": 100,
+          "articleId": "100-p27-central-board-report",
+          "page": 28,
+          "title": "Central Board Report"
         }
       ]
     },
@@ -720,6 +706,20 @@
       ]
     },
     {
+      "name": "Bagel Spiced",
+      "kind": "person",
+      "looseKey": "bglspcd",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 102,
+          "articleId": "102-p17-kosher-munxie-s-top-five-mid-price-restaurant",
+          "page": 17,
+          "title": "Kosher Munchie’s Top Five Mid Price RESTAURANT"
+        }
+      ]
+    },
+    {
       "name": "Bahman Kamali",
       "kind": "person",
       "looseKey": "bhmnkml",
@@ -739,9 +739,23 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
+        }
+      ]
+    },
+    {
+      "name": "Bahram Kamali",
+      "kind": "person",
+      "looseKey": "bhrmkml",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 102,
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
+          "page": 3,
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
@@ -753,9 +767,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 30,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -794,64 +808,22 @@
       "aliases": [],
       "mentions": [
         {
+          "issue": 100,
+          "articleId": "100-p33-mashadi-bikkur-xolim-voluntirs",
+          "page": 33,
+          "title": "Mashadi Bikkur Cholim Volunteers"
+        },
+        {
+          "issue": 100,
+          "articleId": "100-p33-umjca-senior-programming",
+          "page": 33,
+          "title": "UMJCA Senior Programming"
+        },
+        {
           "issue": 102,
           "articleId": "102-p18-fake-shor-fak-iditor",
           "page": 18,
           "title": "FAKE SHOR FAK EEDITOR"
-        }
-      ]
-    },
-    {
-      "name": "Bat Mitzvah Girls",
-      "kind": "person",
-      "looseKey": "btmtzvhgrls",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 100,
-          "articleId": "100-p33-mashadi-bikkur-xolim-voluntirs",
-          "page": 33,
-          "title": "Mashadi Bikkur Cholim Volunteers"
-        },
-        {
-          "issue": 100,
-          "articleId": "100-p33-umjca-senior-programming",
-          "page": 33,
-          "title": "UMJCA Senior Programming"
-        }
-      ]
-    },
-    {
-      "name": "Bat Mitzvah Jamati",
-      "kind": "person",
-      "looseKey": "btmtzvhjmt",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 100,
-          "articleId": "100-p33-mashadi-bikkur-xolim-voluntirs",
-          "page": 33,
-          "title": "Mashadi Bikkur Cholim Volunteers"
-        },
-        {
-          "issue": 100,
-          "articleId": "100-p33-umjca-senior-programming",
-          "page": 33,
-          "title": "UMJCA Senior Programming"
-        }
-      ]
-    },
-    {
-      "name": "Bat Shmuel Monica",
-      "kind": "person",
-      "looseKey": "btshmlmnc",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 100,
-          "articleId": "100-p34-farsi-section",
-          "page": 36,
-          "title": "Farsi Section"
         }
       ]
     },
@@ -923,9 +895,9 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
@@ -937,9 +909,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
@@ -951,15 +923,15 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         },
         {
           "issue": 102,
-          "articleId": "102-p10-year-of-fri-rides-to-jerusalem-every-tc",
+          "articleId": "102-p10-monday-and-thursday",
           "page": 10,
-          "title": "year of free rides to Jerusalem every tC (|"
+          "title": "Monday and Thursday"
         }
       ]
     },
@@ -1067,6 +1039,12 @@
       "mentions": [
         {
           "issue": 100,
+          "articleId": "100-p27-central-board-report",
+          "page": 28,
+          "title": "Central Board Report"
+        },
+        {
+          "issue": 100,
           "articleId": "100-p29-share-shalom-board-report",
           "page": 29,
           "title": "Shaare Shalom Board Report"
@@ -1088,23 +1066,9 @@
       ]
     },
     {
-      "name": "Benilevi Natascha Hakim",
+      "name": "Benny Hematian",
       "kind": "person",
-      "looseKey": "bnlvntsxhkm",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 100,
-          "articleId": "100-p19-engagements",
-          "page": 19,
-          "title": "Engagements"
-        }
-      ]
-    },
-    {
-      "name": "Benny Hematian Nasi",
-      "kind": "person",
-      "looseKey": "bnhmtns",
+      "looseKey": "bnhmtn",
       "aliases": [],
       "mentions": [
         {
@@ -1116,23 +1080,9 @@
       ]
     },
     {
-      "name": "Besalel Samantha Ebrani",
+      "name": "Bessalely Hodaya",
       "kind": "person",
-      "looseKey": "bslsmnthbrn",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p20-i-ia-ae-r",
-          "page": 20,
-          "title": "EE ia! - ae r"
-        }
-      ]
-    },
-    {
-      "name": "Bessalely Hodaya Goodman",
-      "kind": "person",
-      "looseKey": "bslhdgdmn",
+      "looseKey": "bslhd",
       "aliases": [],
       "mentions": [
         {
@@ -1140,6 +1090,20 @@
           "articleId": "100-p19-engagements",
           "page": 20,
           "title": "Engagements"
+        }
+      ]
+    },
+    {
+      "name": "Bikkur Cholim",
+      "kind": "person",
+      "looseKey": "bkrxlm",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p34-farsi-section",
+          "page": 34,
+          "title": "Farsi Section"
         }
       ]
     },
@@ -1158,72 +1122,16 @@
       ]
     },
     {
-      "name": "Bitton Problem",
+      "name": "Bohanes",
       "kind": "person",
-      "looseKey": "btnprblm",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p7-rabbi-yosef-bitton",
-          "page": 7,
-          "title": "Rabbi Yosef Bitton"
-        }
-      ]
-    },
-    {
-      "name": "Blue Sky Development",
-      "kind": "person",
-      "looseKey": "blskdvlpmnt",
+      "looseKey": "bhns",
       "aliases": [],
       "mentions": [
         {
           "issue": 100,
-          "articleId": "100-p34-farsi-section",
-          "page": 36,
-          "title": "Farsi Section"
-        }
-      ]
-    },
-    {
-      "name": "Blue Zone",
-      "kind": "person",
-      "looseKey": "blzn",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p16-huge-benefits-that-wuld-mean-eating-10-think-lik",
-          "page": 16,
-          "title": "huge benefits. That would mean eating 10- THINK LIKE A CENTENARIAN"
-        }
-      ]
-    },
-    {
-      "name": "Blue Zones",
-      "kind": "person",
-      "looseKey": "blzns",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p16-huge-benefits-that-wuld-mean-eating-10-think-lik",
-          "page": 16,
-          "title": "huge benefits. That would mean eating 10- THINK LIKE A CENTENARIAN"
-        }
-      ]
-    },
-    {
-      "name": "Boost Sales Gna",
-      "kind": "person",
-      "looseKey": "bstslsgn",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p2-senmnexus",
-          "page": 2,
-          "title": "@ SENMNEXUS"
+          "articleId": "100-p8-to-rent-or-to-buy",
+          "page": 8,
+          "title": "To Rent or to Buy?"
         }
       ]
     },
@@ -1235,9 +1143,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p19-a-en-rat",
+          "articleId": "102-p19-tehila-rayhanian-xana-rubeni-shannon-kashimallak",
           "page": 19,
-          "title": "a = | ™ en =| rat"
+          "title": "Tehila Rayhanian Chana Roubeni Shannon Kashimallak Eve O’hana"
         }
       ]
     },
@@ -1249,15 +1157,15 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         },
         {
           "issue": 102,
-          "articleId": "102-p4-the-community-thrug-an-endowment",
+          "articleId": "102-p4-gabriel-etessami-shawn-behnam",
           "page": 4,
-          "title": "the Community through an Endowment |"
+          "title": "Gabriel Etessami & Shawn Behnam"
         }
       ]
     },
@@ -1283,9 +1191,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p10-year-of-fri-rides-to-jerusalem-every-tc",
+          "articleId": "102-p10-monday-and-thursday",
           "page": 10,
-          "title": "year of free rides to Jerusalem every tC (|"
+          "title": "Monday and Thursday"
         }
       ]
     },
@@ -1341,9 +1249,9 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         },
         {
           "issue": 102,
@@ -1364,6 +1272,20 @@
           "articleId": "100-p31-share-raxamim-board-report",
           "page": 31,
           "title": "Shaare Rachamim Board Report"
+        }
+      ]
+    },
+    {
+      "name": "Burger Everything",
+      "kind": "person",
+      "looseKey": "brgrvrthng",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 102,
+          "articleId": "102-p17-kosher-munxie-s-top-five-mid-price-restaurant",
+          "page": 17,
+          "title": "Kosher Munchie’s Top Five Mid Price RESTAURANT"
         }
       ]
     },
@@ -1389,9 +1311,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 30,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -1459,9 +1381,9 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 34,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -1528,34 +1450,6 @@
       ]
     },
     {
-      "name": "Cas Seve Vel",
-      "kind": "person",
-      "looseKey": "csvl",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 100,
-          "articleId": "100-p34-farsi-section",
-          "page": 44,
-          "title": "Farsi Section"
-        }
-      ]
-    },
-    {
-      "name": "Certified Emergency Medical",
-      "kind": "person",
-      "looseKey": "crtfdmrgncmdcl",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p8-aliya-a-love-story-within-a-love-story-prom-es",
-          "page": 8,
-          "title": "Aliya: A Love Story Within A Love Story PROM ES"
-        }
-      ]
-    },
-    {
       "name": "Chabad Downtown",
       "kind": "person",
       "looseKey": "xbdwntwn",
@@ -1584,23 +1478,23 @@
       ]
     },
     {
-      "name": "Changing Laws",
+      "name": "Chana Roubeni",
       "kind": "person",
-      "looseKey": "xngnglws",
+      "looseKey": "xnrbn",
       "aliases": [],
       "mentions": [
         {
-          "issue": 100,
-          "articleId": "100-p14-parasha-humor",
-          "page": 14,
-          "title": "Parasha Humor"
+          "issue": 102,
+          "articleId": "102-p19-tehila-rayhanian-xana-rubeni-shannon-kashimallak",
+          "page": 19,
+          "title": "Tehila Rayhanian Chana Roubeni Shannon Kashimallak Eve O’hana"
         }
       ]
     },
     {
-      "name": "Changing Times",
+      "name": "Changing Laws",
       "kind": "person",
-      "looseKey": "xngngtms",
+      "looseKey": "xngnglws",
       "aliases": [],
       "mentions": [
         {
@@ -1614,15 +1508,7 @@
           "articleId": "100-p3-the-return-of-megillah",
           "page": 3,
           "title": "The Return of Megillah"
-        }
-      ]
-    },
-    {
-      "name": "Changing Times Robert",
-      "kind": "person",
-      "looseKey": "xngngtmsrbrt",
-      "aliases": [],
-      "mentions": [
+        },
         {
           "issue": 100,
           "articleId": "100-p14-parasha-humor",
@@ -1632,16 +1518,16 @@
       ]
     },
     {
-      "name": "Channi Greenwall Lily",
+      "name": "Channi Greenwall",
       "kind": "person",
       "looseKey": "xngrnwl",
       "aliases": [],
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p20-i-ia-ae-r",
+          "articleId": "102-p20-y-hy-ow-ll-eae",
           "page": 20,
-          "title": "EE ia! - ae r"
+          "title": "y Hy, ow ll eae"
         }
       ]
     },
@@ -1653,9 +1539,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p20-i-ia-ae-r",
+          "articleId": "102-p20-y-hy-ow-ll-eae",
           "page": 20,
-          "title": "EE ia! - ae r"
+          "title": "y Hy, ow ll eae"
         }
       ]
     },
@@ -1667,9 +1553,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p20-i-ia-ae-r",
+          "articleId": "102-p20-y-hy-ow-ll-eae",
           "page": 20,
-          "title": "EE ia! - ae r"
+          "title": "y Hy, ow ll eae"
         }
       ]
     },
@@ -1681,37 +1567,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 33,
-          "title": "‘ Va J Fee"
-        }
-      ]
-    },
-    {
-      "name": "Chicken Nuggets",
-      "kind": "person",
-      "looseKey": "xckngts",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p17-oe",
-          "page": 17,
-          "title": "oe) ° : : )"
-        }
-      ]
-    },
-    {
-      "name": "Chicken Tenders",
-      "kind": "person",
-      "looseKey": "xckntndrs",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p17-oe",
-          "page": 17,
-          "title": "oe) ° : : )"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -1730,20 +1588,6 @@
       ]
     },
     {
-      "name": "Chimichurri Charcoal Chicken",
-      "kind": "person",
-      "looseKey": "xmxrxrclxckn",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 100,
-          "articleId": "100-p14-parasha-humor",
-          "page": 14,
-          "title": "Parasha Humor"
-        }
-      ]
-    },
-    {
       "name": "Chol Hamoed",
       "kind": "person",
       "looseKey": "xlhmd",
@@ -1754,6 +1598,52 @@
           "articleId": "100-p11-dating-advice",
           "page": 11,
           "title": "Dating Advice"
+        }
+      ]
+    },
+    {
+      "name": "Cholim Volunteers",
+      "kind": "person",
+      "looseKey": "xlmvlntrs",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p3-a-message-from-the-yuth-committi",
+          "page": 3,
+          "title": "A Message from the Youth Committee"
+        },
+        {
+          "issue": 100,
+          "articleId": "100-p3-the-return-of-megillah",
+          "page": 3,
+          "title": "The Return of Megillah"
+        },
+        {
+          "issue": 100,
+          "articleId": "100-p34-farsi-section",
+          "page": 34,
+          "title": "Farsi Section"
+        }
+      ]
+    },
+    {
+      "name": "Coaching Secrets",
+      "kind": "person",
+      "looseKey": "cxngscrts",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 102,
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
+          "page": 3,
+          "title": "pment + Magillah is made possible with the help of generous:"
+        },
+        {
+          "issue": 102,
+          "articleId": "102-p15-sharlin-ijadi-lo",
+          "page": 15,
+          "title": "Sharleen Ijadi Lo"
         }
       ]
     },
@@ -1793,9 +1683,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 30,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -1805,32 +1695,6 @@
       "looseKey": "cldwr",
       "aliases": [],
       "mentions": [
-        {
-          "issue": 100,
-          "articleId": "100-p5-the-xallenges-that-lum",
-          "page": 5,
-          "title": "The Challenges that Loom"
-        }
-      ]
-    },
-    {
-      "name": "College Education",
-      "kind": "person",
-      "looseKey": "clgdctn",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 100,
-          "articleId": "100-p3-a-message-from-the-yuth-committi",
-          "page": 3,
-          "title": "A Message from the Youth Committee"
-        },
-        {
-          "issue": 100,
-          "articleId": "100-p3-the-return-of-megillah",
-          "page": 3,
-          "title": "The Return of Megillah"
-        },
         {
           "issue": 100,
           "articleId": "100-p5-the-xallenges-that-lum",
@@ -1854,6 +1718,20 @@
       ]
     },
     {
+      "name": "Common Marital",
+      "kind": "person",
+      "looseKey": "cmnmrtl",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 102,
+          "articleId": "102-p7-rabbi-yosef-bitton",
+          "page": 7,
+          "title": "Rabbi Yosef Bitton"
+        }
+      ]
+    },
+    {
       "name": "Conference Rooms",
       "kind": "person",
       "looseKey": "cnfrncrms",
@@ -1864,20 +1742,6 @@
           "articleId": "100-p34-farsi-section",
           "page": 42,
           "title": "Farsi Section"
-        }
-      ]
-    },
-    {
-      "name": "Consumer Price Index",
-      "kind": "person",
-      "looseKey": "cnsmrprcndx",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 100,
-          "articleId": "100-p10-one-day-or-two-days",
-          "page": 10,
-          "title": "One Day or Two Days?"
         }
       ]
     },
@@ -2033,9 +1897,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
@@ -2047,9 +1911,23 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
+        }
+      ]
+    },
+    {
+      "name": "Daniel Benilevi",
+      "kind": "person",
+      "looseKey": "dnlbnlv",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 102,
+          "articleId": "102-p24-ir-a-ey-nel",
+          "page": 35,
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -2061,9 +1939,23 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p20-i-ia-ae-r",
+          "articleId": "102-p20-y-hy-ow-ll-eae",
           "page": 20,
-          "title": "EE ia! - ae r"
+          "title": "y Hy, ow ll eae"
+        }
+      ]
+    },
+    {
+      "name": "Daniel Nassimi",
+      "kind": "person",
+      "looseKey": "dnlnsm",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p34-farsi-section",
+          "page": 36,
+          "title": "Farsi Section"
         }
       ]
     },
@@ -2089,43 +1981,23 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p20-i-ia-ae-r",
+          "articleId": "102-p20-y-hy-ow-ll-eae",
           "page": 20,
-          "title": "EE ia! - ae r"
+          "title": "y Hy, ow ll eae"
         }
       ]
     },
     {
-      "name": "Dating Advice Haleh",
+      "name": "David Ahron",
       "kind": "person",
-      "looseKey": "dtngdvchlh",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 100,
-          "articleId": "100-p12-a-tribute-to-mrs-behnaz-dilmanian",
-          "page": 12,
-          "title": "A Tribute to Mrs. Behnaz Dilmanian"
-        },
-        {
-          "issue": 100,
-          "articleId": "100-p12-kosher-munxie-s-top-restaurants",
-          "page": 12,
-          "title": "Kosher Munchie’s Top Restaurants"
-        }
-      ]
-    },
-    {
-      "name": "David Ahron Shely",
-      "kind": "person",
-      "looseKey": "dvdhrnshl",
+      "looseKey": "dvdhrn",
       "aliases": [],
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p20-i-ia-ae-r",
+          "articleId": "102-p20-y-hy-ow-ll-eae",
           "page": 20,
-          "title": "EE ia! - ae r"
+          "title": "y Hy, ow ll eae"
         }
       ]
     },
@@ -2165,9 +2037,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
@@ -2200,6 +2072,34 @@
       ]
     },
     {
+      "name": "Debbie Hakimi",
+      "kind": "person",
+      "looseKey": "dbhkm",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 102,
+          "articleId": "102-p20-y-hy-ow-ll-eae",
+          "page": 20,
+          "title": "y Hy, ow ll eae"
+        }
+      ]
+    },
+    {
+      "name": "Deil Yasmine",
+      "kind": "person",
+      "looseKey": "dlsmn",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p19-engagements",
+          "page": 19,
+          "title": "Engagements"
+        }
+      ]
+    },
+    {
       "name": "Dennis Hakim",
       "kind": "person",
       "looseKey": "dnshkm",
@@ -2207,9 +2107,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p19-a-en-rat",
+          "articleId": "102-p19-tehila-rayhanian-xana-rubeni-shannon-kashimallak",
           "page": 19,
-          "title": "a = | ™ en =| rat"
+          "title": "Tehila Rayhanian Chana Roubeni Shannon Kashimallak Eve O’hana"
         }
       ]
     },
@@ -2221,23 +2121,23 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 30,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
     {
-      "name": "Dilamani Evelyn Dil",
+      "name": "Dilamani Evelyn",
       "kind": "person",
-      "looseKey": "dlmnvlndl",
+      "looseKey": "dlmnvln",
       "aliases": [],
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p19-a-en-rat",
+          "articleId": "102-p19-tehila-rayhanian-xana-rubeni-shannon-kashimallak",
           "page": 19,
-          "title": "a = | ™ en =| rat"
+          "title": "Tehila Rayhanian Chana Roubeni Shannon Kashimallak Eve O’hana"
         }
       ]
     },
@@ -2304,6 +2204,20 @@
       ]
     },
     {
+      "name": "Doron",
+      "kind": "person",
+      "looseKey": "drn",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 102,
+          "articleId": "102-p21-this-section-has-bin-dedicated-by",
+          "page": 21,
+          "title": "This section has been dedicated by"
+        }
+      ]
+    },
+    {
       "name": "Dvar Torah",
       "kind": "person",
       "looseKey": "dvrtrh",
@@ -2325,9 +2239,23 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p17-oe",
+          "articleId": "102-p17-kosher-munxie-s-top-five-mid-price-restaurant",
           "page": 17,
-          "title": "oe) ° : : )"
+          "title": "Kosher Munchie’s Top Five Mid Price RESTAURANT"
+        }
+      ]
+    },
+    {
+      "name": "Ebrani Shirel",
+      "kind": "person",
+      "looseKey": "brnshrl",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 102,
+          "articleId": "102-p19-tehila-rayhanian-xana-rubeni-shannon-kashimallak",
+          "page": 19,
+          "title": "Tehila Rayhanian Chana Roubeni Shannon Kashimallak Eve O’hana"
         }
       ]
     },
@@ -2357,9 +2285,9 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p17-oe",
+          "articleId": "102-p17-kosher-munxie-s-top-five-mid-price-restaurant",
           "page": 17,
-          "title": "oe) ° : : )"
+          "title": "Kosher Munchie’s Top Five Mid Price RESTAURANT"
         }
       ]
     },
@@ -2383,9 +2311,43 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p4-the-community-thrug-an-endowment",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
+          "page": 3,
+          "title": "pment + Magillah is made possible with the help of generous:"
+        },
+        {
+          "issue": 102,
+          "articleId": "102-p4-gabriel-etessami-shawn-behnam",
           "page": 4,
-          "title": "the Community through an Endowment |"
+          "title": "Gabriel Etessami & Shawn Behnam"
+        }
+      ]
+    },
+    {
+      "name": "Effy Namdar",
+      "kind": "person",
+      "looseKey": "fnmdr",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p27-central-board-report",
+          "page": 28,
+          "title": "Central Board Report"
+        }
+      ]
+    },
+    {
+      "name": "Efraim Ben",
+      "kind": "person",
+      "looseKey": "frmbn",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p34-farsi-section",
+          "page": 36,
+          "title": "Farsi Section"
         }
       ]
     },
@@ -2397,9 +2359,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p1-i-a",
+          "articleId": "102-p1-en-yes-en-ye",
           "page": 1,
-          "title": "< | = ee a"
+          "title": "en yes e—n Ye"
         }
       ]
     },
@@ -2411,9 +2373,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p19-a-en-rat",
+          "articleId": "102-p19-tehila-rayhanian-xana-rubeni-shannon-kashimallak",
           "page": 19,
-          "title": "a = | ™ en =| rat"
+          "title": "Tehila Rayhanian Chana Roubeni Shannon Kashimallak Eve O’hana"
         }
       ]
     },
@@ -2439,9 +2401,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 31,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -2460,16 +2422,16 @@
       ]
     },
     {
-      "name": "Elisheva Nassimiha",
+      "name": "Eliyahu Ben",
       "kind": "person",
-      "looseKey": "lshvnsmh",
+      "looseKey": "lhbn",
       "aliases": [],
       "mentions": [
         {
           "issue": 100,
-          "articleId": "100-p19-engagements",
-          "page": 20,
-          "title": "Engagements"
+          "articleId": "100-p31-share-raxamim-board-report",
+          "page": 31,
+          "title": "Shaare Rachamim Board Report"
         }
       ]
     },
@@ -2484,12 +2446,6 @@
           "articleId": "100-p27-central-board-report",
           "page": 28,
           "title": "Central Board Report"
-        },
-        {
-          "issue": 100,
-          "articleId": "100-p31-share-raxamim-board-report",
-          "page": 31,
-          "title": "Shaare Rachamim Board Report"
         }
       ]
     },
@@ -2535,9 +2491,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         },
         {
           "issue": 102,
@@ -2578,33 +2534,19 @@
           "articleId": "100-p3-the-return-of-megillah",
           "page": 3,
           "title": "The Return of Megillah"
-        }
-      ]
-    },
-    {
-      "name": "Emanuel Mordekhai Changing",
-      "kind": "person",
-      "looseKey": "mnlmrdxngng",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 100,
-          "articleId": "100-p3-a-message-from-the-yuth-committi",
-          "page": 3,
-          "title": "A Message from the Youth Committee"
         },
         {
           "issue": 100,
-          "articleId": "100-p3-the-return-of-megillah",
-          "page": 3,
-          "title": "The Return of Megillah"
+          "articleId": "100-p8-to-rent-or-to-buy",
+          "page": 8,
+          "title": "To Rent or to Buy?"
         }
       ]
     },
     {
-      "name": "Emily Danial Rangkar",
+      "name": "Emily Danial",
       "kind": "person",
-      "looseKey": "mldnlrngkr",
+      "looseKey": "mldnl",
       "aliases": [],
       "mentions": [
         {
@@ -2664,16 +2606,16 @@
       ]
     },
     {
-      "name": "Escape Addiction Eddie",
+      "name": "Escape Addiction",
       "kind": "person",
-      "looseKey": "scpdctnd",
+      "looseKey": "scpdctn",
       "aliases": [],
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
@@ -2685,9 +2627,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p17-oe",
+          "articleId": "102-p17-kosher-munxie-s-top-five-mid-price-restaurant",
           "page": 17,
-          "title": "oe) ° : : )"
+          "title": "Kosher Munchie’s Top Five Mid Price RESTAURANT"
         }
       ]
     },
@@ -2706,20 +2648,6 @@
       ]
     },
     {
-      "name": "Etessami Mika Hakimi",
-      "kind": "person",
-      "looseKey": "tsmkhkm",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 100,
-          "articleId": "100-p27-central-board-report",
-          "page": 28,
-          "title": "Central Board Report"
-        }
-      ]
-    },
-    {
       "name": "Eve O’hana",
       "kind": "person",
       "looseKey": "vhn",
@@ -2727,9 +2655,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p19-a-en-rat",
+          "articleId": "102-p19-tehila-rayhanian-xana-rubeni-shannon-kashimallak",
           "page": 19,
-          "title": "a = | ™ en =| rat"
+          "title": "Tehila Rayhanian Chana Roubeni Shannon Kashimallak Eve O’hana"
         }
       ]
     },
@@ -2780,16 +2708,16 @@
       ]
     },
     {
-      "name": "Everything Bagel Spiced",
+      "name": "Everything Bagel",
       "kind": "person",
-      "looseKey": "vrthngbglspcd",
+      "looseKey": "vrthngbgl",
       "aliases": [],
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p17-oe",
+          "articleId": "102-p17-kosher-munxie-s-top-five-mid-price-restaurant",
           "page": 17,
-          "title": "oe) ° : : )"
+          "title": "Kosher Munchie’s Top Five Mid Price RESTAURANT"
         }
       ]
     },
@@ -2815,9 +2743,23 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
+        }
+      ]
+    },
+    {
+      "name": "Farajollah",
+      "kind": "person",
+      "looseKey": "frjlh",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p5-the-xallenges-that-lum",
+          "page": 6,
+          "title": "The Challenges that Loom"
         }
       ]
     },
@@ -2829,15 +2771,29 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         },
         {
           "issue": 102,
           "articleId": "102-p5-visualizing-happiness-and-reduce-stress-insbi-ni",
           "page": 5,
           "title": "visualizing happiness. and reduce stress. INSBI) [?) Ni] mION"
+        }
+      ]
+    },
+    {
+      "name": "Farid Aziz",
+      "kind": "person",
+      "looseKey": "frdz",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p27-central-board-report",
+          "page": 28,
+          "title": "Central Board Report"
         }
       ]
     },
@@ -2849,9 +2805,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p1-i-a",
+          "articleId": "102-p1-en-yes-en-ye",
           "page": 1,
-          "title": "< | = ee a"
+          "title": "en yes e—n Ye"
         }
       ]
     },
@@ -2877,9 +2833,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p17-oe",
+          "articleId": "102-p17-kosher-munxie-s-top-five-mid-price-restaurant",
           "page": 17,
-          "title": "oe) ° : : )"
+          "title": "Kosher Munchie’s Top Five Mid Price RESTAURANT"
         }
       ]
     },
@@ -2912,16 +2868,30 @@
       ]
     },
     {
-      "name": "Five Mid Price",
+      "name": "Five Mid",
       "kind": "person",
-      "looseKey": "fvmdprc",
+      "looseKey": "fvmd",
       "aliases": [],
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p17-oe",
-          "page": 17,
-          "title": "oe) ° : : )"
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
+          "page": 3,
+          "title": "pment + Magillah is made possible with the help of generous:"
+        }
+      ]
+    },
+    {
+      "name": "Food Pantry",
+      "kind": "person",
+      "looseKey": "fdpntr",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p27-central-board-report",
+          "page": 27,
+          "title": "Central Board Report"
         }
       ]
     },
@@ -2933,16 +2903,16 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 30,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
     {
-      "name": "Food Sensitivity Test",
+      "name": "Food Sensitivity",
       "kind": "person",
-      "looseKey": "fdsnstvtst",
+      "looseKey": "fdsnstvt",
       "aliases": [],
       "mentions": [
         {
@@ -2961,9 +2931,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         },
         {
           "issue": 102,
@@ -2981,9 +2951,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 31,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -3002,16 +2972,16 @@
       ]
     },
     {
-      "name": "Fundamental Siddur Reading",
+      "name": "Fundamental Siddur",
       "kind": "person",
-      "looseKey": "fndmntlsdrdng",
+      "looseKey": "fndmntlsdr",
       "aliases": [],
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 33,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -3037,22 +3007,22 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         },
         {
           "issue": 102,
-          "articleId": "102-p4-the-community-thrug-an-endowment",
+          "articleId": "102-p4-gabriel-etessami-shawn-behnam",
           "page": 4,
-          "title": "the Community through an Endowment |"
+          "title": "Gabriel Etessami & Shawn Behnam"
         }
       ]
     },
     {
-      "name": "Gabriella Nassimiha Dedicated",
+      "name": "Gabriella Nassimiha",
       "kind": "person",
-      "looseKey": "gbrlnsmhdctd",
+      "looseKey": "gbrlnsmh",
       "aliases": [],
       "mentions": [
         {
@@ -3078,6 +3048,20 @@
       ]
     },
     {
+      "name": "Galapo Khatereh",
+      "kind": "person",
+      "looseKey": "glpxtrh",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p19-engagements",
+          "page": 19,
+          "title": "Engagements"
+        }
+      ]
+    },
+    {
       "name": "Gaprietig Nassimiha",
       "kind": "person",
       "looseKey": "gprtgnsmh",
@@ -3085,9 +3069,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
@@ -3113,16 +3097,16 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 31,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
     {
-      "name": "Gene Idjadi Architecture",
+      "name": "Gene Idjadi",
       "kind": "person",
-      "looseKey": "gndjdrxtctr",
+      "looseKey": "gndjd",
       "aliases": [],
       "mentions": [
         {
@@ -3134,16 +3118,16 @@
       ]
     },
     {
-      "name": "General Ariel Sharon",
+      "name": "General Ariel",
       "kind": "person",
-      "looseKey": "gnrlrlshrn",
+      "looseKey": "gnrlrl",
       "aliases": [],
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p10-year-of-fri-rides-to-jerusalem-every-tc",
+          "articleId": "102-p10-monday-and-thursday",
           "page": 10,
-          "title": "year of free rides to Jerusalem every tC (|"
+          "title": "Monday and Thursday"
         }
       ]
     },
@@ -3155,37 +3139,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 31,
-          "title": "‘ Va J Fee"
-        }
-      ]
-    },
-    {
-      "name": "George Foreman Grill",
-      "kind": "person",
-      "looseKey": "grgfrmngrl",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p24-va-j-fi",
-          "page": 31,
-          "title": "‘ Va J Fee"
-        }
-      ]
-    },
-    {
-      "name": "Georgian Restaurants",
-      "kind": "person",
-      "looseKey": "grgnrstrnts",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 100,
-          "articleId": "100-p14-parasha-humor",
-          "page": 14,
-          "title": "Parasha Humor"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -3211,9 +3167,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p2-senmnexus",
+          "articleId": "102-p2-sem-nexus-is-an-award-winning-full-service-marke",
           "page": 2,
-          "title": "@ SENMNEXUS"
+          "title": "SEM Nexus is an award-winning full-service marketing and development agency"
         }
       ]
     },
@@ -3225,18 +3181,10 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
-        }
-      ]
-    },
-    {
-      "name": "Gideon Shirazi Under",
-      "kind": "person",
-      "looseKey": "gdnshrzndr",
-      "aliases": [],
-      "mentions": [
+          "title": "pment + Magillah is made possible with the help of generous:"
+        },
         {
           "issue": 102,
           "articleId": "102-p11-iranian-jewry-the-end-and-the-heritage",
@@ -3253,9 +3201,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p19-a-en-rat",
+          "articleId": "102-p19-tehila-rayhanian-xana-rubeni-shannon-kashimallak",
           "page": 19,
-          "title": "a = | ™ en =| rat"
+          "title": "Tehila Rayhanian Chana Roubeni Shannon Kashimallak Eve O’hana"
         }
       ]
     },
@@ -3274,16 +3222,30 @@
       ]
     },
     {
-      "name": "Goldie Goldberg Karen",
+      "name": "Goldie Goldberg",
       "kind": "person",
-      "looseKey": "gldgldbrgkrn",
+      "looseKey": "gldgldbrg",
       "aliases": [],
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p19-a-en-rat",
+          "articleId": "102-p19-tehila-rayhanian-xana-rubeni-shannon-kashimallak",
           "page": 19,
-          "title": "a = | ™ en =| rat"
+          "title": "Tehila Rayhanian Chana Roubeni Shannon Kashimallak Eve O’hana"
+        }
+      ]
+    },
+    {
+      "name": "Goodman Elisheva",
+      "kind": "person",
+      "looseKey": "gdmnlshv",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p19-engagements",
+          "page": 20,
+          "title": "Engagements"
         }
       ]
     },
@@ -3302,20 +3264,6 @@
       ]
     },
     {
-      "name": "Gorjian Farid Aziz",
-      "kind": "person",
-      "looseKey": "grjnfrdz",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 100,
-          "articleId": "100-p27-central-board-report",
-          "page": 28,
-          "title": "Central Board Report"
-        }
-      ]
-    },
-    {
       "name": "Grand Finale",
       "kind": "person",
       "looseKey": "grndfnl",
@@ -3323,9 +3271,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 33,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -3373,15 +3321,15 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p4-the-community-thrug-an-endowment",
+          "articleId": "102-p4-gabriel-etessami-shawn-behnam",
           "page": 4,
-          "title": "the Community through an Endowment |"
+          "title": "Gabriel Etessami & Shawn Behnam"
         },
         {
           "issue": 102,
-          "articleId": "102-p8-aliya-a-love-story-within-a-love-story-prom-es",
+          "articleId": "102-p8-tehilah-heskia-es",
           "page": 8,
-          "title": "Aliya: A Love Story Within A Love Story PROM ES"
+          "title": "Tehilah Heskia ES"
         },
         {
           "issue": 102,
@@ -3397,9 +3345,9 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 28,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -3411,23 +3359,23 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p17-oe",
+          "articleId": "102-p17-kosher-munxie-s-top-five-mid-price-restaurant",
           "page": 17,
-          "title": "oe) ° : : )"
+          "title": "Kosher Munchie’s Top Five Mid Price RESTAURANT"
         }
       ]
     },
     {
-      "name": "Gruit Signature Burger",
+      "name": "Gruit Signature",
       "kind": "person",
-      "looseKey": "grtsgntrbrgr",
+      "looseKey": "grtsgntr",
       "aliases": [],
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p17-oe",
+          "articleId": "102-p17-kosher-munxie-s-top-five-mid-price-restaurant",
           "page": 17,
-          "title": "oe) ° : : )"
+          "title": "Kosher Munchie’s Top Five Mid Price RESTAURANT"
         }
       ]
     },
@@ -3442,20 +3390,6 @@
           "articleId": "102-p6-d-bord-that-rad-dip-jest-ori",
           "page": 6,
           "title": "d Bord That Rad Deep JEST ORI?"
-        }
-      ]
-    },
-    {
-      "name": "Gut Renovations",
-      "kind": "person",
-      "looseKey": "gtrnvtns",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 100,
-          "articleId": "100-p34-farsi-section",
-          "page": 43,
-          "title": "Farsi Section"
         }
       ]
     },
@@ -3488,30 +3422,16 @@
       ]
     },
     {
-      "name": "Hakimi Andy Levian",
+      "name": "Hakimian Natali",
       "kind": "person",
-      "looseKey": "hkmndlvn",
+      "looseKey": "hkmntl",
       "aliases": [],
       "mentions": [
         {
           "issue": 100,
-          "articleId": "100-p27-central-board-report",
-          "page": 28,
-          "title": "Central Board Report"
-        }
-      ]
-    },
-    {
-      "name": "Hakimi Nava Kendil",
-      "kind": "person",
-      "looseKey": "hkmnvkndl",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p20-i-ia-ae-r",
-          "page": 20,
-          "title": "EE ia! - ae r"
+          "articleId": "100-p19-engagements",
+          "page": 19,
+          "title": "Engagements"
         }
       ]
     },
@@ -3532,6 +3452,18 @@
           "articleId": "100-p3-the-return-of-megillah",
           "page": 3,
           "title": "The Return of Megillah"
+        },
+        {
+          "issue": 100,
+          "articleId": "100-p12-a-tribute-to-mrs-behnaz-dilmanian",
+          "page": 12,
+          "title": "A Tribute to Mrs. Behnaz Dilmanian"
+        },
+        {
+          "issue": 100,
+          "articleId": "100-p12-kosher-munxie-s-top-restaurants",
+          "page": 12,
+          "title": "Kosher Munchie’s Top Restaurants"
         }
       ]
     },
@@ -3563,23 +3495,51 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p10-year-of-fri-rides-to-jerusalem-every-tc",
+          "articleId": "102-p10-monday-and-thursday",
           "page": 10,
-          "title": "year of free rides to Jerusalem every tC (|"
+          "title": "Monday and Thursday"
         }
       ]
     },
     {
-      "name": "Hatzolah Navid Hakimian",
+      "name": "Hamburger",
       "kind": "person",
-      "looseKey": "htzlhnvdhkmn",
+      "looseKey": "hmbrgr",
       "aliases": [],
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p8-aliya-a-love-story-within-a-love-story-prom-es",
+          "articleId": "102-p12-brugt-into-babylon-lines-30-ci",
+          "page": 12,
+          "title": "brought into Babylon. (lines 30- Ci"
+        }
+      ]
+    },
+    {
+      "name": "Hamburger’s",
+      "kind": "person",
+      "looseKey": "hmbrgrs",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 102,
+          "articleId": "102-p12-brugt-into-babylon-lines-30-ci",
+          "page": 12,
+          "title": "brought into Babylon. (lines 30- Ci"
+        }
+      ]
+    },
+    {
+      "name": "Hatzolah Navid",
+      "kind": "person",
+      "looseKey": "htzlhnvd",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 102,
+          "articleId": "102-p8-tehilah-heskia-es",
           "page": 8,
-          "title": "Aliya: A Love Story Within A Love Story PROM ES"
+          "title": "Tehilah Heskia ES"
         }
       ]
     },
@@ -3591,55 +3551,21 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 30,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         },
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 31,
-          "title": "‘ Va J Fee"
-        }
-      ]
-    },
-    {
-      "name": "Hazon Ovadia Nespresso",
-      "kind": "person",
-      "looseKey": "hznvdnsprs",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p24-va-j-fi",
-          "page": 31,
-          "title": "‘ Va J Fee"
-        }
-      ]
-    },
-    {
-      "name": "Hazon Ovadia Pesach",
-      "kind": "person",
-      "looseKey": "hznvdpsx",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p24-va-j-fi",
-          "page": 30,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         },
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
-          "page": 31,
-          "title": "‘ Va J Fee"
-        },
-        {
-          "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 32,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -3672,6 +3598,20 @@
       ]
     },
     {
+      "name": "Hebrew Academy",
+      "kind": "person",
+      "looseKey": "hbrwcdm",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 102,
+          "articleId": "102-p13-an-interview-featuring-shmuel-bitton-education",
+          "page": 13,
+          "title": "An Interview featuring: Shmuel Bitton EDUCATION"
+        }
+      ]
+    },
+    {
       "name": "Hebrew Bible",
       "kind": "person",
       "looseKey": "hbrwbl",
@@ -3682,6 +3622,20 @@
           "articleId": "102-p14-who-are-ur-role-models-edugation",
           "page": 14,
           "title": "Who are our Role Models: EDUGATION"
+        }
+      ]
+    },
+    {
+      "name": "Herbert",
+      "kind": "person",
+      "looseKey": "hrbrt",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p14-parasha-humor",
+          "page": 16,
+          "title": "Parasha Humor"
         }
       ]
     },
@@ -3726,57 +3680,37 @@
       ]
     },
     {
-      "name": "High Expectations",
+      "name": "Heskia Liviem",
       "kind": "person",
-      "looseKey": "hgxpctns",
+      "looseKey": "hsklvm",
       "aliases": [],
       "mentions": [
         {
           "issue": 100,
-          "articleId": "100-p12-a-tribute-to-mrs-behnaz-dilmanian",
-          "page": 12,
-          "title": "A Tribute to Mrs. Behnaz Dilmanian"
-        },
-        {
-          "issue": 100,
-          "articleId": "100-p12-kosher-munxie-s-top-restaurants",
-          "page": 12,
-          "title": "Kosher Munchie’s Top Restaurants"
+          "articleId": "100-p19-engagements",
+          "page": 20,
+          "title": "Engagements"
         }
       ]
     },
     {
-      "name": "His Israel",
+      "name": "Hirsch Ashkenazi",
       "kind": "person",
-      "looseKey": "hsrl",
+      "looseKey": "hrsxshknz",
       "aliases": [],
       "mentions": [
         {
-          "issue": 102,
-          "articleId": "102-p11-iranian-jewry-the-end-and-the-heritage",
+          "issue": 100,
+          "articleId": "100-p11-dating-advice",
           "page": 11,
-          "title": "Iranian Jewry: The End and the HERITAGE"
+          "title": "Dating Advice"
         }
       ]
     },
     {
-      "name": "His Simply",
+      "name": "Holiday Boutique",
       "kind": "person",
-      "looseKey": "hsmpl",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p24-va-j-fi",
-          "page": 32,
-          "title": "‘ Va J Fee"
-        }
-      ]
-    },
-    {
-      "name": "Holiday Boutique Pop-",
-      "kind": "person",
-      "looseKey": "hldbtqp",
+      "looseKey": "hldbtq",
       "aliases": [],
       "mentions": [
         {
@@ -3808,6 +3742,20 @@
       ]
     },
     {
+      "name": "Home Opener",
+      "kind": "person",
+      "looseKey": "hmpnr",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 102,
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
+          "page": 3,
+          "title": "pment + Magillah is made possible with the help of generous:"
+        }
+      ]
+    },
+    {
       "name": "Honey Beef",
       "kind": "person",
       "looseKey": "hnbf",
@@ -3815,9 +3763,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p17-oe",
+          "articleId": "102-p17-kosher-munxie-s-top-five-mid-price-restaurant",
           "page": 17,
-          "title": "oe) ° : : )"
+          "title": "Kosher Munchie’s Top Five Mid Price RESTAURANT"
         }
       ]
     },
@@ -3829,43 +3777,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 31,
-          "title": "‘ Va J Fee"
-        }
-      ]
-    },
-    {
-      "name": "Hours Before Kashering",
-      "kind": "person",
-      "looseKey": "hrsbfrkshrng",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p24-va-j-fi",
-          "page": 30,
-          "title": "‘ Va J Fee"
-        }
-      ]
-    },
-    {
-      "name": "Husband Need",
-      "kind": "person",
-      "looseKey": "hsbndnd",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
-          "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
-        },
-        {
-          "issue": 102,
-          "articleId": "102-p7-rabbi-yosef-bitton",
-          "page": 7,
-          "title": "Rabbi Yosef Bitton"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -3877,9 +3791,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 31,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -3898,11 +3812,37 @@
       ]
     },
     {
-      "name": "Iluy Nishmat Miriam",
+      "name": "Ilene Levy",
       "kind": "person",
-      "looseKey": "lnshmtmrm",
+      "looseKey": "lnlv",
       "aliases": [],
       "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p4-college-education-mashadi-women",
+          "page": 4,
+          "title": "College Education & Mashadi Women"
+        },
+        {
+          "issue": 100,
+          "articleId": "100-p4-overcoming-the-snakes",
+          "page": 4,
+          "title": "Overcoming the Snakes"
+        }
+      ]
+    },
+    {
+      "name": "Iluy Nishmat",
+      "kind": "person",
+      "looseKey": "lnshmt",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p14-parasha-humor",
+          "page": 16,
+          "title": "Parasha Humor"
+        },
         {
           "issue": 100,
           "articleId": "100-p34-farsi-section",
@@ -3912,23 +3852,9 @@
       ]
     },
     {
-      "name": "Iluy Nishmat Shmuel",
+      "name": "Intravenous Vitamin",
       "kind": "person",
-      "looseKey": "lnshmtshml",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 100,
-          "articleId": "100-p14-parasha-humor",
-          "page": 16,
-          "title": "Parasha Humor"
-        }
-      ]
-    },
-    {
-      "name": "Intravenous Vitamin Therapy",
-      "kind": "person",
-      "looseKey": "ntrvnsvtmnthrp",
+      "looseKey": "ntrvnsvtmn",
       "aliases": [],
       "mentions": [
         {
@@ -3940,16 +3866,16 @@
       ]
     },
     {
-      "name": "Introduction Libbun Kal",
+      "name": "Introduction Libbun",
       "kind": "person",
-      "looseKey": "ntrdctnlbnkl",
+      "looseKey": "ntrdctnlbn",
       "aliases": [],
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 30,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -3961,9 +3887,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         },
         {
           "issue": 102,
@@ -3973,9 +3899,9 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p12-continuation-of-iranian-jewry-article-7",
+          "articleId": "102-p12-brugt-into-babylon-lines-30-ci",
           "page": 12,
-          "title": "Continuation of \"Iranian Jewry...\" Article: : 7"
+          "title": "brought into Babylon. (lines 30- Ci"
         }
       ]
     },
@@ -4001,9 +3927,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 31,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -4015,48 +3941,28 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
-          "page": 31,
-          "title": "‘ Va J Fee"
-        },
-        {
-          "issue": 102,
-          "articleId": "102-p24-va-j-fi",
-          "page": 32,
-          "title": "‘ Va J Fee"
-        }
-      ]
-    },
-    {
-      "name": "Iruy Keli Rishon",
-      "kind": "person",
-      "looseKey": "rklrshn",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 30,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         },
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 31,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         },
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 32,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
     {
-      "name": "Isabelle Aaron Kohanim",
+      "name": "Isabelle Aaron",
       "kind": "person",
-      "looseKey": "sblrnkhnm",
+      "looseKey": "sblrn",
       "aliases": [],
       "mentions": [
         {
@@ -4113,15 +4019,15 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p4-the-community-thrug-an-endowment",
+          "articleId": "102-p4-gabriel-etessami-shawn-behnam",
           "page": 4,
-          "title": "the Community through an Endowment |"
+          "title": "Gabriel Etessami & Shawn Behnam"
         },
         {
           "issue": 102,
-          "articleId": "102-p8-aliya-a-love-story-within-a-love-story-prom-es",
+          "articleId": "102-p8-tehilah-heskia-es",
           "page": 8,
-          "title": "Aliya: A Love Story Within A Love Story PROM ES"
+          "title": "Tehilah Heskia ES"
         },
         {
           "issue": 102,
@@ -4134,6 +4040,26 @@
           "articleId": "102-p14-who-are-ur-role-models-edugation",
           "page": 14,
           "title": "Who are our Role Models: EDUGATION"
+        }
+      ]
+    },
+    {
+      "name": "Itai",
+      "kind": "person",
+      "looseKey": "t",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p4-college-education-mashadi-women",
+          "page": 4,
+          "title": "College Education & Mashadi Women"
+        },
+        {
+          "issue": 100,
+          "articleId": "100-p4-overcoming-the-snakes",
+          "page": 4,
+          "title": "Overcoming the Snakes"
         }
       ]
     },
@@ -4164,16 +4090,16 @@
       ]
     },
     {
-      "name": "Item Kashering Guide",
+      "name": "Item Kashering",
       "kind": "person",
-      "looseKey": "tmkshrngd",
+      "looseKey": "tmkshrng",
       "aliases": [],
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 30,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -4185,9 +4111,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
@@ -4199,9 +4125,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 33,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -4213,9 +4139,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 33,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -4245,9 +4171,9 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         },
         {
           "issue": 102,
@@ -4265,9 +4191,37 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p19-a-en-rat",
+          "articleId": "102-p19-tehila-rayhanian-xana-rubeni-shannon-kashimallak",
           "page": 19,
-          "title": "a = | ™ en =| rat"
+          "title": "Tehila Rayhanian Chana Roubeni Shannon Kashimallak Eve O’hana"
+        }
+      ]
+    },
+    {
+      "name": "Jared Djourabchi",
+      "kind": "person",
+      "looseKey": "jrdjrbx",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 102,
+          "articleId": "102-p24-ir-a-ey-nel",
+          "page": 33,
+          "title": "IR a ey NEL"
+        }
+      ]
+    },
+    {
+      "name": "Jared Hakimian",
+      "kind": "person",
+      "looseKey": "jrdhkmn",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p34-farsi-section",
+          "page": 36,
+          "title": "Farsi Section"
         }
       ]
     },
@@ -4305,16 +4259,16 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
     {
-      "name": "Jennifer Hadjibay L'iluy",
+      "name": "Jennifer Hadjibay",
       "kind": "person",
-      "looseKey": "jnfrhdjbl",
+      "looseKey": "jnfrhdjb",
       "aliases": [],
       "mentions": [
         {
@@ -4333,29 +4287,21 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         },
-        {
-          "issue": 102,
-          "articleId": "102-p19-a-en-rat",
-          "page": 19,
-          "title": "a = | ™ en =| rat"
-        }
-      ]
-    },
-    {
-      "name": "Jeremy Bassali More",
-      "kind": "person",
-      "looseKey": "jrmbslmr",
-      "aliases": [],
-      "mentions": [
         {
           "issue": 102,
           "articleId": "102-p14-who-are-ur-role-models-edugation",
           "page": 14,
           "title": "Who are our Role Models: EDUGATION"
+        },
+        {
+          "issue": 102,
+          "articleId": "102-p19-tehila-rayhanian-xana-rubeni-shannon-kashimallak",
+          "page": 19,
+          "title": "Tehila Rayhanian Chana Roubeni Shannon Kashimallak Eve O’hana"
         }
       ]
     },
@@ -4373,9 +4319,9 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p10-year-of-fri-rides-to-jerusalem-every-tc",
+          "articleId": "102-p10-monday-and-thursday",
           "page": 10,
-          "title": "year of free rides to Jerusalem every tC (|"
+          "title": "Monday and Thursday"
         }
       ]
     },
@@ -4422,9 +4368,9 @@
       ]
     },
     {
-      "name": "Joelle Tomer Enayatian",
+      "name": "Joelle Tomer",
       "kind": "person",
-      "looseKey": "jltmrntn",
+      "looseKey": "jltmr",
       "aliases": [],
       "mentions": [
         {
@@ -4457,9 +4403,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p20-i-ia-ae-r",
+          "articleId": "102-p20-y-hy-ow-ll-eae",
           "page": 20,
-          "title": "EE ia! - ae r"
+          "title": "y Hy, ow ll eae"
         }
       ]
     },
@@ -4532,6 +4478,34 @@
       ]
     },
     {
+      "name": "Journeys Office",
+      "kind": "person",
+      "looseKey": "jrnsfc",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p34-farsi-section",
+          "page": 36,
+          "title": "Farsi Section"
+        }
+      ]
+    },
+    {
+      "name": "Julia Zar",
+      "kind": "person",
+      "looseKey": "jlzr",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 102,
+          "articleId": "102-p19-tehila-rayhanian-xana-rubeni-shannon-kashimallak",
+          "page": 19,
+          "title": "Tehila Rayhanian Chana Roubeni Shannon Kashimallak Eve O’hana"
+        }
+      ]
+    },
+    {
       "name": "Junior Counselors",
       "kind": "person",
       "looseKey": "jnrcnslrs",
@@ -4542,20 +4516,6 @@
           "articleId": "100-p34-farsi-section",
           "page": 38,
           "title": "Farsi Section"
-        }
-      ]
-    },
-    {
-      "name": "Kalaty Babak Kamali",
-      "kind": "person",
-      "looseKey": "kltbkml",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 100,
-          "articleId": "100-p27-central-board-report",
-          "page": 28,
-          "title": "Central Board Report"
         }
       ]
     },
@@ -4574,9 +4534,23 @@
       ]
     },
     {
-      "name": "Kanissa News App",
+      "name": "Kamali Family",
       "kind": "person",
-      "looseKey": "knsnwsp",
+      "looseKey": "kmlfml",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p34-farsi-section",
+          "page": 36,
+          "title": "Farsi Section"
+        }
+      ]
+    },
+    {
+      "name": "Kanissa News",
+      "kind": "person",
+      "looseKey": "knsnws",
       "aliases": [],
       "mentions": [
         {
@@ -4588,16 +4562,30 @@
       ]
     },
     {
-      "name": "Kanissa News Whatsapp",
+      "name": "Karen Kashimallak",
       "kind": "person",
-      "looseKey": "knsnwswhtsp",
+      "looseKey": "krnkshmlk",
       "aliases": [],
       "mentions": [
         {
-          "issue": 100,
-          "articleId": "100-p34-farsi-section",
-          "page": 37,
-          "title": "Farsi Section"
+          "issue": 102,
+          "articleId": "102-p19-tehila-rayhanian-xana-rubeni-shannon-kashimallak",
+          "page": 19,
+          "title": "Tehila Rayhanian Chana Roubeni Shannon Kashimallak Eve O’hana"
+        }
+      ]
+    },
+    {
+      "name": "Kashering Due",
+      "kind": "person",
+      "looseKey": "kshrngd",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 102,
+          "articleId": "102-p24-ir-a-ey-nel",
+          "page": 30,
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -4609,29 +4597,15 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         },
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 30,
-          "title": "‘ Va J Fee"
-        }
-      ]
-    },
-    {
-      "name": "Kashimallak Julia Zar",
-      "kind": "person",
-      "looseKey": "kshmlkjlzr",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p19-a-en-rat",
-          "page": 19,
-          "title": "a = | ™ en =| rat"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -4673,9 +4647,9 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         },
         {
           "issue": 102,
@@ -4723,9 +4697,9 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         },
         {
           "issue": 102,
@@ -4743,9 +4717,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 31,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -4757,9 +4731,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 31,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -4780,6 +4754,12 @@
           "articleId": "100-p3-the-return-of-megillah",
           "page": 3,
           "title": "The Return of Megillah"
+        },
+        {
+          "issue": 100,
+          "articleId": "100-p9-inflation-does-it-really-matter",
+          "page": 9,
+          "title": "Inflation: Does it Really Matter?"
         }
       ]
     },
@@ -4794,20 +4774,26 @@
           "articleId": "100-p14-parasha-humor",
           "page": 16,
           "title": "Parasha Humor"
+        },
+        {
+          "issue": 100,
+          "articleId": "100-p19-engagements",
+          "page": 20,
+          "title": "Engagements"
         }
       ]
     },
     {
-      "name": "Khatereh Hakimian Natali",
+      "name": "Khandan Kalaty",
       "kind": "person",
-      "looseKey": "xtrhkmntl",
+      "looseKey": "xndnklt",
       "aliases": [],
       "mentions": [
         {
           "issue": 100,
-          "articleId": "100-p19-engagements",
-          "page": 19,
-          "title": "Engagements"
+          "articleId": "100-p27-central-board-report",
+          "page": 28,
+          "title": "Central Board Report"
         }
       ]
     },
@@ -4825,9 +4811,9 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 32,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -4860,9 +4846,9 @@
       ]
     },
     {
-      "name": "Kosher Food Pantry",
+      "name": "Kosher Food",
       "kind": "person",
-      "looseKey": "kshrfdpntr",
+      "looseKey": "kshrfd",
       "aliases": [],
       "mentions": [
         {
@@ -4874,9 +4860,23 @@
       ]
     },
     {
-      "name": "Kosher Munchie’s Top",
+      "name": "Kosher Georgian",
       "kind": "person",
-      "looseKey": "kshrmnxstp",
+      "looseKey": "kshrgrgn",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p14-parasha-humor",
+          "page": 14,
+          "title": "Parasha Humor"
+        }
+      ]
+    },
+    {
+      "name": "Kosher Munchie’s",
+      "kind": "person",
+      "looseKey": "kshrmnxs",
       "aliases": [],
       "mentions": [
         {
@@ -4899,9 +4899,23 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p17-oe",
+          "articleId": "102-p17-kosher-munxie-s-top-five-mid-price-restaurant",
           "page": 17,
-          "title": "oe) ° : : )"
+          "title": "Kosher Munchie’s Top Five Mid Price RESTAURANT"
+        }
+      ]
+    },
+    {
+      "name": "L'iluy Nishmat",
+      "kind": "person",
+      "looseKey": "lnshmt",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p34-farsi-section",
+          "page": 36,
+          "title": "Farsi Section"
         }
       ]
     },
@@ -4933,16 +4947,16 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 32,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
     {
-      "name": "Laura Bokser Kevin",
+      "name": "Laura Bokser",
       "kind": "person",
-      "looseKey": "lrbksrkvn",
+      "looseKey": "lrbksr",
       "aliases": [],
       "mentions": [
         {
@@ -4954,9 +4968,9 @@
       ]
     },
     {
-      "name": "Lauren Daniel Nitzani",
+      "name": "Lauren Daniel",
       "kind": "person",
-      "looseKey": "lrndnlntzn",
+      "looseKey": "lrndnl",
       "aliases": [],
       "mentions": [
         {
@@ -4996,20 +5010,6 @@
       ]
     },
     {
-      "name": "Lave Story Within",
-      "kind": "person",
-      "looseKey": "lvstrwthn",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
-          "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
-        }
-      ]
-    },
-    {
       "name": "Less Persia",
       "kind": "person",
       "looseKey": "lsprs",
@@ -5024,6 +5024,26 @@
       ]
     },
     {
+      "name": "Levi",
+      "kind": "person",
+      "looseKey": "lv",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 102,
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
+          "page": 3,
+          "title": "pment + Magillah is made possible with the help of generous:"
+        },
+        {
+          "issue": 102,
+          "articleId": "102-p6-d-bord-that-rad-dip-jest-ori",
+          "page": 6,
+          "title": "d Bord That Rad Deep JEST ORI?"
+        }
+      ]
+    },
+    {
       "name": "Libbun Kal",
       "kind": "person",
       "looseKey": "lbnkl",
@@ -5031,15 +5051,43 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 30,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         },
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 31,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
+        }
+      ]
+    },
+    {
+      "name": "Libbun Pesach",
+      "kind": "person",
+      "looseKey": "lbnpsx",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 102,
+          "articleId": "102-p24-ir-a-ey-nel",
+          "page": 30,
+          "title": "IR a ey NEL"
+        }
+      ]
+    },
+    {
+      "name": "Lies Yas",
+      "kind": "person",
+      "looseKey": "ls",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p21-fotos",
+          "page": 21,
+          "title": "Photos"
         }
       ]
     },
@@ -5051,16 +5099,16 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 30,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
     {
-      "name": "Light Lunch Buffet",
+      "name": "Light Lunch",
       "kind": "person",
-      "looseKey": "lgtlnxbft",
+      "looseKey": "lgtlnx",
       "aliases": [],
       "mentions": [
         {
@@ -5079,37 +5127,23 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
     {
-      "name": "Limor Heskia Liviem",
+      "name": "Lily Besalel",
       "kind": "person",
-      "looseKey": "lmrhsklvm",
+      "looseKey": "lbsl",
       "aliases": [],
       "mentions": [
         {
-          "issue": 100,
-          "articleId": "100-p19-engagements",
+          "issue": 102,
+          "articleId": "102-p20-y-hy-ow-ll-eae",
           "page": 20,
-          "title": "Engagements"
-        }
-      ]
-    },
-    {
-      "name": "Livian Shabbat",
-      "kind": "person",
-      "looseKey": "lvnshbt",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 100,
-          "articleId": "100-p5-the-xallenges-that-lum",
-          "page": 5,
-          "title": "The Challenges that Loom"
+          "title": "y Hy, ow ll eae"
         }
       ]
     },
@@ -5155,16 +5189,16 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
     {
-      "name": "Loom Eddie Levian",
+      "name": "Loom Eddie",
       "kind": "person",
-      "looseKey": "lmdlvn",
+      "looseKey": "lmd",
       "aliases": [],
       "mentions": [
         {
@@ -5210,40 +5244,6 @@
       ]
     },
     {
-      "name": "Love Story",
-      "kind": "person",
-      "looseKey": "lvstr",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
-          "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
-        },
-        {
-          "issue": 102,
-          "articleId": "102-p8-aliya-a-love-story-within-a-love-story-prom-es",
-          "page": 8,
-          "title": "Aliya: A Love Story Within A Love Story PROM ES"
-        }
-      ]
-    },
-    {
-      "name": "Love Story Within",
-      "kind": "person",
-      "looseKey": "lvstrwthn",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p8-aliya-a-love-story-within-a-love-story-prom-es",
-          "page": 8,
-          "title": "Aliya: A Love Story Within A Love Story PROM ES"
-        }
-      ]
-    },
-    {
       "name": "Loving family",
       "kind": "family",
       "looseKey": "lvngfml",
@@ -5279,9 +5279,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 33,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -5335,23 +5335,23 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p10-year-of-fri-rides-to-jerusalem-every-tc",
+          "articleId": "102-p10-monday-and-thursday",
           "page": 10,
-          "title": "year of free rides to Jerusalem every tC (|"
+          "title": "Monday and Thursday"
         }
       ]
     },
     {
-      "name": "Manelee's Top Five",
+      "name": "Manelee's Top",
       "kind": "person",
-      "looseKey": "mnlstpfv",
+      "looseKey": "mnlstp",
       "aliases": [],
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
@@ -5363,9 +5363,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
@@ -5377,16 +5377,16 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
     {
-      "name": "Marani Glatt Kosher",
+      "name": "Marani Glatt",
       "kind": "person",
-      "looseKey": "mrngltkshr",
+      "looseKey": "mrnglt",
       "aliases": [],
       "mentions": [
         {
@@ -5405,15 +5405,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
-        },
-        {
-          "issue": 102,
-          "articleId": "102-p7-rabbi-yosef-bitton",
-          "page": 7,
-          "title": "Rabbi Yosef Bitton"
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
@@ -5425,9 +5419,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p19-a-en-rat",
+          "articleId": "102-p19-tehila-rayhanian-xana-rubeni-shannon-kashimallak",
           "page": 19,
-          "title": "a = | ™ en =| rat"
+          "title": "Tehila Rayhanian Chana Roubeni Shannon Kashimallak Eve O’hana"
         }
       ]
     },
@@ -5446,9 +5440,9 @@
       ]
     },
     {
-      "name": "Marty Bassaly Oliver",
+      "name": "Marty Bassaly",
       "kind": "person",
-      "looseKey": "mrtbslvr",
+      "looseKey": "mrtbsl",
       "aliases": [],
       "mentions": [
         {
@@ -5467,9 +5461,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
@@ -5505,15 +5499,15 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         },
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 35,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -5548,6 +5542,20 @@
           "articleId": "102-p21-this-section-has-bin-dedicated-by",
           "page": 21,
           "title": "This section has been dedicated by"
+        }
+      ]
+    },
+    {
+      "name": "Matt Livi",
+      "kind": "person",
+      "looseKey": "mtlv",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p14-parasha-humor",
+          "page": 16,
+          "title": "Parasha Humor"
         }
       ]
     },
@@ -5615,26 +5623,6 @@
       "mentions": [
         {
           "issue": 100,
-          "articleId": "100-p13-xanging-laws-in-xanging-times",
-          "page": 13,
-          "title": "Changing Laws in Changing Times"
-        },
-        {
-          "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
-          "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
-        }
-      ]
-    },
-    {
-      "name": "Mehran Etessami Farsi",
-      "kind": "person",
-      "looseKey": "mhrntsmfrs",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 100,
           "articleId": "100-p3-a-message-from-the-yuth-committi",
           "page": 3,
           "title": "A Message from the Youth Committee"
@@ -5644,13 +5632,25 @@
           "articleId": "100-p3-the-return-of-megillah",
           "page": 3,
           "title": "The Return of Megillah"
+        },
+        {
+          "issue": 100,
+          "articleId": "100-p13-xanging-laws-in-xanging-times",
+          "page": 13,
+          "title": "Changing Laws in Changing Times"
+        },
+        {
+          "issue": 102,
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
+          "page": 3,
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
     {
-      "name": "Mehran Kohanim Omid",
+      "name": "Mehran Kohanim",
       "kind": "person",
-      "looseKey": "mhrnkhnmd",
+      "looseKey": "mhrnkhnm",
       "aliases": [],
       "mentions": [
         {
@@ -5676,6 +5676,34 @@
       ]
     },
     {
+      "name": "Menachem",
+      "kind": "person",
+      "looseKey": "mnxm",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 102,
+          "articleId": "102-p6-d-bord-that-rad-dip-jest-ori",
+          "page": 6,
+          "title": "d Bord That Rad Deep JEST ORI?"
+        }
+      ]
+    },
+    {
+      "name": "Metsch Limor",
+      "kind": "person",
+      "looseKey": "mtsxlmr",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p19-engagements",
+          "page": 20,
+          "title": "Engagements"
+        }
+      ]
+    },
+    {
       "name": "Michael Hakimian",
       "kind": "person",
       "looseKey": "mxlhkmn",
@@ -5694,33 +5722,17 @@
           "title": "The Return of Megillah"
         },
         {
-          "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
-          "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
-        }
-      ]
-    },
-    {
-      "name": "Michael Hakimian Bit",
-      "kind": "person",
-      "looseKey": "mxlhkmnbt",
-      "aliases": [],
-      "mentions": [
+          "issue": 100,
+          "articleId": "100-p14-parasha-humor",
+          "page": 15,
+          "title": "Parasha Humor"
+        },
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
-        }
-      ]
-    },
-    {
-      "name": "Michael Hakimian Shmuel",
-      "kind": "person",
-      "looseKey": "mxlhkmnshml",
-      "aliases": [],
-      "mentions": [
+          "title": "pment + Magillah is made possible with the help of generous:"
+        },
         {
           "issue": 102,
           "articleId": "102-p13-an-interview-featuring-shmuel-bitton-education",
@@ -5766,10 +5778,16 @@
           "title": "Parasha Humor"
         },
         {
+          "issue": 100,
+          "articleId": "100-p34-farsi-section",
+          "page": 36,
+          "title": "Farsi Section"
+        },
+        {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
@@ -5809,9 +5827,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
@@ -5836,20 +5854,6 @@
       ]
     },
     {
-      "name": "Mid Price Restaurants",
-      "kind": "person",
-      "looseKey": "mdprcrstrnts",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
-          "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
-        }
-      ]
-    },
-    {
       "name": "Mid-priced Restaurants",
       "kind": "person",
       "looseKey": "mdprcdrstrnts",
@@ -5860,6 +5864,20 @@
           "articleId": "100-p13-xanging-laws-in-xanging-times",
           "page": 13,
           "title": "Changing Laws in Changing Times"
+        }
+      ]
+    },
+    {
+      "name": "Mika Hakimi",
+      "kind": "person",
+      "looseKey": "mkhkm",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p27-central-board-report",
+          "page": 28,
+          "title": "Central Board Report"
         }
       ]
     },
@@ -5885,9 +5903,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 30,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -5899,9 +5917,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 31,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -5927,15 +5945,29 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         },
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 32,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
+        }
+      ]
+    },
+    {
+      "name": "Miriam Bat",
+      "kind": "person",
+      "looseKey": "mrmbt",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p34-farsi-section",
+          "page": 36,
+          "title": "Farsi Section"
         }
       ]
     },
@@ -5987,9 +6019,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 33,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -6028,23 +6060,23 @@
       ]
     },
     {
-      "name": "Moose Journeys Office",
+      "name": "Monica",
       "kind": "person",
-      "looseKey": "msjrnsfc",
+      "looseKey": "mnc",
       "aliases": [],
       "mentions": [
         {
           "issue": 100,
-          "articleId": "100-p34-farsi-section",
-          "page": 36,
-          "title": "Farsi Section"
+          "articleId": "100-p14-parasha-humor",
+          "page": 16,
+          "title": "Parasha Humor"
         }
       ]
     },
     {
-      "name": "Moose Journeys Travel",
+      "name": "Moose Journeys",
       "kind": "person",
-      "looseKey": "msjrnstrvl",
+      "looseKey": "msjrns",
       "aliases": [],
       "mentions": [
         {
@@ -6056,9 +6088,9 @@
       ]
     },
     {
-      "name": "Moreh Bassalian Aharonoff",
+      "name": "Moreh Bassalian",
       "kind": "person",
-      "looseKey": "mrhbslnhrnf",
+      "looseKey": "mrhbsln",
       "aliases": [],
       "mentions": [
         {
@@ -6070,9 +6102,9 @@
       ]
     },
     {
-      "name": "Morris Aziz Vice",
+      "name": "Morris Aziz",
       "kind": "person",
-      "looseKey": "mrszvc",
+      "looseKey": "mrsz",
       "aliases": [],
       "mentions": [
         {
@@ -6091,15 +6123,29 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         },
         {
           "issue": 102,
           "articleId": "102-p7-rabbi-yosef-bitton",
           "page": 7,
           "title": "Rabbi Yosef Bitton"
+        }
+      ]
+    },
+    {
+      "name": "Mosheh",
+      "kind": "person",
+      "looseKey": "msh",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p31-share-raxamim-board-report",
+          "page": 31,
+          "title": "Shaare Rachamim Board Report"
         }
       ]
     },
@@ -6141,9 +6187,9 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 30,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -6229,9 +6275,9 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         },
         {
           "issue": 102,
@@ -6247,15 +6293,29 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 28,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         },
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 35,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
+        }
+      ]
+    },
+    {
+      "name": "Nadav",
+      "kind": "person",
+      "looseKey": "ndv",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 102,
+          "articleId": "102-p21-this-section-has-bin-dedicated-by",
+          "page": 21,
+          "title": "This section has been dedicated by"
         }
       ]
     },
@@ -6267,9 +6327,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         },
         {
           "issue": 102,
@@ -6280,16 +6340,16 @@
       ]
     },
     {
-      "name": "Nadine Talia Ebrani",
+      "name": "Nadine Talia",
       "kind": "person",
-      "looseKey": "ndntlbrn",
+      "looseKey": "ndntl",
       "aliases": [],
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p19-a-en-rat",
+          "articleId": "102-p19-tehila-rayhanian-xana-rubeni-shannon-kashimallak",
           "page": 19,
-          "title": "a = | ™ en =| rat"
+          "title": "Tehila Rayhanian Chana Roubeni Shannon Kashimallak Eve O’hana"
         }
       ]
     },
@@ -6327,16 +6387,16 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
     {
-      "name": "Naomi Smilovich Deil",
+      "name": "Naomi Smilovich",
       "kind": "person",
-      "looseKey": "nmsmlvxdl",
+      "looseKey": "nmsmlvx",
       "aliases": [],
       "mentions": [
         {
@@ -6348,16 +6408,16 @@
       ]
     },
     {
-      "name": "Nasi Ben-",
+      "name": "Nasi Gorjian",
       "kind": "person",
-      "looseKey": "nsbn",
+      "looseKey": "nsgrjn",
       "aliases": [],
       "mentions": [
         {
           "issue": 100,
-          "articleId": "100-p30-ohr-esther-board-report",
-          "page": 30,
-          "title": "Ohr Esther Board Report"
+          "articleId": "100-p27-central-board-report",
+          "page": 28,
+          "title": "Central Board Report"
         }
       ]
     },
@@ -6372,6 +6432,20 @@
           "articleId": "100-p29-share-shalom-board-report",
           "page": 29,
           "title": "Shaare Shalom Board Report"
+        }
+      ]
+    },
+    {
+      "name": "Natascha Hakim",
+      "kind": "person",
+      "looseKey": "ntsxhkm",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p19-engagements",
+          "page": 19,
+          "title": "Engagements"
         }
       ]
     },
@@ -6416,30 +6490,16 @@
       ]
     },
     {
-      "name": "Neo- Persians",
+      "name": "Nava Kendil",
       "kind": "person",
-      "looseKey": "nprsns",
+      "looseKey": "nvkndl",
       "aliases": [],
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p11-iranian-jewry-the-end-and-the-heritage",
-          "page": 11,
-          "title": "Iranian Jewry: The End and the HERITAGE"
-        }
-      ]
-    },
-    {
-      "name": "Neo- Syria",
-      "kind": "person",
-      "looseKey": "nsr",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p11-iranian-jewry-the-end-and-the-heritage",
-          "page": 11,
-          "title": "Iranian Jewry: The End and the HERITAGE"
+          "articleId": "102-p20-y-hy-ow-ll-eae",
+          "page": 20,
+          "title": "y Hy, ow ll eae"
         }
       ]
     },
@@ -6451,9 +6511,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p20-i-ia-ae-r",
+          "articleId": "102-p20-y-hy-ow-ll-eae",
           "page": 20,
-          "title": "EE ia! - ae r"
+          "title": "y Hy, ow ll eae"
         }
       ]
     },
@@ -6489,21 +6549,21 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p8-aliya-a-love-story-within-a-love-story-prom-es",
+          "articleId": "102-p8-tehilah-heskia-es",
           "page": 8,
-          "title": "Aliya: A Love Story Within A Love Story PROM ES"
+          "title": "Tehilah Heskia ES"
         },
         {
           "issue": 102,
-          "articleId": "102-p12-continuation-of-iranian-jewry-article-7",
+          "articleId": "102-p12-brugt-into-babylon-lines-30-ci",
           "page": 12,
-          "title": "Continuation of \"Iranian Jewry...\" Article: : 7"
+          "title": "brought into Babylon. (lines 30- Ci"
         },
         {
           "issue": 102,
-          "articleId": "102-p17-oe",
+          "articleId": "102-p17-kosher-munxie-s-top-five-mid-price-restaurant",
           "page": 17,
-          "title": "oe) ° : : )"
+          "title": "Kosher Munchie’s Top Five Mid Price RESTAURANT"
         },
         {
           "issue": 102,
@@ -6514,16 +6574,16 @@
       ]
     },
     {
-      "name": "Nicole Tawil Debbie",
+      "name": "Nicole Tawil",
       "kind": "person",
-      "looseKey": "ncltwldb",
+      "looseKey": "ncltwl",
       "aliases": [],
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p20-i-ia-ae-r",
+          "articleId": "102-p20-y-hy-ow-ll-eae",
           "page": 20,
-          "title": "EE ia! - ae r"
+          "title": "y Hy, ow ll eae"
         }
       ]
     },
@@ -6556,58 +6616,16 @@
       ]
     },
     {
-      "name": "Nishmat Abraham Efraim",
+      "name": "Nitzani Lauren",
       "kind": "person",
-      "looseKey": "nshmtbrhmfrm",
+      "looseKey": "ntznlrn",
       "aliases": [],
       "mentions": [
         {
-          "issue": 100,
-          "articleId": "100-p34-farsi-section",
-          "page": 36,
-          "title": "Farsi Section"
-        }
-      ]
-    },
-    {
-      "name": "Nishmat Aharon Ben",
-      "kind": "person",
-      "looseKey": "nshmthrnbn",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 100,
-          "articleId": "100-p34-farsi-section",
-          "page": 36,
-          "title": "Farsi Section"
-        }
-      ]
-    },
-    {
-      "name": "Nishmat Asher Ben",
-      "kind": "person",
-      "looseKey": "nshmtshrbn",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 100,
-          "articleId": "100-p34-farsi-section",
-          "page": 36,
-          "title": "Farsi Section"
-        }
-      ]
-    },
-    {
-      "name": "Nishmat Efraim Ben",
-      "kind": "person",
-      "looseKey": "nshmtfrmbn",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 100,
-          "articleId": "100-p34-farsi-section",
-          "page": 36,
-          "title": "Farsi Section"
+          "issue": 102,
+          "articleId": "102-p19-tehila-rayhanian-xana-rubeni-shannon-kashimallak",
+          "page": 19,
+          "title": "Tehila Rayhanian Chana Roubeni Shannon Kashimallak Eve O’hana"
         }
       ]
     },
@@ -6626,9 +6644,9 @@
       ]
     },
     {
-      "name": "Nomi Josh Aharonoff",
+      "name": "Nomi Josh",
       "kind": "person",
-      "looseKey": "nmjshrnf",
+      "looseKey": "nmjsh",
       "aliases": [],
       "mentions": [
         {
@@ -6640,9 +6658,9 @@
       ]
     },
     {
-      "name": "North Shore Hebrew",
+      "name": "North Shore",
       "kind": "person",
-      "looseKey": "nrthshrhbrw",
+      "looseKey": "nrthshr",
       "aliases": [],
       "mentions": [
         {
@@ -6675,9 +6693,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p10-year-of-fri-rides-to-jerusalem-every-tc",
+          "articleId": "102-p10-monday-and-thursday",
           "page": 10,
-          "title": "year of free rides to Jerusalem every tC (|"
+          "title": "Monday and Thursday"
         }
       ]
     },
@@ -6706,6 +6724,20 @@
           "articleId": "102-p18-fake-shor-fak-iditor",
           "page": 18,
           "title": "FAKE SHOR FAK EEDITOR"
+        }
+      ]
+    },
+    {
+      "name": "Ohayon Benilevi",
+      "kind": "person",
+      "looseKey": "hnbnlv",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p19-engagements",
+          "page": 19,
+          "title": "Engagements"
         }
       ]
     },
@@ -6759,9 +6791,9 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         },
         {
           "issue": 102,
@@ -6771,23 +6803,43 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 33,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
+        },
+        {
+          "issue": 102,
+          "articleId": "102-p24-ir-a-ey-nel",
+          "page": 35,
+          "title": "IR a ey NEL"
         }
       ]
     },
     {
-      "name": "Ohr Esther Synagogue",
+      "name": "Oliver Etessami",
       "kind": "person",
-      "looseKey": "hrsthrsng",
+      "looseKey": "lvrtsm",
       "aliases": [],
       "mentions": [
         {
-          "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
-          "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "issue": 100,
+          "articleId": "100-p27-central-board-report",
+          "page": 28,
+          "title": "Central Board Report"
+        }
+      ]
+    },
+    {
+      "name": "Omid Hakimi",
+      "kind": "person",
+      "looseKey": "mdhkm",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p27-central-board-report",
+          "page": 28,
+          "title": "Central Board Report"
         }
       ]
     },
@@ -6806,16 +6858,36 @@
       ]
     },
     {
-      "name": "Ornella Bassalian Pea",
+      "name": "Ornella Bassalian",
       "kind": "person",
-      "looseKey": "rnlbslnp",
+      "looseKey": "rnlbsln",
       "aliases": [],
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p19-a-en-rat",
+          "articleId": "102-p19-tehila-rayhanian-xana-rubeni-shannon-kashimallak",
           "page": 19,
-          "title": "a = | ™ en =| rat"
+          "title": "Tehila Rayhanian Chana Roubeni Shannon Kashimallak Eve O’hana"
+        }
+      ]
+    },
+    {
+      "name": "Ovadia Pesach",
+      "kind": "person",
+      "looseKey": "vdpsx",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 102,
+          "articleId": "102-p24-ir-a-ey-nel",
+          "page": 30,
+          "title": "IR a ey NEL"
+        },
+        {
+          "issue": 102,
+          "articleId": "102-p24-ir-a-ey-nel",
+          "page": 31,
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -6827,9 +6899,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
@@ -6848,40 +6920,6 @@
       ]
     },
     {
-      "name": "Parasha Humor",
-      "kind": "person",
-      "looseKey": "prshmr",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 100,
-          "articleId": "100-p3-a-message-from-the-yuth-committi",
-          "page": 3,
-          "title": "A Message from the Youth Committee"
-        },
-        {
-          "issue": 100,
-          "articleId": "100-p3-the-return-of-megillah",
-          "page": 3,
-          "title": "The Return of Megillah"
-        }
-      ]
-    },
-    {
-      "name": "Parasha Humor Michael",
-      "kind": "person",
-      "looseKey": "prshmrmxl",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 100,
-          "articleId": "100-p14-parasha-humor",
-          "page": 15,
-          "title": "Parasha Humor"
-        }
-      ]
-    },
-    {
       "name": "Parasha Va’eira",
       "kind": "person",
       "looseKey": "prshvr",
@@ -6889,9 +6927,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 32,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -6910,30 +6948,30 @@
       ]
     },
     {
-      "name": "Persian Jews",
+      "name": "Pesach Pesach",
       "kind": "person",
-      "looseKey": "prsnjws",
+      "looseKey": "psxpsx",
       "aliases": [],
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p6-d-bord-that-rad-dip-jest-ori",
-          "page": 6,
-          "title": "d Bord That Rad Deep JEST ORI?"
+          "articleId": "102-p24-ir-a-ey-nel",
+          "page": 31,
+          "title": "IR a ey NEL"
         }
       ]
     },
     {
-      "name": "Persian Persian",
+      "name": "Peterson",
       "kind": "person",
-      "looseKey": "prsnprsn",
+      "looseKey": "ptrsn",
       "aliases": [],
       "mentions": [
         {
-          "issue": 102,
-          "articleId": "102-p6-d-bord-that-rad-dip-jest-ori",
-          "page": 6,
-          "title": "d Bord That Rad Deep JEST ORI?"
+          "issue": 100,
+          "articleId": "100-p5-the-xallenges-that-lum",
+          "page": 5,
+          "title": "The Challenges that Loom"
         }
       ]
     },
@@ -6966,9 +7004,9 @@
       ]
     },
     {
-      "name": "Pit-master Izzy Eidelman",
+      "name": "Pit-master Izzy",
       "kind": "person",
-      "looseKey": "ptmstrzdlmn",
+      "looseKey": "ptmstrz",
       "aliases": [],
       "mentions": [
         {
@@ -7000,44 +7038,30 @@
       ]
     },
     {
-      "name": "Pouring Boiling Water",
+      "name": "Poll Results",
       "kind": "person",
-      "looseKey": "prngblngwtr",
+      "looseKey": "plrslts",
       "aliases": [],
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
-          "page": 30,
-          "title": "‘ Va J Fee"
-        }
-      ]
-    },
-    {
-      "name": "Prayer Times",
-      "kind": "person",
-      "looseKey": "prtms",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p17-oe",
-          "page": 17,
-          "title": "oe) ° : : )"
-        }
-      ]
-    },
-    {
-      "name": "Prevent Them Abraham",
-      "kind": "person",
-      "looseKey": "prvnthmbrhm",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
+        }
+      ]
+    },
+    {
+      "name": "Pouring Boiling",
+      "kind": "person",
+      "looseKey": "prngblng",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 102,
+          "articleId": "102-p24-ir-a-ey-nel",
+          "page": 30,
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -7063,9 +7087,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p17-oe",
+          "articleId": "102-p17-kosher-munxie-s-top-five-mid-price-restaurant",
           "page": 17,
-          "title": "oe) ° : : )"
+          "title": "Kosher Munchie’s Top Five Mid Price RESTAURANT"
         }
       ]
     },
@@ -7117,15 +7141,15 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         },
         {
           "issue": 102,
-          "articleId": "102-p4-the-community-thrug-an-endowment",
+          "articleId": "102-p4-gabriel-etessami-shawn-behnam",
           "page": 4,
-          "title": "the Community through an Endowment |"
+          "title": "Gabriel Etessami & Shawn Behnam"
         }
       ]
     },
@@ -7151,9 +7175,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         },
         {
           "issue": 102,
@@ -7198,9 +7222,9 @@
       ]
     },
     {
-      "name": "Rachael Aminoff Raimondo",
+      "name": "Rachael Aminoff",
       "kind": "person",
-      "looseKey": "rxlmnfrmnd",
+      "looseKey": "rxlmnf",
       "aliases": [],
       "mentions": [
         {
@@ -7240,9 +7264,9 @@
       ]
     },
     {
-      "name": "Rachel Mazyar Kashani",
+      "name": "Rachel Mazyar",
       "kind": "person",
-      "looseKey": "rxlmzrkshn",
+      "looseKey": "rxlmzr",
       "aliases": [],
       "mentions": [
         {
@@ -7273,23 +7297,23 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
     {
-      "name": "Random Health Coaching",
+      "name": "Random Health",
       "kind": "person",
-      "looseKey": "rndmhlthcxng",
+      "looseKey": "rndmhlth",
       "aliases": [],
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         },
         {
           "issue": 102,
@@ -7307,16 +7331,16 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p2-senmnexus",
+          "articleId": "102-p2-sem-nexus-is-an-award-winning-full-service-marke",
           "page": 2,
-          "title": "@ SENMNEXUS"
+          "title": "SEM Nexus is an award-winning full-service marketing and development agency"
         }
       ]
     },
     {
-      "name": "Rav Ben Haim’s",
+      "name": "Rav Ben",
       "kind": "person",
-      "looseKey": "rvbnhms",
+      "looseKey": "rvbn",
       "aliases": [],
       "mentions": [
         {
@@ -7342,9 +7366,9 @@
       ]
     },
     {
-      "name": "Rav Tzevi Hirsch",
+      "name": "Rav Tzevi",
       "kind": "person",
-      "looseKey": "rvtzvhrsx",
+      "looseKey": "rvtzv",
       "aliases": [],
       "mentions": [
         {
@@ -7356,9 +7380,9 @@
       ]
     },
     {
-      "name": "Rav Yosef Karo",
+      "name": "Rav Yosef",
       "kind": "person",
-      "looseKey": "rvsfkr",
+      "looseKey": "rvsf",
       "aliases": [],
       "mentions": [
         {
@@ -7377,9 +7401,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
@@ -7417,9 +7441,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
@@ -7445,9 +7469,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p4-the-community-thrug-an-endowment",
+          "articleId": "102-p4-gabriel-etessami-shawn-behnam",
           "page": 4,
-          "title": "the Community through an Endowment |"
+          "title": "Gabriel Etessami & Shawn Behnam"
         }
       ]
     },
@@ -7480,9 +7504,23 @@
       ]
     },
     {
-      "name": "Restaurants Ronnie Aziz",
+      "name": "Residence Desires",
       "kind": "person",
-      "looseKey": "rstrntsrnz",
+      "looseKey": "rsdncdsrs",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 102,
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
+          "page": 3,
+          "title": "pment + Magillah is made possible with the help of generous:"
+        }
+      ]
+    },
+    {
+      "name": "Restaurants Ronnie",
+      "kind": "person",
+      "looseKey": "rstrntsrn",
       "aliases": [],
       "mentions": [
         {
@@ -7490,6 +7528,20 @@
           "articleId": "100-p13-xanging-laws-in-xanging-times",
           "page": 13,
           "title": "Changing Laws in Changing Times"
+        }
+      ]
+    },
+    {
+      "name": "Robert Bichoupan",
+      "kind": "person",
+      "looseKey": "rbrtbxpn",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p14-parasha-humor",
+          "page": 14,
+          "title": "Parasha Humor"
         }
       ]
     },
@@ -7514,6 +7566,20 @@
       ]
     },
     {
+      "name": "Robert Rahmani",
+      "kind": "person",
+      "looseKey": "rbrtrhmn",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 102,
+          "articleId": "102-p24-ir-a-ey-nel",
+          "page": 35,
+          "title": "IR a ey NEL"
+        }
+      ]
+    },
+    {
       "name": "Rodney Nassimian",
       "kind": "person",
       "looseKey": "rdnsmn",
@@ -7521,9 +7587,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 33,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -7535,9 +7601,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
@@ -7549,16 +7615,16 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p19-a-en-rat",
+          "articleId": "102-p19-tehila-rayhanian-xana-rubeni-shannon-kashimallak",
           "page": 19,
-          "title": "a = | ™ en =| rat"
+          "title": "Tehila Rayhanian Chana Roubeni Shannon Kashimallak Eve O’hana"
         }
       ]
     },
     {
-      "name": "Rohr Chabad Chabad",
+      "name": "Rohr Chabad",
       "kind": "person",
-      "looseKey": "rhrxbdxbd",
+      "looseKey": "rhrxbd",
       "aliases": [],
       "mentions": [
         {
@@ -7566,26 +7632,6 @@
           "articleId": "102-p6-d-bord-that-rad-dip-jest-ori",
           "page": 6,
           "title": "d Bord That Rad Deep JEST ORI?"
-        }
-      ]
-    },
-    {
-      "name": "Role Models",
-      "kind": "person",
-      "looseKey": "rlmdls",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
-          "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
-        },
-        {
-          "issue": 102,
-          "articleId": "102-p14-who-are-ur-role-models-edugation",
-          "page": 14,
-          "title": "Who are our Role Models: EDUGATION"
         }
       ]
     },
@@ -7609,15 +7655,15 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         },
         {
           "issue": 102,
-          "articleId": "102-p17-oe",
+          "articleId": "102-p17-kosher-munxie-s-top-five-mid-price-restaurant",
           "page": 17,
-          "title": "oe) ° : : )"
+          "title": "Kosher Munchie’s Top Five Mid Price RESTAURANT"
         }
       ]
     },
@@ -7629,30 +7675,22 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
-          "page": 32,
-          "title": "‘ Va J Fee"
-        }
-      ]
-    },
-    {
-      "name": "Ronnie Hematian Bob",
-      "kind": "person",
-      "looseKey": "rnhmtnb",
-      "aliases": [],
-      "mentions": [
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
+          "page": 3,
+          "title": "pment + Magillah is made possible with the help of generous:"
+        },
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
-          "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "articleId": "102-p24-ir-a-ey-nel",
+          "page": 32,
+          "title": "IR a ey NEL"
         }
       ]
     },
     {
-      "name": "Rosh Chodesh Lectures",
+      "name": "Rosh Chodesh",
       "kind": "person",
-      "looseKey": "rshxdshlctrs",
+      "looseKey": "rshxdsh",
       "aliases": [],
       "mentions": [
         {
@@ -7712,20 +7750,6 @@
       ]
     },
     {
-      "name": "Roubeni Shannon Kashimallak",
-      "kind": "person",
-      "looseKey": "rbnshnkshmlk",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p19-a-en-rat",
-          "page": 19,
-          "title": "a = | ™ en =| rat"
-        }
-      ]
-    },
-    {
       "name": "Ryan Levian",
       "kind": "person",
       "looseKey": "rnlvn",
@@ -7760,9 +7784,9 @@
       ]
     },
     {
-      "name": "Ryan Rahmanan Co-authored",
+      "name": "Ryan Rahmanan",
       "kind": "person",
-      "looseKey": "rnrhmncthrd",
+      "looseKey": "rnrhmn",
       "aliases": [],
       "mentions": [
         {
@@ -7781,9 +7805,23 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
+        }
+      ]
+    },
+    {
+      "name": "Samantha Ebrani",
+      "kind": "person",
+      "looseKey": "smnthbrn",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 102,
+          "articleId": "102-p20-y-hy-ow-ll-eae",
+          "page": 20,
+          "title": "y Hy, ow ll eae"
         }
       ]
     },
@@ -7815,9 +7853,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p20-i-ia-ae-r",
+          "articleId": "102-p20-y-hy-ow-ll-eae",
           "page": 20,
-          "title": "EE ia! - ae r"
+          "title": "y Hy, ow ll eae"
         }
       ]
     },
@@ -7829,15 +7867,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
-        },
-        {
-          "issue": 102,
-          "articleId": "102-p9-memories-of-the-yom-kippur-war",
-          "page": 9,
-          "title": "Memories of the Yom Kippur War"
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
@@ -7849,16 +7881,16 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 31,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
     {
-      "name": "Sarah Daniel Namdar",
+      "name": "Sarah Daniel",
       "kind": "person",
-      "looseKey": "srhdnlnmdr",
+      "looseKey": "srhdnl",
       "aliases": [],
       "mentions": [
         {
@@ -7900,6 +7932,12 @@
           "articleId": "100-p3-the-return-of-megillah",
           "page": 3,
           "title": "The Return of Megillah"
+        },
+        {
+          "issue": 100,
+          "articleId": "100-p5-the-xallenges-that-lum",
+          "page": 5,
+          "title": "The Challenges that Loom"
         }
       ]
     },
@@ -7911,9 +7949,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
@@ -7976,15 +8014,7 @@
           "articleId": "100-p3-the-return-of-megillah",
           "page": 3,
           "title": "The Return of Megillah"
-        }
-      ]
-    },
-    {
-      "name": "Senior Programming Ania",
-      "kind": "person",
-      "looseKey": "snrprgrmngn",
-      "aliases": [],
-      "mentions": [
+        },
         {
           "issue": 100,
           "articleId": "100-p34-farsi-section",
@@ -8014,9 +8044,9 @@
       ]
     },
     {
-      "name": "Sephardic Hebrew Academy",
+      "name": "Sephardic Hebrew",
       "kind": "person",
-      "looseKey": "sfrdchbrwcdm",
+      "looseKey": "sfrdchbrw",
       "aliases": [],
       "mentions": [
         {
@@ -8035,9 +8065,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p4-the-community-thrug-an-endowment",
+          "articleId": "102-p4-gabriel-etessami-shawn-behnam",
           "page": 4,
-          "title": "the Community through an Endowment |"
+          "title": "Gabriel Etessami & Shawn Behnam"
         }
       ]
     },
@@ -8049,9 +8079,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
@@ -8083,9 +8113,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p12-continuation-of-iranian-jewry-article-7",
+          "articleId": "102-p12-brugt-into-babylon-lines-30-ci",
           "page": 12,
-          "title": "Continuation of \"Iranian Jewry...\" Article: : 7"
+          "title": "brought into Babylon. (lines 30- Ci"
         }
       ]
     },
@@ -8145,9 +8175,9 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 35,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -8201,23 +8231,15 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
-        }
-      ]
-    },
-    {
-      "name": "Shaare Shalom Synagogue",
-      "kind": "person",
-      "looseKey": "shrshlmsng",
-      "aliases": [],
-      "mentions": [
+          "title": "pment + Magillah is made possible with the help of generous:"
+        },
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
-          "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "articleId": "102-p24-ir-a-ey-nel",
+          "page": 35,
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -8248,9 +8270,9 @@
       ]
     },
     {
-      "name": "Shaare Tzion Synagogue",
+      "name": "Shaare Tzion",
       "kind": "person",
-      "looseKey": "shrtznsng",
+      "looseKey": "shrtzn",
       "aliases": [],
       "mentions": [
         {
@@ -8262,9 +8284,9 @@
       ]
     },
     {
-      "name": "Shabbat End Times",
+      "name": "Shabbat End",
       "kind": "person",
-      "looseKey": "shbtndtms",
+      "looseKey": "shbtnd",
       "aliases": [],
       "mentions": [
         {
@@ -8276,9 +8298,9 @@
       ]
     },
     {
-      "name": "Shabbat Kids Program",
+      "name": "Shabbat Kids",
       "kind": "person",
-      "looseKey": "shbtkdsprgrm",
+      "looseKey": "shbtkds",
       "aliases": [],
       "mentions": [
         {
@@ -8290,9 +8312,9 @@
       ]
     },
     {
-      "name": "Shabbat Minyan Schedule",
+      "name": "Shabbat Minyan",
       "kind": "person",
-      "looseKey": "shbtmnsxdl",
+      "looseKey": "shbtmn",
       "aliases": [],
       "mentions": [
         {
@@ -8318,6 +8340,26 @@
       ]
     },
     {
+      "name": "Shalom Bayit",
+      "kind": "person",
+      "looseKey": "shlmbt",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p33-mashadi-bikkur-xolim-voluntirs",
+          "page": 33,
+          "title": "Mashadi Bikkur Cholim Volunteers"
+        },
+        {
+          "issue": 100,
+          "articleId": "100-p33-umjca-senior-programming",
+          "page": 33,
+          "title": "UMJCA Senior Programming"
+        }
+      ]
+    },
+    {
       "name": "Shalom School",
       "kind": "person",
       "looseKey": "shlmsxl",
@@ -8328,6 +8370,26 @@
           "articleId": "100-p29-share-shalom-board-report",
           "page": 29,
           "title": "Shaare Shalom Board Report"
+        }
+      ]
+    },
+    {
+      "name": "Shalom Synagogue",
+      "kind": "person",
+      "looseKey": "shlmsng",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p30-ohr-esther-board-report",
+          "page": 30,
+          "title": "Ohr Esther Board Report"
+        },
+        {
+          "issue": 102,
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
+          "page": 3,
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
@@ -8346,9 +8408,9 @@
       ]
     },
     {
-      "name": "Shana Emanuel Karmely",
+      "name": "Shana Emanuel",
       "kind": "person",
-      "looseKey": "shnmnlkrml",
+      "looseKey": "shnmnl",
       "aliases": [],
       "mentions": [
         {
@@ -8360,16 +8422,16 @@
       ]
     },
     {
-      "name": "Share Rachamim Synagogue",
+      "name": "Shannon Kashimallak",
       "kind": "person",
-      "looseKey": "shrxmsng",
+      "looseKey": "shnkshmlk",
       "aliases": [],
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
-          "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "articleId": "102-p19-tehila-rayhanian-xana-rubeni-shannon-kashimallak",
+          "page": 19,
+          "title": "Tehila Rayhanian Chana Roubeni Shannon Kashimallak Eve O’hana"
         }
       ]
     },
@@ -8388,9 +8450,9 @@
       ]
     },
     {
-      "name": "Sharon Matthew Livi",
+      "name": "Sharon Matthew",
       "kind": "person",
-      "looseKey": "shrnmthwlv",
+      "looseKey": "shrnmthw",
       "aliases": [],
       "mentions": [
         {
@@ -8409,9 +8471,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
@@ -8429,16 +8491,30 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p19-a-en-rat",
+          "articleId": "102-p19-tehila-rayhanian-xana-rubeni-shannon-kashimallak",
           "page": 19,
-          "title": "a = | ™ en =| rat"
+          "title": "Tehila Rayhanian Chana Roubeni Shannon Kashimallak Eve O’hana"
         }
       ]
     },
     {
-      "name": "Shawn Hakimian Khandan",
+      "name": "Shawn Behnam",
       "kind": "person",
-      "looseKey": "shwnhkmnxndn",
+      "looseKey": "shwnbhnm",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 102,
+          "articleId": "102-p4-gabriel-etessami-shawn-behnam",
+          "page": 4,
+          "title": "Gabriel Etessami & Shawn Behnam"
+        }
+      ]
+    },
+    {
+      "name": "Shawn Hakimian",
+      "kind": "person",
+      "looseKey": "shwnhkmn",
       "aliases": [],
       "mentions": [
         {
@@ -8470,20 +8546,6 @@
       ]
     },
     {
-      "name": "Shel Galuyot",
-      "kind": "person",
-      "looseKey": "shlglt",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 100,
-          "articleId": "100-p11-dating-advice",
-          "page": 11,
-          "title": "Dating Advice"
-        }
-      ]
-    },
-    {
       "name": "Shelby Hakimian",
       "kind": "person",
       "looseKey": "shlbhkmn",
@@ -8501,6 +8563,20 @@
       "name": "Shemini Atzeret",
       "kind": "person",
       "looseKey": "shmntzrt",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p11-dating-advice",
+          "page": 11,
+          "title": "Dating Advice"
+        }
+      ]
+    },
+    {
+      "name": "Sheni Shel",
+      "kind": "person",
+      "looseKey": "shnshl",
       "aliases": [],
       "mentions": [
         {
@@ -8539,30 +8615,16 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p17-oe",
+          "articleId": "102-p17-kosher-munxie-s-top-five-mid-price-restaurant",
           "page": 17,
-          "title": "oe) ° : : )"
+          "title": "Kosher Munchie’s Top Five Mid Price RESTAURANT"
         }
       ]
     },
     {
-      "name": "Shirel Nitzani Lauren",
+      "name": "Shirley Yonatan",
       "kind": "person",
-      "looseKey": "shrlntznlrn",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p19-a-en-rat",
-          "page": 19,
-          "title": "a = | ™ en =| rat"
-        }
-      ]
-    },
-    {
-      "name": "Shirley Yonatan Berger",
-      "kind": "person",
-      "looseKey": "shrlntnbrgr",
+      "looseKey": "shrlntn",
       "aliases": [],
       "mentions": [
         {
@@ -8574,11 +8636,17 @@
       ]
     },
     {
-      "name": "Shmuel Ben Avraham",
+      "name": "Shmuel Ben",
       "kind": "person",
-      "looseKey": "shmlbnvrhm",
+      "looseKey": "shmlbn",
       "aliases": [],
       "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p14-parasha-humor",
+          "page": 16,
+          "title": "Parasha Humor"
+        },
         {
           "issue": 100,
           "articleId": "100-p34-farsi-section",
@@ -8595,9 +8663,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         },
         {
           "issue": 102,
@@ -8611,6 +8679,20 @@
       "name": "Shmuel Livian",
       "kind": "person",
       "looseKey": "shmlvn",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p34-farsi-section",
+          "page": 36,
+          "title": "Farsi Section"
+        }
+      ]
+    },
+    {
+      "name": "Shmuel Monica",
+      "kind": "person",
+      "looseKey": "shmlmnc",
       "aliases": [],
       "mentions": [
         {
@@ -8638,6 +8720,12 @@
           "articleId": "100-p3-the-return-of-megillah",
           "page": 3,
           "title": "The Return of Megillah"
+        },
+        {
+          "issue": 100,
+          "articleId": "100-p10-one-day-or-two-days",
+          "page": 10,
+          "title": "One Day or Two Days?"
         }
       ]
     },
@@ -8663,9 +8751,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p19-a-en-rat",
+          "articleId": "102-p19-tehila-rayhanian-xana-rubeni-shannon-kashimallak",
           "page": 19,
-          "title": "a = | ™ en =| rat"
+          "title": "Tehila Rayhanian Chana Roubeni Shannon Kashimallak Eve O’hana"
         }
       ]
     },
@@ -8705,16 +8793,16 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p8-aliya-a-love-story-within-a-love-story-prom-es",
+          "articleId": "102-p8-tehilah-heskia-es",
           "page": 8,
-          "title": "Aliya: A Love Story Within A Love Story PROM ES"
+          "title": "Tehilah Heskia ES"
         }
       ]
     },
     {
-      "name": "Sisterhood Haleh Ghalandar",
+      "name": "Sisterhood Haleh",
       "kind": "person",
-      "looseKey": "strhdhlhglndr",
+      "looseKey": "strhdhlh",
       "aliases": [],
       "mentions": [
         {
@@ -8753,9 +8841,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 30,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -8780,24 +8868,16 @@
       "aliases": [],
       "mentions": [
         {
-          "issue": 102,
-          "articleId": "102-p2-senmnexus",
-          "page": 2,
-          "title": "@ SENMNEXUS"
-        }
-      ]
-    },
-    {
-      "name": "Social Media Manager",
-      "kind": "person",
-      "looseKey": "sclmdmngr",
-      "aliases": [],
-      "mentions": [
-        {
           "issue": 100,
           "articleId": "100-p34-farsi-section",
           "page": 38,
           "title": "Farsi Section"
+        },
+        {
+          "issue": 102,
+          "articleId": "102-p2-sem-nexus-is-an-award-winning-full-service-marke",
+          "page": 2,
+          "title": "SEM Nexus is an award-winning full-service marketing and development agency"
         }
       ]
     },
@@ -8851,15 +8931,15 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         },
         {
           "issue": 102,
-          "articleId": "102-p12-continuation-of-iranian-jewry-article-7",
+          "articleId": "102-p12-brugt-into-babylon-lines-30-ci",
           "page": 12,
-          "title": "Continuation of \"Iranian Jewry...\" Article: : 7"
+          "title": "brought into Babylon. (lines 30- Ci"
         }
       ]
     },
@@ -8878,9 +8958,9 @@
       ]
     },
     {
-      "name": "Southern Upper West",
+      "name": "Southern Upper",
       "kind": "person",
-      "looseKey": "sthrnprwst",
+      "looseKey": "sthrnpr",
       "aliases": [],
       "mentions": [
         {
@@ -8930,6 +9010,20 @@
           "articleId": "100-p34-farsi-section",
           "page": 42,
           "title": "Farsi Section"
+        }
+      ]
+    },
+    {
+      "name": "State Due",
+      "kind": "person",
+      "looseKey": "std",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p14-parasha-humor",
+          "page": 15,
+          "title": "Parasha Humor"
         }
       ]
     },
@@ -8995,9 +9089,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p17-oe",
+          "articleId": "102-p17-kosher-munxie-s-top-five-mid-price-restaurant",
           "page": 17,
-          "title": "oe) ° : : )"
+          "title": "Kosher Munchie’s Top Five Mid Price RESTAURANT"
         }
       ]
     },
@@ -9015,9 +9109,23 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p10-year-of-fri-rides-to-jerusalem-every-tc",
+          "articleId": "102-p10-monday-and-thursday",
           "page": 10,
-          "title": "year of free rides to Jerusalem every tC (|"
+          "title": "Monday and Thursday"
+        }
+      ]
+    },
+    {
+      "name": "Supervisory Council",
+      "kind": "person",
+      "looseKey": "sprvsrcncl",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 102,
+          "articleId": "102-p24-ir-a-ey-nel",
+          "page": 35,
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -9032,6 +9140,20 @@
           "articleId": "102-p21-this-section-has-bin-dedicated-by",
           "page": 21,
           "title": "This section has been dedicated by"
+        }
+      ]
+    },
+    {
+      "name": "Synagogue Boards",
+      "kind": "person",
+      "looseKey": "sngbrds",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 102,
+          "articleId": "102-p24-ir-a-ey-nel",
+          "page": 35,
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -9064,9 +9186,9 @@
       ]
     },
     {
-      "name": "Talia Zabihi Shaare",
+      "name": "Talia Zabihi",
       "kind": "person",
-      "looseKey": "tlzbhshr",
+      "looseKey": "tlzbh",
       "aliases": [],
       "mentions": [
         {
@@ -9080,6 +9202,12 @@
           "articleId": "100-p3-the-return-of-megillah",
           "page": 3,
           "title": "The Return of Megillah"
+        },
+        {
+          "issue": 100,
+          "articleId": "100-p13-xanging-laws-in-xanging-times",
+          "page": 13,
+          "title": "Changing Laws in Changing Times"
         }
       ]
     },
@@ -9091,37 +9219,23 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p12-continuation-of-iranian-jewry-article-7",
+          "articleId": "102-p12-brugt-into-babylon-lines-30-ci",
           "page": 12,
-          "title": "Continuation of \"Iranian Jewry...\" Article: : 7"
+          "title": "brought into Babylon. (lines 30- Ci"
         }
       ]
     },
     {
-      "name": "Team Talia Zabihi",
+      "name": "Tehila Rayhanian",
       "kind": "person",
-      "looseKey": "tmtlzbh",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 100,
-          "articleId": "100-p13-xanging-laws-in-xanging-times",
-          "page": 13,
-          "title": "Changing Laws in Changing Times"
-        }
-      ]
-    },
-    {
-      "name": "Tehila Rayhanian Chana",
-      "kind": "person",
-      "looseKey": "thlrhnxn",
+      "looseKey": "thlrhn",
       "aliases": [],
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p19-a-en-rat",
+          "articleId": "102-p19-tehila-rayhanian-xana-rubeni-shannon-kashimallak",
           "page": 19,
-          "title": "a = | ™ en =| rat"
+          "title": "Tehila Rayhanian Chana Roubeni Shannon Kashimallak Eve O’hana"
         }
       ]
     },
@@ -9133,22 +9247,22 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         },
         {
           "issue": 102,
-          "articleId": "102-p8-aliya-a-love-story-within-a-love-story-prom-es",
+          "articleId": "102-p8-tehilah-heskia-es",
           "page": 8,
-          "title": "Aliya: A Love Story Within A Love Story PROM ES"
+          "title": "Tehilah Heskia ES"
         }
       ]
     },
     {
-      "name": "Tehilla Loloi Metsch",
+      "name": "Tehilla Loloi",
       "kind": "person",
-      "looseKey": "thlmtsx",
+      "looseKey": "thl",
       "aliases": [],
       "mentions": [
         {
@@ -9160,9 +9274,9 @@
       ]
     },
     {
-      "name": "Tehilla Mat Hakimi",
+      "name": "Tehilla Mat",
       "kind": "person",
-      "looseKey": "thlmthkm",
+      "looseKey": "thlmt",
       "aliases": [],
       "mentions": [
         {
@@ -9202,16 +9316,16 @@
       ]
     },
     {
-      "name": "Tender Love",
+      "name": "Term Planning",
       "kind": "person",
-      "looseKey": "tndrlv",
+      "looseKey": "trmplng",
       "aliases": [],
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p7-rabbi-yosef-bitton",
-          "page": 7,
-          "title": "Rabbi Yosef Bitton"
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
+          "page": 3,
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
@@ -9223,9 +9337,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p12-continuation-of-iranian-jewry-article-7",
+          "articleId": "102-p12-brugt-into-babylon-lines-30-ci",
           "page": 12,
-          "title": "Continuation of \"Iranian Jewry...\" Article: : 7"
+          "title": "brought into Babylon. (lines 30- Ci"
         }
       ]
     },
@@ -9237,9 +9351,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p8-aliya-a-love-story-within-a-love-story-prom-es",
+          "articleId": "102-p8-tehilah-heskia-es",
           "page": 8,
-          "title": "Aliya: A Love Story Within A Love Story PROM ES"
+          "title": "Tehilah Heskia ES"
         },
         {
           "issue": 102,
@@ -9250,16 +9364,22 @@
       ]
     },
     {
-      "name": "Three Mid Price",
+      "name": "Three Lessons",
       "kind": "person",
-      "looseKey": "thrmdprc",
+      "looseKey": "thrlsns",
       "aliases": [],
       "mentions": [
         {
-          "issue": 100,
-          "articleId": "100-p13-xanging-laws-in-xanging-times",
-          "page": 13,
-          "title": "Changing Laws in Changing Times"
+          "issue": 102,
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
+          "page": 3,
+          "title": "pment + Magillah is made possible with the help of generous:"
+        },
+        {
+          "issue": 102,
+          "articleId": "102-p16-huge-benefits-that-wuld-mean-eating-10-think-lik",
+          "page": 16,
+          "title": "huge benefits. That would mean eating 10- THINK LIKE A CENTENARIAN"
         }
       ]
     },
@@ -9291,9 +9411,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p20-i-ia-ae-r",
+          "articleId": "102-p20-y-hy-ow-ll-eae",
           "page": 20,
-          "title": "EE ia! - ae r"
+          "title": "y Hy, ow ll eae"
         }
       ]
     },
@@ -9305,9 +9425,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 32,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -9340,16 +9460,64 @@
       ]
     },
     {
-      "name": "Torah Reading",
+      "name": "Top Five",
       "kind": "person",
-      "looseKey": "trhrdng",
+      "looseKey": "tpfv",
       "aliases": [],
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p13-an-interview-featuring-shmuel-bitton-education",
+          "articleId": "102-p17-kosher-munxie-s-top-five-mid-price-restaurant",
+          "page": 17,
+          "title": "Kosher Munchie’s Top Five Mid Price RESTAURANT"
+        }
+      ]
+    },
+    {
+      "name": "Top Restaurants",
+      "kind": "person",
+      "looseKey": "tprstrnts",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p3-a-message-from-the-yuth-committi",
+          "page": 3,
+          "title": "A Message from the Youth Committee"
+        },
+        {
+          "issue": 100,
+          "articleId": "100-p3-the-return-of-megillah",
+          "page": 3,
+          "title": "The Return of Megillah"
+        }
+      ]
+    },
+    {
+      "name": "Top Three",
+      "kind": "person",
+      "looseKey": "tpthr",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p13-xanging-laws-in-xanging-times",
           "page": 13,
-          "title": "An Interview featuring: Shmuel Bitton EDUCATION"
+          "title": "Changing Laws in Changing Times"
+        }
+      ]
+    },
+    {
+      "name": "Travel Agency",
+      "kind": "person",
+      "looseKey": "trvlgnc",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p34-farsi-section",
+          "page": 41,
+          "title": "Farsi Section"
         }
       ]
     },
@@ -9368,16 +9536,16 @@
       ]
     },
     {
-      "name": "Truy Keli Rishon",
+      "name": "Truy Keli",
       "kind": "person",
-      "looseKey": "trklrshn",
+      "looseKey": "trkl",
       "aliases": [],
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 31,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -9455,15 +9623,15 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         },
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 35,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -9535,9 +9703,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 33,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -9549,16 +9717,30 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 30,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
     {
-      "name": "Vanessa Nassimi Galapo",
+      "name": "Valerie",
       "kind": "person",
-      "looseKey": "vnsnsmglp",
+      "looseKey": "vlr",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p14-parasha-humor",
+          "page": 16,
+          "title": "Parasha Humor"
+        }
+      ]
+    },
+    {
+      "name": "Vanessa Nassimi",
+      "kind": "person",
+      "looseKey": "vnsnsm",
       "aliases": [],
       "mentions": [
         {
@@ -9577,37 +9759,23 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
     {
-      "name": "Vigilant Fire Department",
+      "name": "Vigilant Fire",
       "kind": "person",
-      "looseKey": "vglntfrdprtmnt",
+      "looseKey": "vglntfr",
       "aliases": [],
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p8-aliya-a-love-story-within-a-love-story-prom-es",
+          "articleId": "102-p8-tehilah-heskia-es",
           "page": 8,
-          "title": "Aliya: A Love Story Within A Love Story PROM ES"
-        }
-      ]
-    },
-    {
-      "name": "Volunteers Ariel Nassim",
-      "kind": "person",
-      "looseKey": "vlntrsrlnsm",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 100,
-          "articleId": "100-p34-farsi-section",
-          "page": 34,
-          "title": "Farsi Section"
+          "title": "Tehilah Heskia ES"
         }
       ]
     },
@@ -9626,6 +9794,20 @@
       ]
     },
     {
+      "name": "War Samuel",
+      "kind": "person",
+      "looseKey": "wrsml",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 102,
+          "articleId": "102-p9-memories-of-the-yom-kippur-war",
+          "page": 9,
+          "title": "Memories of the Yom Kippur War"
+        }
+      ]
+    },
+    {
       "name": "Warming Drawer",
       "kind": "person",
       "looseKey": "wrmngdrwr",
@@ -9633,9 +9815,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 32,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -9647,16 +9829,16 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 32,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
     {
-      "name": "Weight Loss Wellness",
+      "name": "Weight Loss",
       "kind": "person",
-      "looseKey": "wgtlswlns",
+      "looseKey": "wgtls",
       "aliases": [],
       "mentions": [
         {
@@ -9682,48 +9864,6 @@
       ]
     },
     {
-      "name": "When I’m",
-      "kind": "person",
-      "looseKey": "whnm",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p13-an-interview-featuring-shmuel-bitton-education",
-          "page": 13,
-          "title": "An Interview featuring: Shmuel Bitton EDUCATION"
-        }
-      ]
-    },
-    {
-      "name": "While Dopamine",
-      "kind": "person",
-      "looseKey": "whldpmn",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p5-visualizing-happiness-and-reduce-stress-insbi-ni",
-          "page": 5,
-          "title": "visualizing happiness. and reduce stress. INSBI) [?) Ni] mION"
-        }
-      ]
-    },
-    {
-      "name": "While Taylor Swift",
-      "kind": "person",
-      "looseKey": "whltlrswft",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p12-continuation-of-iranian-jewry-article-7",
-          "page": 12,
-          "title": "Continuation of \"Iranian Jewry...\" Article: : 7"
-        }
-      ]
-    },
-    {
       "name": "Wild Beasts",
       "kind": "person",
       "looseKey": "wldbsts",
@@ -9731,23 +9871,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 32,
-          "title": "‘ Va J Fee"
-        }
-      ]
-    },
-    {
-      "name": "Will Contests",
-      "kind": "person",
-      "looseKey": "wlcntsts",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p12-continuation-of-iranian-jewry-article-7",
-          "page": 12,
-          "title": "Continuation of \"Iranian Jewry...\" Article: : 7"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -9759,9 +9885,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
@@ -9787,9 +9913,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 31,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -9801,29 +9927,15 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 31,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         },
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 32,
-          "title": "‘ Va J Fee"
-        }
-      ]
-    },
-    {
-      "name": "Yasmine Aziz Sohet",
-      "kind": "person",
-      "looseKey": "smnzsht",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 100,
-          "articleId": "100-p19-engagements",
-          "page": 19,
-          "title": "Engagements"
+          "title": "IR a ey NEL"
         }
       ]
     },
@@ -9835,36 +9947,22 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 30,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         },
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 31,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     },
     {
-      "name": "Yehave Daat Pesach",
+      "name": "Yeshivat Har",
       "kind": "person",
-      "looseKey": "hvdtpsx",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p24-va-j-fi",
-          "page": 31,
-          "title": "‘ Va J Fee"
-        }
-      ]
-    },
-    {
-      "name": "Yeshivat Har Etzion",
-      "kind": "person",
-      "looseKey": "shvthrtzn",
+      "looseKey": "shvthr",
       "aliases": [],
       "mentions": [
         {
@@ -9883,9 +9981,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p8-aliya-a-love-story-within-a-love-story-prom-es",
+          "articleId": "102-p8-tehilah-heskia-es",
           "page": 8,
-          "title": "Aliya: A Love Story Within A Love Story PROM ES"
+          "title": "Tehilah Heskia ES"
         }
       ]
     },
@@ -9897,23 +9995,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p9-memories-of-the-yom-kippur-war",
-          "page": 9,
-          "title": "Memories of the Yom Kippur War"
-        }
-      ]
-    },
-    {
-      "name": "Yom Kippur War",
-      "kind": "person",
-      "looseKey": "mkprwr",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         },
         {
           "issue": 102,
@@ -9938,20 +10022,6 @@
       ]
     },
     {
-      "name": "Yom Tov Sheni",
-      "kind": "person",
-      "looseKey": "mtvshn",
-      "aliases": [],
-      "mentions": [
-        {
-          "issue": 100,
-          "articleId": "100-p11-dating-advice",
-          "page": 11,
-          "title": "Dating Advice"
-        }
-      ]
-    },
-    {
       "name": "Yonatan Livian",
       "kind": "person",
       "looseKey": "ntnlvn",
@@ -9959,9 +10029,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p19-a-en-rat",
+          "articleId": "102-p19-tehila-rayhanian-xana-rubeni-shannon-kashimallak",
           "page": 19,
-          "title": "a = | ™ en =| rat"
+          "title": "Tehila Rayhanian Chana Roubeni Shannon Kashimallak Eve O’hana"
         }
       ]
     },
@@ -9973,9 +10043,15 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
+        },
+        {
+          "issue": 102,
+          "articleId": "102-p7-rabbi-yosef-bitton",
+          "page": 7,
+          "title": "Rabbi Yosef Bitton"
         }
       ]
     },
@@ -9990,6 +10066,20 @@
           "articleId": "102-p7-rabbi-yosef-bitton",
           "page": 7,
           "title": "Rabbi Yosef Bitton"
+        }
+      ]
+    },
+    {
+      "name": "Young Professionals",
+      "kind": "person",
+      "looseKey": "ngprfsnls",
+      "aliases": [],
+      "mentions": [
+        {
+          "issue": 100,
+          "articleId": "100-p27-central-board-report",
+          "page": 28,
+          "title": "Central Board Report"
         }
       ]
     },
@@ -10013,9 +10103,9 @@
         },
         {
           "issue": 102,
-          "articleId": "102-p3-commutnity-thrug-an-endowment-behnam-pd-managing",
+          "articleId": "102-p3-pment-magillah-is-made-possible-with-the-help-of",
           "page": 3,
-          "title": ":Commutnity through an Endowment : Behnam pd Managing Editors: i"
+          "title": "pment + Magillah is made possible with the help of generous:"
         }
       ]
     },
@@ -10041,9 +10131,9 @@
       "mentions": [
         {
           "issue": 102,
-          "articleId": "102-p24-va-j-fi",
+          "articleId": "102-p24-ir-a-ey-nel",
           "page": 32,
-          "title": "‘ Va J Fee"
+          "title": "IR a ey NEL"
         }
       ]
     }
