@@ -1,0 +1,9 @@
+{
+  "updatedAt": "2026-12-11T19:55:00.000Z",
+  "failures": [
+    {
+      "issue": 57,
+      "error": "fetch failed while OCR was in progress. A retry is running."
+    }
+  ]
+}

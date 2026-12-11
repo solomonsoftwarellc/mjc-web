@@ -140,6 +140,9 @@ export default function AdminDashboard({
           <Button variant="ghost" asChild>
             <Link href="/megillah">View site</Link>
           </Button>
+          <Button variant="outline" asChild>
+            <Link href="/admin/comments">Comments</Link>
+          </Button>
           {/* AuthProvider sees the sign-out and sends the browser to the login page. */}
           <Button variant="outline" onClick={() => void signOut(auth)}>
             Sign out
