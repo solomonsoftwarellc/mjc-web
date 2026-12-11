@@ -1,0 +1,9 @@
+{
+  "updatedAt": "2026-12-11T18:06:16.090Z",
+  "failures": [
+    {
+      "issue": 82,
+      "error": "Upload failed for megillah-pages/82/13.jpg: 500 {\n  \"error\": {\n    \"code\": 500,\n    \"message\": \"An internal error has occurred.\"\n  }\n}"
+    }
+  ]
+}
