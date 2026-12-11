@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import type { Megillah } from "types";
 
@@ -7,6 +10,8 @@ type MegillahItemProps = {
   /** The newest issue is shown larger, so it needs a larger image. */
   sizes?: string;
   blurb?: string | null;
+  /** Latest issue shows the whole highlight. Cards show a few lines and expand. */
+  blurbVariant?: "full" | "card";
 };
 
 export default function MegillahItem({
@@ -14,7 +19,9 @@ export default function MegillahItem({
   priority = false,
   sizes = "(max-width: 640px) 45vw, (max-width: 768px) 30vw, 22vw",
   blurb,
+  blurbVariant = "card",
 }: MegillahItemProps) {
+  const [blurbOpen, setBlurbOpen] = useState(false);
   const date = megillah.releaseDate ? new Date(megillah.releaseDate) : null;
 
   const formattedDate = date
@@ -41,8 +48,9 @@ export default function MegillahItem({
               className="object-cover"
             />
           ) : (
-            <div className="flex h-full w-full items-center justify-center text-center italic text-muted-foreground">
-              No cover
+            <div className="flex h-full w-full flex-col items-center justify-center bg-secondary px-4 text-center">
+              <p className="eyebrow text-muted-foreground">Megillah</p>
+              <p className="mt-3 font-serif text-4xl leading-none">{megillah.issue}</p>
             </div>
           )}
         </div>
@@ -51,7 +59,20 @@ export default function MegillahItem({
         <p className="text-xl">Issue {megillah.issue}</p>
         <p className="eyebrow mt-1 text-muted-foreground">{formattedDate}</p>
         {blurb && (
-          <p className="mt-2 line-clamp-1 font-sans text-sm text-muted-foreground" title={blurb}>
+          <p
+            className={`mt-2 font-sans text-sm leading-snug text-muted-foreground ${
+              blurbVariant === "full" || blurbOpen
+                ? ""
+                : "line-clamp-3 group-hover:line-clamp-none"
+            }`}
+            title={blurb}
+            onClick={(event) => {
+              if (blurbVariant === "full") return;
+              event.preventDefault();
+              event.stopPropagation();
+              setBlurbOpen((open) => !open);
+            }}
+          >
             {blurb}
           </p>
         )}

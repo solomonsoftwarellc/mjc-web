@@ -26,6 +26,16 @@ type Suggestion = { name: string; kind: EntityKind };
 
 const DECADES = ["all", "2020s", "2010s", "2000s", "1990s", "1980s"];
 
+function mergeGroups(current: Group[], next: Group[]) {
+  const merged = current.map((group) => ({ ...group, items: [...group.items] }));
+  for (const group of next) {
+    const existing = merged.find((item) => item.issue === group.issue);
+    if (!existing) merged.push(group);
+    else existing.items.push(...group.items);
+  }
+  return merged;
+}
+
 export default function SearchBox() {
   const [q, setQ] = useState("");
   const [tag, setTag] = useState("all");
@@ -37,6 +47,12 @@ export default function SearchBox() {
   const [matchedPeople, setMatchedPeople] = useState<string[]>([]);
   const [groups, setGroups] = useState<Group[] | null>(null);
   const [loading, setLoading] = useState(false);
+  const [offset, setOffset] = useState(0);
+  const [total, setTotal] = useState(0);
+
+  useEffect(() => {
+    setOffset(0);
+  }, [q, tag, decade, year, author]);
 
   useEffect(() => {
     void fetch("/api/megillah/search")
@@ -61,19 +77,23 @@ export default function SearchBox() {
       if (decade !== "all") params.set("decade", decade);
       if (year.trim()) params.set("year", year.trim());
       if (author.trim()) params.set("author", author.trim());
+      params.set("offset", String(offset));
       setLoading(true);
       void fetch(`/api/megillah/search?${params.toString()}`)
         .then((response) => response.json())
-        .then((body: { suggestions?: Suggestion[]; matchedPeople?: string[]; groups?: Group[] }) => {
+        .then((body: { suggestions?: Suggestion[]; matchedPeople?: string[]; groups?: Group[]; total?: number }) => {
           setSuggestions(body.suggestions ?? []);
           setMatchedPeople(body.matchedPeople ?? []);
-          setGroups(body.groups ?? []);
+          setTotal(body.total ?? 0);
+          setGroups((current) => (offset === 0 ? (body.groups ?? []) : mergeGroups(current ?? [], body.groups ?? [])));
         })
-        .catch(() => setGroups([]))
+        .catch(() => {
+          if (offset === 0) setGroups([]);
+        })
         .finally(() => setLoading(false));
     }, 250);
     return () => window.clearTimeout(handle);
-  }, [q, tag, decade, year, author]);
+  }, [q, tag, decade, year, author, offset]);
 
   const resultCount = groups?.reduce((sum, group) => sum + group.items.length, 0) ?? 0;
 
@@ -203,6 +223,15 @@ export default function SearchBox() {
               </section>
             ))}
           </div>
+        )}
+        {!loading && total > resultCount && (
+          <button
+            type="button"
+            className="mt-4 font-sans text-sm text-brand"
+            onClick={() => setOffset(resultCount)}
+          >
+            Show more ({total - resultCount} more)
+          </button>
         )}
       </div>
     </section>

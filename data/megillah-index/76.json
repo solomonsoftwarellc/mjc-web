@@ -279,9 +279,7 @@
       "pageEnd": 1,
       "issueDate": "2002-04-01T05:00:00.000Z",
       "eventDate": null,
-      "tags": [
-        "MYC"
-      ],
+      "tags": [],
       "text": "Mec 1 OO) —iitunt tees\na fi as Be | oe Ee =i? {SNA eh i} ican : |\ntang: ase Ded Ye ae Gere .4- S a ‘ee ia y i | ai i | he\nas 6 a = ; - : = LAA i iE =f\nLoe BE OR) -t/ ge Ss OF ot Saal ab wER TAL ie\nei ae we eh, Ae 5 Nien bt gla’, Ma t\na ayer Serge mae Bs eee OS 28 ae 84 Ag\napa i gi ey. A DY eee IER 7 ae, ey ee : |\n| @ 4 ates ity ea ea ef peat Hi Fags UE\nit pre oie: He a 8, MN honn} 0 at ed z Je! , 4) cL\n| “, y! al 4 vee 3 A \"9 g re |\n' ) es ®, = / 7 | . / b\n] ’ ie : ‘w : & — = 4\nWi) i Ps ee fat\n' Lk — ia we iT\nSs se D ) > ea & Bios\nft { 3  /-.\nMegillah Non-Profit Org\nMashadi Youth Committee Ss en\nThree Grace Avenue Great Neck, N.Y.\nGreat Neck, N.Y. 11021 eee",
       "mentions": [
         {
@@ -344,11 +342,6 @@
           "page": 2
         },
         {
-          "name": "United Nations",
-          "kind": "person",
-          "page": 2
-        },
-        {
           "name": "American Jove",
           "kind": "person",
           "page": 2
@@ -399,11 +392,7 @@
       "pageEnd": 3,
       "issueDate": "2002-04-01T05:00:00.000Z",
       "eventDate": null,
-      "tags": [
-        "sports",
-        "Israel",
-        "MYC"
-      ],
+      "tags": [],
       "text": "Platinum Capital Corp. ALE Re AERA 8 API Le\nFrom the Rabbi's Desk: Dayeinu... 4 Spelled sean ty\nM |] A T i A 'f [ S CH EMORERE EH nccninian 8 fee Sale\nShaare Shalom Reporternccccccccee 7 sawn -Yyy Wi\n‘ th Ce i a non-profit organization\nRegistered Mortgage bse a srpeet cuesin\nBroker. Community NOWS.ccccccsccereeen 10) | DIT CX vnited Mashadi sewisn\nLe AL . . . Z Community of America\nvrei woe iisw nun — NLY.S. Banking Dept. Shira Chadasha Groundbreaking ... 13 | ‘Three Grace Avenue, Great Neck, NY 11021\n. \\ ee os MAZALTOV.ccccccsssssssecsssssssscscseccscessee, U5 | [Phome: (516) 829-3443 @ Fax: (516) 829-2822\n(pS Pg em! 52 peer rutne Solidarity Mission to Israel... 16 Managing Editors:\n. a ach Aber Bema Dian\n5) bows 9 Zionist Organizations in America... 18 Associate Editors:\nww Het O Youet Deut eos Dinan,\nResidential & Commercial Loans Specialist Soldierstn the rae AMY ircnann 38 Coals BEIGE Wier\nTRE aaa BOOR REViCW.....csesessssessesseessesssecseene leshmat Bassali, Yaghoub Ismaili\nLowest Rates CHER Rr Hkh F ais Nawou Kacrenich Mak Pacis Boma i,\ni Something useful, for a change...... 21 Robert Livi, Yaghoub Mardkhai\nNo Income Check eel 92 (32 SS G94 Boy's Basketball eccrine 22 peered\n. = oes Desktop Publishing:\nNo Asset check filet a SS soe Nutrition & Healtfieeecccscvee 24 Bina Dien\n: = — Parenting Today............0..0000 26 ee”\nNo Credit gtibe! Gils aa Tht Gone FF MORAY WEEP ccnsancacsnne BF Advisory Board of Past Editors:\nich Dilan, FarothDimanian, PAD\nConfidencial & Fast dike yme 9 Btw Viewpoints .vrcvrcsceserseesseesienieeies 29 Bahan Karl Berhad Liv, Nts Nassim\nBYQINtCASCTS....cssessessssssssriesesseesieess 33 Sebscription Malling Lists:\nALL TYPE OF CREDITS, BANKRUPTCIES, FORECLOSURES, ees “Ttnecn,\nas JUDGMENTS, SELF EMPLOYED, NONE EMPLOYED. Parst Sectonecessccssssssursinissnsiion 3A Doooeeae\n=< ™ FOREIGN NATIONALS, OK. Treasurer:\nFeapaes Cover Photographs: Set Biessant\naes CONSTRUCTION LOANS AND HOME EQUALITY E Eh sera ‘inc eeen Aam ee ay\na LOANS AVAILABLE. =~ Mashad! comma Slidirlly Mision to raed Pkt, Mey Resta Loon\n: =\" a the Residence of President Moshe Katsay Overseas Distribution: Dan Lola\n‘gf Gat: Roozbeh Hakimian eee\nBag Mogiiah's publication, Milan sat reponsibie for\n: Ee Bis: (51 B ] 482-231 3 the valelityofkeasbrat atest abveiieres\n( Ss 4 = i © Copyright 2002: Mashadi Youth Committee - Printed in the U.S.A.\nIS Sa Gell: (516) 687-83 44 ee\n-~ Megillah, Number 76, ——_-‘Iyar 5762, April 2002 Megelte Niumber7” jg Bak ST ape 2002",
       "mentions": [
         {
@@ -428,11 +417,6 @@
         },
         {
           "name": "Moshe Katsay Overseas",
-          "kind": "person",
-          "page": 3
-        },
-        {
-          "name": "Capital Corp",
           "kind": "person",
           "page": 3
         },
@@ -641,12 +625,12 @@
           "page": 4
         },
         {
-          "name": "Hayyh",
-          "kind": "person",
+          "name": "United States",
+          "kind": "place",
           "page": 4
         },
         {
-          "name": "United States",
+          "name": "Hayyh",
           "kind": "person",
           "page": 4
         },
@@ -1160,7 +1144,6 @@
       "issueDate": "2002-04-01T05:00:00.000Z",
       "eventDate": "2001-05-05",
       "tags": [
-        "election",
         "Israel",
         "MYC"
       ],
@@ -1273,9 +1256,7 @@
       "issueDate": "2002-04-01T05:00:00.000Z",
       "eventDate": null,
       "tags": [
-        "engagement",
-        "Israel",
-        "holiday"
+        "Israel"
       ],
       "text": "and was established twelve years ago in a\nsmall house in Forest Hills. About two ee ee ee eee\nae te the yeshiva wee Teocaied to its Right: Rabbi Ben-Haim, center: Rabbi Shedrovitzhy, left: Rabbi Ezrahian\ncurrent location, near Main Street in eat .\nQueens. ‘This yeshiva consists of two Saeed —\" Rabbi Eliyahu Ben-Haim:\ncompletely separate sections: The ee =m ts\nYeshiva, which is a center for Torah |i = Biography\nteaming ata high level, and The Bet Din, - sie :\nor the Rabbinical Court. = é bee Rabbi Ben-Haim was bom in Jerusalem in 1941, His father was\ni r aie an Iranian immigrant from the city of Hamadan who had settled\nThe Yeshiva has more than thirty students * i j in Jerusalem at the age of 18, Rabbi Ben-Haim finished his\nwho are engaged in Torah studies at a y Mf iit me — é 3 yeshiva high school education at the age of 15, and at the very\nvery high level. There are five Rosh 4 ' | Se Se d young age of 17 received his smicha from the prestigious Porat\nwith Rabbi Ben-Haim as the head of the ‘ e e  heeeae\nYeshiva, Since the establishment of this = y See In 1967, Rabbi Ben-Haim was a soldier in the Isracli army and\ncenter, a number of rabbis have received 2 ‘ id | ie oat fought in Isracl’s Six Day War as a member of the Isracli army's\ntheir rabbinical degrees and more than - i | Met 2 Se Sy o ground troops. They were responsible for establishing a cover for\nfifteen students have received their # Cael ate & Se = the front line that captured Jerusalem. Again, in 1973, he fought\nshechita diplomas. } ry ai oe in Isracl’s Yom Kippur war, and this time he was positioned in\nThe other section of this institution, he ‘ ieee a)\nBet Din or the Rabbinical Court, just like . Sry uN 5 From 1967 to 1975, Rabbi Ben-Haim worked as the principal of\na regular court, settles arguments among bexty ? a religious school in Jerusalem. In 1975 he accepted the\nfamily members and business partners on Be y invitation ofthe Mashadi community of Tehran, and went to ran\nthe basis of Jewish law. This is the only representatives of various establishments congratulated Rabbi Ben-Haim on behalf —! . - to serve in the comurinity's Andotian Sylegugne\ncourt as such inthe Eastern United States of our community, as well as other ofthe Iranian communities of New York\nfor Sefardic communities. Rabbi Ben- Sefardic communities paid tibute to Rabbi Yaacov NassirofT also spoke on ia veda 4 yearend ing iis tine ts mami\naim is the Av Bet Din or the head judge Rabbi Ben-Haim. behalf of the Sefardic community in He carne GME Kia AGG Tivol br S079: Ube rey. aoe\nin this court. This court i also responsible Jamaica Estates, and described the Iranian Jews, he left the country and resetled in Isract\nfor issuing a get ora divorce certificate. Mr. Motti Kohanim stared the program contribution of our Rabbi Ben-Haim to j\nwith the Hatikva and a Misheberach for the entire Sefardic community ofthe area [After the migration of the Mashadi Jews to New York, Rabbi\nRabbi Kassorla ina recent speech at the entire community. Mr. Abdolrahim Rabbi Eliezer Shedrovitski, one of the Boa Halu wes Gace sau kivited ta jot our eoammuatiy ta New\nShaare Tova's shabbaton mentioned the  Etessami spoke about the role of Rabbi Rosh Yeshivas at Mekor Hachaim, spoke Voce. tn 1981 be accepted the favitation, and become the\nimportance of this court, and described Ben-Haim in directing the community and about the activities of the yeshiva and its : pasbe eh Sune mlacoonn\nhow a courgeous decision by this cout deseribed tow over 27 years go he achivements ovr the pst weve year yea\nbrought peace toa family in Maryland. invited Rabbi Ben-Haim to come to Iran f Besides his responsibilities asthe rabbi of the community, and as\nand join our community in the Anjoman Afterwards, Mr. Robert Davoodzadeh, ibe ay Bet Dine At Bennie cast sali ieaelog aries\nMore than 400 members of our Synagogue in Tehran. Afterwards Rabbi president of the Central Board, fa {! + University but is also the dean of the Sefardic Studies\n‘community participated at this dinner Yedidia Azarahian, the Chief Rabbi of the congratulated Rabbi Ben-Haim for his ag f ‘depend.\nprogram. ‘During the evening, Sefardic Society of Manhattan, many years of hard work, and emphasized\nMegitiak, NemberT5, Sur Sake, Ape 2002 Megillah, Number 76. 44 ‘yar $762, April 2002",
       "mentions": [
@@ -1296,6 +1277,11 @@
         },
         {
           "name": "Tehran",
+          "kind": "place",
+          "page": 7
+        },
+        {
+          "name": "United States",
           "kind": "place",
           "page": 7
         },
@@ -1411,11 +1397,6 @@
         },
         {
           "name": "Andotian Sylegugne",
-          "kind": "person",
-          "page": 7
-        },
-        {
-          "name": "Eastern United",
           "kind": "person",
           "page": 7
         },
@@ -1717,9 +1698,6 @@
       "issueDate": "2002-04-01T05:00:00.000Z",
       "eventDate": "2002-02-16",
       "tags": [
-        "engagement",
-        "wedding",
-        "trip",
         "Israel"
       ],
       "text": "Mazal Tov i\nEI) : j s iba\nBP) Collected by: Elena Hajibai\n| el yay is So ” Fon. J\nCO), y } ons) <a o< ~ a\nwk ¢ /f i } 7 i\neve Daniel Roshan M.D. \\0 _ hy) =~ Es\nie Kes Tira cles a \\ % I, Pi -\nae bel} 9 OU; Sleylow jaareie x 4 ay Ge &\nr (| ) Board Certified in ; a r P i\nSAE] Obstetrics and Gynecology and Infertility = _x? j °\na FAQW File olKtita jf ed Ge Klee yo jaads gh pont = = @\nths: i\nSages Olea jloer KO 91F gine Kayla daughter ofDubic@ Alen Ksshingjod ” Ml i\n‘Alexandra daughter of Sepideh & Alfred Roubeni\nee Ns On Jennifer Rachel daughter of Azita & Mitchell Livian . I\nBoard Certified in Maternal, Fetal Medicine lp hircoapiiae valet inher toacry arn a « &\nSpecialized in High Risk Pregnancy from Johns Hopkins School of Medicine Shayna Dina daughter of Jasmine & Sammy Livin og = we\nDirector of Prenatology Services at NYU, Tisch Hospital PelSantnnrs pia Seen ‘ oa \\oeks \"3\nAssistant Professor of Obstetrics & Gynecology Michacl Jeremy Moshe son of Caroline (Ebrahimi) 7 | t\n: & Lee Linden = d\nat NYU School of Medicine Aron son of Nicole & Simon Nassim e ‘ r ~\n7 — Zachary Reuben son of Sepideh & Haim Hazan 7 °\n‘Aharon Tsvi son of Ziporah & Edward Roubeni ‘ .\n© Obstetrics ‘and Prenatal Care (eAlol> ty Slessto + ‘nyu an of Shey Aaron kis &\nep ‘ : Eliana son of Dafna & Nissan Zarouvabeli\n© High Risk Obstetrics ES 2 GU lol> ygal jo 0jglio © Blake son of Caroline & Igal Namdar\nJoshua Shmuel son of Nava and Leon Ebrani m\n© Ultrasonography iS pig (el © .\na ae Bar-Mitzvah\n* Consultation & Second Opinion 90 25 goyglin « Brian son of Farideh & Fargjollah Kashimallak =\n. . = ee ae Raphael son of Rozita & Aziz Basalely\n* Amniocentesis, Chorionic Villus 9 Slay Sigal gatal OT Subojt Joshua son of Millen & Benjamin Cohen\nSampling & Other in: Uterd Procediires fey Sis Sled Simon son of Farah & Erik Dilmanian (Hamburg)\ne A Engagements: q\nLaprascopic Surgery agSulypY GR Cote « gs i =\nDr. Michele Hakimian (daughter of Fereidoun) Gar\n& Kevin Sterling AN a\nhd C85 eb Cag Romina Rahmani & Sam Tehrany A .§\n< Dana Rafina & Afshin Bassali a) ~ Se,\nSiella Elishahi & Alfred Bassal . oe /\nNYU Prenatal Associate Weddings: , >) *\nMojdeh & Sepehr Samouhi 4\n212-263-7021 ‘Adina &Farshad Hak | 3\n550 First Ave., Suite # 7N Sey Nae re ||\nDorothy & Kia Rahmanim\nNew York, NY 10016 Arceou & Tony Carel\nMichal & Jack Azarahian . i\nGalit & Michael Levian\nMegillah, Number 76, 44 Iyar 5762, April 2002 = 7 Megillah, Number 76, 15 War 5762, Aprit 2002\n\nBy: Mehran Etessami e ee 2 f> 6a e) ¢ 3) oF Fes\nA group of about forty representatives from the Mashed UM 7 EW YX V i Aa 4 we\nJewish community in New York traveled to Israel in February atl i — * i\n2002 ta visit our fomelend, and -oxpress- nr) community's y a § iy {23\nsolidarity with the State and people of Israel during these very o aaa ae y Z ca Ee\ndifficult times, ‘The Cental Board ofthe United Mashadi Jewish is Se) > 2 ge / (i =\n(Catuisinity of Americe sponsored the tip, an ‘ i ‘ 5 > (ao TOW a\n‘The official Solidarity Mission group left New York on s y y mx tT ‘wr\nFebruary 16 and retumed on February 20, although most anal \\ y pwn i C4\nmembers of the group decided to exiend their atay in Tareel as ~ h = bof sare zedek i ca\ntourists, after the organized part of the trip was over. The : , ical cnnter z\ntravelers included Rabbi Hayyim Kassorla and his son, Naftali, \\\" , Jerusalem\nMr, Motti Kohanim, as well as representatives from the Cental Fay e.\nBoard, the Sisterhood, and many other community committees — :\nand organizations. is _ -, Mashadi Ladies at the Beit Avot in Herzeliah Meeting with Representatives of Shaare Zedek Metical Center\nThe group stayed at the beautiful Inbal hotel in Jerusalem, eg a\nnear the walls of the Old City. The following are some of the ives ad Fy e\nithe Resi of Crete Meee ete HA e~ : E 3 syiie 01d Ciorteruaton TS ya , ;\n+ Moming prayers at the Kote, followed by a guided tour of — - ee ¥ Aide tsihanioad ~ =f y\nthe excavated tunnel that stretches along the entire length of — — my 8. we: et\nthe Western Wall of the Temple Mount. i _ a oe a te 4 Vi2®\nMeeting with Mr. Raanan Levi, adviser to Prime Minister i “a Jy = + gy RH \\ aes » is’ .\nAriel Sharon, who brought grectings from the Prime — ve Il Fy i F tien” ad : :\nMinister, and gave the group an assessment of the current ey oF 6, poe ee 8 Vi {\nsituation in Israel, and how Jews from around the world A “ad a tas # a ey oa NE mae? f r\ncould help. Pe = % q a oe se\n‘* Meeting with President Moshe Katsay at his residence in am 7: — 6Clh I! ee\nJerusalem, where the group presented gifts and pledges of eff - -\n‘moral and financial support from our community. President a ey, \" 2\nKatsay gave a moving speech to the community, and, after ' /\ntaking photographs with the group, invited us to join him in ae Wai 7* .\nanvit prayers in a small synagogue that he had asked t0 be {\ni Selb hance prey My Trip To Israel #\n* Visit of the Shaare Zedek Medical Center hospital in Pie ba = >\nTecusclern, hess the cocdiniitg preserseil G2! peopl ‘with General Mofaz arrives at the Mashadi Beit Avot in Herzeliah By: Jennifer Zar f e f *\na donation from the community, followed by a tour of the ; y\nrecently had to treat many victims of terrorist attacks and who was almost ied by a suicide bombing Set ee ee eee ee ae 2S\nsuicide bombings. By chance, our grouy to whether or not I should go during a morning ever ¢ Kotel ‘\nFastin oh of ane victins. Sheyea Go, . Sian ey busy time at school and because of the where we had the opportunity to go on @\nTeese toi Chicago te ee erie oh, See 2 ifbstnabe Stoo fy Taras! Tcabo. guided er-with Me. Rachamii Our\nicoL Gy ecelds borbley oa Aimy Bsa ASS ete ay al new T would be the youngest penon ec. our took us below the stet level we a '\n22™ on Ben Yehuda Street. The doctors at i | ye ee. ye the trip. Regardless, I decided to go on now, and down to the “base” of the wall\nShaate Zedek saved Shayna’s life, but she Dy 2. yr naan aT «on ‘wiit emned Cot tobe the wpofa lisiane, Tame ‘on (thal oyeaing “we fret 10\nJost one of her lings 5 POE gp SCV L® = It was truly inspirational, opening President Moshe Katsav's house. where\n'* Visit of the new Mashadi synagogue being ey & j ‘everyone's eyes ~ especially mine to the we were lucky enough to have a private\nbuilt in Choton, where we were greeted by ~~ . { situation in Israel. More importantly it conference with him, followed by arvit in be\nray of our fellow community members 1 Sdocaicd me soi the [fvatyle and the aynageigin that bo had bull, Wo aleo fh:\nIsrael. conditions that Israeli people have been visited Shaare Tzedek Hospital, the\n© Meeting with Israc’s Chief of Staff, forced to live under forthe past few years, Mashadi synagogue and the old age home\nGeneral Riaal:Mofes,. the communtiy a, / The trip began on the bus ride to the This is only a summary of what we did hard work and effort that was put in to\nBa. Aver Glbape Boa) lied. Gear » | Lae hotel, where Mr. Motti Kohanimstarted us but they all left an everlasting memory not making. this. magnificent trip possible.\nMois spoke © the, commaniy “about } are singing songs about the holy city, only with me, but wit everyone present. Furthermore, I'd like to thank my father\nlitaeT war agaices Pateasnion tence 5 ) ro Jerusalem, Exhausted, we arrived at the I would like to thank all the organizers for making this trip a reality for me as\nhotel and had our frst meal in Jerusalem. and those who were involved for all their well asa timeless memory in my life\nMegillah, Mumber76, 6 ‘Iyar $762, April 2002 Megillah, Number76, 4°] Iyar $762, April 2002",
@@ -2156,6 +2134,11 @@
           "page": 11
         },
         {
+          "name": "United States",
+          "kind": "place",
+          "page": 11
+        },
+        {
           "name": "AIPAC",
           "kind": "organization",
           "page": 11
@@ -2251,27 +2234,12 @@
           "page": 11
         },
         {
-          "name": "United States",
-          "kind": "person",
-          "page": 11
-        },
-        {
-          "name": "Aviv Stadium",
-          "kind": "person",
-          "page": 11
-        },
-        {
           "name": "Ze'ev Jabotinsky",
           "kind": "person",
           "page": 11
         },
         {
           "name": "Capitol Hill",
-          "kind": "person",
-          "page": 11
-        },
-        {
-          "name": "America Msi",
           "kind": "person",
           "page": 11
         }
@@ -2522,7 +2490,7 @@
         },
         {
           "name": "United States",
-          "kind": "person",
+          "kind": "place",
           "page": 14
         },
         {
@@ -2621,11 +2589,6 @@
         },
         {
           "name": "Robert Bichoupan",
-          "kind": "person",
-          "page": 15
-        },
-        {
-          "name": "Drugfree America",
           "kind": "person",
           "page": 15
         },
@@ -2750,9 +2713,7 @@
       "pageEnd": 17,
       "issueDate": "2002-04-01T05:00:00.000Z",
       "eventDate": "2001-05-06",
-      "tags": [
-        "engagement"
-      ],
+      "tags": [],
       "text": "tic misusing ous talk are\nj matic, ‘sl :\nthings in life that are just ae autor rs i : <t cc\n7 There are conve tos granted how ae oie a eciel Pi ‘ sa re\nmM. ‘that human being: to darify. The hum rd i r eee\n. Allow me rated, destions, ten = tg =\nSg ae gress en ent Comical ower We a ek ea ene eae\ning: . fe: greatest ted we! =a =\nBusiness Plann Your Business casein wo has kee a Bey Cte wien paren) econ Trent tn pe\nA ou stud ll you that ever teagllpete ‘wer aie ;\nmame on tos ek Sy 2 sr se se\n= Phere ed makes, secnreied ae but a series of da web the Jews in ee hatred, Te oe a sword; a\nSes eecaorey st el A ee ay sarbur for the hooks er passes i lou ph ach sak aston fara within arms reach, but eon\ny: bey nein xd probably sill out o Ik depending on Se Act = er =e\nas Cee eg ene pion ceria er meee e sats 7\nHg re tad biog resumption of tr Subsequent ligation Scope of their ue. cae te mn aan ms civiicers = ae :\nSaee roe mathe the Sdemek ine tater be “able to register the trademark Wor, Tm ret ores synapse mitinues until ions can be krupted, all beca\nv and thus hay wo re una im acim idence of may 6 ee oe re it reaches This cycle cor st  Reputatior businesses bani\nfs aoe ee the me federally, sm ¢ not used it before the nerve, re exchanged. ye of the finger ships broken, bu:\nregister marks companies who fail registration acts as pr 1¢ mark and its cy do not and have ne pgoery re es eed es 3 | =\n= eoeeet = Shee Ease aa nfl be ago nope Teaches the nerve that in char jee ee ee ‘the vast quantity of Chofetz pris you a\npee oS oe oe ‘Of registration, (2) the Se eC td ling he ra aes aches = Bat :\nheed Magara ete es the mary and) the eps exci etic ons ae — fe one\nct tre 2 continue ai e the mark in lemark wou! Soa Sil a i Ae 5 = =\nieee oilgic gies neha £0 vac the coe fn come ek seeped brs sare tse ta ioe oe =\nne o allo curs ‘circumstan err vy ts = =\npaper ipin lk iat ge rd Specified See Gate: Somers rection Set ote head. =e =\ntheir ma lated thi anys ee tal bene Oe a alla. st a 3 ss aie :\nto use tor or an _unrel or — registrat ce\" or “constructive nc 1¢ limited to he aera oi ken = - = : =\nee eas au kee ong ear ee ee ee itd ae elas represents the cla oot aire ae ne vee et “ yoe ae\n: = fe : bse : oe : relies on one’ in life that ‘ir communi ? Can you - ‘itude, I can’\nibstantially simi financial strengt rademark is the spars Gdh and sees as a - = ee =\na ate oo rk hem al, jewelry, to is one of those and thinks at engaged has the nasties ” As the\nFew companies have the financials rademark one. reales toate ical) medicl, jewelry aca ss oh eS = =\n4 os a eee ae We ind thinking, 00d for such a low Sh this\nke ; —— Seauae te came ean) the pall cae ger gd nce hale.” TES too g ‘actually went for a horrible mate\nTight to use logos, slogans an recover. profits the reisterng the sigh o accompany the breathing? It’s not li ak ruin inh : too Popes a\nproduct name: Names, logo, inftingemet. usually provides the register a logo or See tomer eines care oe eee, es 3 — i:\nInternet Domain way be a name, S79 Second, regist vith rights in the marl , name. In the case, mt ie pe of tank beatin 5 3 — oe =\npp bee doa es wih righ the mak for fication would targ row pes - ere\n= Bf Bees io oe ‘% of speaking woul sors, Dr. ee Se ee A'S,\nsymbol, or \"s goods or rd a larger geogr ie? and state law. 4 pacerpetat cine sh a =. = = } st\noan cote oe same er thin ninety day receipt of ‘One of my speed word in u were hat a horrible gi The\n‘yout rademark for 200 ron under rademark is at a wit ll acknowledge is breathe. use the eant boy yo at I know wh nt _go on.’\n‘Normally, a tre the product or mmon law tre fap ‘iii 5. : nie Ss : = : :\n= aS Soares & ze re elder, wo inspiration. red son, 'm letting the enga nt, tried\nSee ie tan tases ie: generated by regular we of pn ne De ere ee Se baest oa, = cae ee\nane iS Seat? Seabece J oPontason ct tf Er OL etek Gone hale, be realy bility to utter ther Mi kee wee ole,\noe Se as ae eee oe this is that when th, we have the al the girls, who ian that it was all a to be daughter in\npow pan target ion, i yuld not be for conflicts, likelihood of 1 application by A 1. With one breath, have inside, jince the wom it her soon to tells\nes [= ae = — mild syhing we wish al Sof Mores, ia Ct yr Sneed Pee oe\nyatent. A copyris whereas, a patent considered a vali os Oe ene eam is Stee : 3 =\n= aires ce eae nite St yiny pod ot pattie Ser thes ber fortunately, words that arent then that che i noCaner ll tbe geo\nGomer rene © fe a SUAIee Goeieenaruy jee dea: 's day, oF ul one them easy\nSe cine eee mes aren lca fea Cece thot might trerrendouy hurt ine how boring and them that she i ig las tela ot ay\nithe. ma unde cific gograp ppos cs are filed, at mil imagine ete wl speaking rdest thing:\n= neces i mpaton x The Gane 1 aes ee ually one of the hardest ngs 8\n= gies te ae co iin a it is for telema ble products. Ever to do. It's a it I think I might have Tean\neee ees see ate gt aggravating I them undesira Bob\" thing frain from. Bul and [hope\nSie & Be ett =: dnay not ied by argon bt 199) ind try to sel a “Thank you sooncee SN ae long dilemma, though\nwhich are ducts or services fr ike® only protecte ibaa orice dbs an Certificate of ‘not used by anyone strangers al buy their product, le words like per to avoid this age time you feel as\ncompany’s produc Coca-Cola® and Nike od registered. By a the trademark owner pins i my reaay enon aire Ss Sms a eee\neee ee Pjcey a Teast scion of jour bishicse eel brighten up their day. brighten up someone's day, take my own advi in to the evils of la to\nreraeces ee masts woud Guia for the a qiaderask  ectscaons might b” will possibly brig t so nice words, ight be caving has gven us. “The power to\nanc cee ee eee ee infringement. would — cru ithout | Trademar your hank you Bot f three little not an you migl I gift G-d kK. Thinl\nDont leave home without 100 on Speers eterna toe se yap 0 ee eae Be eee\neeee 2 ee ee! ay oe re os imagine the co Ee ee ae ae obo met lhe oo decker vai oa Keene\nSaree ae eee stots apie Oe boosts of Oo te is ne sep fits, moony 00 ds. breathe, the people dearest t you, end ho ot\ntS ne Se ce he phir inaphinielengag par harsh viords. ur Family, to hurt\nHole ator es Saad ke . a cee a ee Sei Se lk oe ene fe: ee =\nERA Gf a ceueaye coneeaey a minty basis, This gis ee ea ad eae eee set are ce =a\ncompany’ hat the eo, ing to prove in ically adv forth. should be no surprise ea na she : : af é\nES TT ey os eee ONS spate 3 ites y ares ace ae :\nality which is to expect before ‘Trademark ‘BI search for the tae ine hany fe ue ad ; = == 3 ee E\not ce cceconisba amen Store, if you we paoning mast intimate connestion between two humans Fd pee es ce eon munity\nae 2 Sloe le. ation, Tiros you a o soneston THE 6 tae, br hich can draw moments of living in the com\n‘making the pur ts te TM sjubol: fellows 9 SaAunOn law atenpt tio dle, ay ahs =e ae es\nYou may start symbol next to your ill 50 states, and comme ‘name is available. Tncnes your Gado you ay a ce nother Sas ee = 2 as =\neee | i gece rake does ae iit acres eer ear cme ven [or our dee being. ised for the in. Toonsider us ore. Let's\n: Se = = — been infortunately be us we live in, S yranted anym it instead\nee Sreviing 62 seul euisretten ths ces Nels oy hea us closer to anol mn unfortunatel thas with tions for gi for evil, but inst\n‘mar ne are lection, Since ‘achall rei results cond So ace i ce Se =\nusing your ni with legal protecti Bi providing the act an indicator wt otawasernas aise ao: re ae =e\n‘not provide you ool the public! y of the rch serve as in which case, received his spoil : ton Fr me ma\n= ee = ea Say Bao hag Po a ter ny iden ont tang » popes oe ee hihey olla\ncontrast, the egistered, You may not consideration of an_ ‘Generally, ni Each Pu, wh ges toe oe : oe\nat i Realy ain: Yau note Snsdetn of 0 te ce 5 Ee =\nmi ‘unt ed wer fer the seine 8 Columbia Uni shool of Law, Speak 8 your ch sey =\nromnthe \"Unted \"Stes Pate an Ses cei e ceerie yan i sa, ae =\na aed Sines Tet et ve vices, and the other co federally; ihe University of of David Pour & little but im ‘of your world,\ndh ott you ma en sal pid he tle Sime rg Seas es\nI. As such, in the entre already regi ty ois oh, sy ng ee\nregistered. tects your name paeg ey eyo ee ae tes ie:\nmeds lr Jog i often a Ss fo find anathr nae fo, tae ° z\nhear Wi Yauniocae, Reese a ee\n—= 76 2% Ivar $762, April 2002\number\nMegillah, Ni\n\nm ‘ = =» OF\nP WHO ARE THE ‘PALESTINIANS’? P TORTURE ME, O.K.?\n\n‘Al this talk of the “Palestinian” people who are seeking to more than 85 years. That is because a large majority of Most humans believe in morality. Even most animals have thought about, and has made legitimate arguments for its usage.\nestablish a Palestinian\" state in the “Palestinian” homeland “Palestinians” living in Israel today are descendants of Arab ‘morals. For example, a snake does not bite and poison its victims __ Another moral issue that has recently been legally resolved is\n‘makes me ponder the following question migrants who came to the area from surrounding nations after when they are sleeping. It patiently waits, sithering around the case for euthanasia. Dr. Kevorkian and Barbara Huttmann\n\n‘Who are the “Palestinians”? To answer this question, we must Jewish settiers had turned a virtual wasteland into a fertile oasis them and rubbing them until they wake and then lunges at them have both shed some light on this issue. Kevorkian, the “death\nthoroughly examine the history, explore the common myths, and, and industrial center. Also, some “Palestinians” claim that they and attacks. doctor,” is in the business of helping terminally ill patients end\n‘most importantly, state the fact. are direct descendants of the ancient Philistines. These claims More specifically, humans follow their morals as actions they their painful and excruciating lives, otherwise known as assisted\n\nThe story began in the year 70 A.C.E. The Romans had just are nothing more than outlandish. As you can see, the should or should not do. For example, adultery is an action that suicide. On the other hand, Huttmann was a nurse who was in\n‘conquered the ancient Jewish land of Judea after destroying the “Palestinians” have about as much claim to the Holy Land as the is not only a moral sin, but is also forbidden in the Ten the business of healing ill patients and helping them through their\nity of Jerusalem, razing the Second Temple, and committing Eskimos do! On the contrary, the Jews have a very legitimate Commandments. It is immoral and looked down upon by most. times of pain and trouble. The courts have recently found Dr.\n‘genocide against the Jews. In an attempt to obliterate and de- historical claim to the land. King David established the first But there are cases of polygamy and polygamous relationships in Kevorkian guilty of murder in the first degree. The government\nlegitimize the Jewish presence in the Holy Land, the procurator of Jewish state in Israel in the year 1312 B.C.E. Remnants of the the Middle East and other parts of the world where individuals believes that the practice of assisted suicide is immoral and\nthe newly acquired territory decided to change the name of the old Judean civilization can be found in almost any part of Israel. have harems of women and wives from which to choose, and are _ illegal. Kevorkian has been sentenced to life imprisonment.\nregion. He chose the name Philsta, after the ancient Philistines. The city of Jerusalem was built by King Solomon. Furthermore, ‘married to all of them legally. On the other hand, charity is an However, Barbara Huttmann had to break her oath as a nurse\nThe Philistines were a Gollathlan people who had been conquered the word “Jerusalem” is mentioned more than 700 times in the action that is morally good and that one should strive to and assist in the death of her favorite but most sick patient. This\nby the Jews centuries earlier (remember Samson and Deliah?). Tanach (the Jewish bible), but it is not even mentioned once in ‘accomplish. Yet some despise donating money to organizations patient was a \"young, witty, macho,” police officer who was fit to\nPhilistia eventually became Palestina, and then further the entire Quian. It would be foolish — as well as downright without receiving anything in return, There are many examples take on the world but was suffering from a chronic cough. After\nbastardized into Palestine, The Roman Emperor Hadrian also immoral — to treat a 5,000-year-old birthright backed by Cf morality and moral consciousness, and almost everyone in the further analysis and testing, this cough turned out to be a cancer\nattempted to change the name of Jerusalem to Aelia Capitolina, overwhelming historical and archaeological evidence equally with world has their own set of morals and beliefs, called ethics, but that would change his whole life. Mac, the police officer, went\nbut, fortunately, that endeavor failed. illegitimate daims, wishes and wants. there are certain morals and beliefs that are universal to almost from a healthy family man, \"..o a 60-pound skeleton [only] kept\n\n‘The story continues in the year 1917. The Allied forces had Also, the leader of today’s “Palestinians” is just as fraudulent everyone in the world, Murder, being one example, is considered alive by liquid food,” via LV. and a respirator. Mac went into fy\njust defeated the Ottoman Empire, and consequently won World as their cause. Yasser Arafat, Chairman of the Palestinian by almost all to be Immoral and illegal, and almost all people three cardiac arrests in one month and was resuscitated fifty two\nWar I. The League of Nations decided that the fallen empire Authority, often states that he was bom in Jerusalem. This has would never believe that taking someone's life is ever times. Every time he was resuscitated he begged for death. Not\nshould be divided amongst the British and French until the fate of been proven to be false! Despite his claims, Yasser Arafat was understandable under any circumstances (except in times of war, even the strongest medication was powerful enough to ease the\nthe land was to be decided. ‘The British took control of the region NOT born in Jerusalem. His birth certificate shows that he was when it's stil controversial). Ethics are a set of morals that guide pain he was enduring. “Pain... no more... Barbara... do\nthat consists of all of modern-day Israel and Jordan. They born in a hospital just outside of Cairo, Egypt. The fact that he humane individuals through their everyday lives, however their something... G-d, let me go,” were the words from Mac’s depleted\ndecided to resurrect the name Palestine” for the newly speaks Arabic with a thick Egyptian accent kind of gives it away. morals may be bent or broken in special circumstances, although mind, body, and mouth. But what could Barbara do? She and all\nestablished mandate. The people lving in this land, including the Moreover, the very notion of creating a “Palestinian” state is numerous people may disagree to its validity. other doctors were unable to end Mac's life. It was ‘immoral.’\nJews, were called “Palestinians”. Ironically, many Arabs living in ridiculous, because there is nothing that distinguishes ‘There are even strong arguments for the use of torture, Even a suffering man who was bound to die was forced to be\nthe British Mandate of Palestine refused to be called \"Palestinian,\" “Palestinians” from other Arabs. There is no such thing as a something that is morally wrong, under extreme circumstances. kept alive by the morals we have set and believe in.\nbbecause at the time this was a term that became associated with distinct “Palestinian” culture. They speak the same language as Torture, by most, is considered cruel and unusual punishment Does it make sense to allow a man in misery to live when he\nthe JEWS living in the region! In fact, the largest newspaper in the Arabs, they eat the same food, and they follow the same and is never enforced in the United States and most other himself begs for death? According to current laws... Yes. It is\nthe British Mandate, The Palestine Post, was Jewish owned and customs as the Arabs. They are no different than the Jordanians, Countries. Yet itis possible that there are situations in which it illegal to end an individuals life for the sole reason that the\noperated. It was later renamed The Jenisalem Post. Syrians, Lebanese, or Iraqis. In fact, over 70% of Jordanians, seems understandable for torture to be applied. In The Case for individual wants to die. Barbara Huttmann was the closest\n\nTn 1948, the Jewish forces defeated the Arab armies, and, including Queen Rania, identity themselves as “Palestinian”. If Torture, Michael Levin says that if applying torture will save lives person to Mac. In the beginning stages of Mac's battle with the\nafter nearly 1,900 years, they re-established the State of Israel. anything, a \"Palestinian\" state already exists in Jordan, then it must be enforced, He clearly states, “I am not advocating disease, she was his biggest supporter and never once did she\n‘At this point, the West Bank and Gaza strip were under the At this point some of you may be asking: if the \"Palestinians\" torture as punishment... I am advocating torture as an think about waving the white flag. Yet as time went on and the\nccontrol of Jordan and Egypt, respectively. This continued for 19 don't have their own state, then where will they go? acceptable measure for preventing future evils.” He continues by disease progressed, and only after Barbara saw that Mac was\nyears until these lands were seized by Israel in 1967 as a ‘They can easily relocate to Morocco, Mauritania, Algeria, saying that the death penalty and torture are two completely giving up and ultimately gave up, she then began losing hope as\ndefensive measure during the Six-Day War. Why didn't the world Tunisia, Libya, Egypt, Sudan, Djibouti, Comoros, Jordan, Saudi different scenarios. “Opponents of the death penalty are forever well and looking for other alternatives. Barbara was with Mac\nhhear a peep out of the “Palestinians” during this time? Was the Arabia, Oman, Yemen, United Arab’ Emirates’ (UAE), Qatar, insisting that executing a murderer will not bring back his victim. everyday, and she was the one that saw him “lose his youth, his\nJordanian and Egyptian “occupation” any different than the so- Bahrain, Kuwait, Iraq, Syria, or Lebanon. If their own Arab But torture... is intended not to bring anyone back but to keep wit, his macho, his hair, his bowel and bladder control, his sense\ncalled Israeli “occupation”? If anything, today’s “Palestinians” brothers do not ‘accept them, then why should we? The Arabs innocents from being dispatched.” These are the only times that of taste and smell and the ability to do the slightest thing for\nenjoy a much higher standard of living and greater civil liberties are already represented by 21 independent nations. They torture has a feasible usage. He uses a handful of examples of himself.” Not even Barbara could understand what Mac was\nthan they ever did under Arab rule. The Palestine Liberation outnumber ite Israel by 50 to one in population, and 800 to one when torture must be applied to save lives. One example is if a/_ going through but if anyone was to know, she would. Therefore,\nOrganization (PLO) was not founded until nearly two decades in total land area (talk about David and Goliath!). To create kidnapper is caught but the child he or she has kidnapped has when she made the decision not to report the fifty third cardiac\nafter the establishment of the State of Israel. Why wait so long? another Arab state — let alone a \"Palestinian\" state ~ would be rot yet been recovered, should one torture the kidnapper to arrest until after Mac was dead, she wasn't thinking about her\n‘Why is it that prior to 1967, there was no serious movement for a excessive. Unlike the Arabs, the Jews have only one homeland to reveal the location of the child? Mothers were polled and all morals or her ethics; she was thinking about Mac and everything\nPalestinian homeland? Why did they suddenly discover their call theirs, and it represents only one-tenth of one percent of the replied “YES,” one even said that she would administer the he was going through. Barbara discarded everything she was\nnational identity only after Israel won the war? The answers to entire Middle Eastern landmass. torture herself. Another scenario described was supposing a taught and everything she was expected to do prior to meeting\nthese questions remain a mystery to those of us who are brave In conclusion, the myth of the \"Palestinian people is the terrorist had planted a bomb in downtown Manhattan and timed Mac. She acted on complete emotion and didn't consider her\nenough to inquire in this politically correct world we live in. largest hoax perpetrated on the world since the Loch Ness the bomb so that it would go off at noon on a certain day. morals.\n\nToday, the term \"Palestinian\" is used to refer to the non- Monster or Big Foot. The saddest thing about it fs the vast Suppose that the terrorist was apprehended at 10 AM. on that Morals are meant to guide people through their lives. Ethics\nJewish people that live in the “occupied territories”, But in spectrum of “intellectuals” who have fallen for the deception, ‘day but preferred death rather than disclosing the information to are what drive people to achieve and succeed. If your daughter\nactuality, the “occupied territories” (consisting of Judea, Samaria, from respected journalists to university professors to prominent where the bomb was and how to disarm it. Should torture be were in the building with the bomb in it, or was kidnapped by the\nand Gaza) and the “green line” are only recent inventions. These world leaders. How can so many presumably smart people ‘adopted, in this case to save milions of lives, or are our morals terrorist and torture were the only way to save her, would you\nboundaries were formed after a ceasefire deal with Jordan and believe such a blatant lie? The truth is that the fictional more important than those lives? If tis reasonable to be used in then believe that it would be reasonable to implement torture?\nEgypt following the SoDay War. To base the “historical” “Palestinian” people are a creation of people who seek to destroy this scenario, then there are many other situations for which Or if your son were in a hospital bed begging for death, knowing\nboundaries of “Palestine” on borders that were created a little Israel and wipe the Jews off the face of the earth, To think, that torture would seem reasonable to be utilized also. that he would die soon anyway, would you expect the doctors to\nmore than three decades ago is nonsensical if only the Romans hadn't changed the name of the land, the ‘Torture seems like an immoral act and a behavior that should end his life, with his and your permission, in the least painful\n\nIn addition, today’s “Palestinians” do not have any historical course of history would have been altered greatly. Today, Israel have no implications whatsoever, yet cases are made in its favor manner in order for your son to avoid more misery? Morals and\nclaim to the land solely because of this one fact: they have no would be fighting Yasser Arafat and the “Judean” terrorists. Then ‘every day and I for one believe that it can and should be ethics are not concrete and definite, and they do not apply to all\nhistory! Historical data shows that there has never existed a self- it wouldn't have even been necessary for me to write this article. considered for use under extreme circumstances. I completely people at all times. They should be used at discretion and bent\ngoverned “Palestinian” state, in recent or ancient times. In fact, Let the truth prevail! agree with this and the cases he has provided in his piece. He and sometimes broken in specific situations.\nmost historians will have trouble dating “Palestinian” history back «Randy Agad! makes solid arguments, some of which I have never even + Farzan Kashimallak\n\nMegillah, Number 76, 3@ yar 5762, April 2002 Megillah, Number 76, 34 ‘yar 5762, April 2002",
       "mentions": [
         {
@@ -2851,6 +2812,11 @@
           "page": 17
         },
         {
+          "name": "United States",
+          "kind": "place",
+          "page": 17
+        },
+        {
           "name": "Kevorkian",
           "kind": "person",
           "page": 17
@@ -2906,11 +2872,6 @@
           "page": 17
         },
         {
-          "name": "United States",
-          "kind": "person",
-          "page": 17
-        },
-        {
           "name": "Queen Rania",
           "kind": "person",
           "page": 17
@@ -2922,11 +2883,6 @@
         },
         {
           "name": "West Bank",
-          "kind": "person",
-          "page": 17
-        },
-        {
-          "name": "United Arab",
           "kind": "person",
           "page": 17
         },
@@ -3546,9 +3502,7 @@
       "pageEnd": 24,
       "issueDate": "2002-04-01T05:00:00.000Z",
       "eventDate": null,
-      "tags": [
-        "Israel"
-      ],
+      "tags": [],
       "text": "cee — fnew Snel tc NS tin he yo wb\n; ee iss publ pause cage ceo) 9p cla (YAMA) SUS 9F po dele f5 plait Eg esl Shor ble OLE beh thn yin 5h ume Sb SE AH ose any la gs 38 oy Lb OLS ly\nser y Gapcsen uchy awe lay rage gt gee aatiny 2 pol LS 1S tae alll yo LSS Sy li is bys VAAN Re ifn el aye aye GLa gg GEL Sle HIM 9 gyal Cae ly Ly Syed Ld LL\nEE a Se ways pL Ly REN Lae Steal ple ad ale 1 lala Ss GLa le alg obesl 4 haan ly oy at agate gle UMA (Lasley ake Lk 59 45 a8 pla ogy hy\nily y slaw aye slgitay 4 sates p25 (855 51S Sy ly call 5 Poss Ul oy Gb Lad ol Sly ot says Zale\n—————_—_—_——E= Law Offices of AN p35\nDr. Minoo Dilmanian | Aaron C. Awpatu gills Gapat\nFamily Dentistry | 500 Fifth Averne, Suite 1640, New York, NY 10110\né “ ‘ Sul\nOrthodontics David H. Baskin (212) 997-2445 eal ages\nof Counsel, Israel Bl pal 59 be igi jolt\noWbbs gy0 pro > Jewelry & Gemstones Insurance Claims Sale dag ler jlolstest €\n7 * * > Real Estate Transactions & Closings Sajgl gol Solo &\n> Purchase & Sale of Business Lele Savgus ©\neS Cp ro b Slavia Glos alr > Commercial Leases CT EW aboot €\n= > Contracts oslots €\na ne “ot > Corporations tle Slory &\nsh 89 eb Spey > Commercial Transactions SED €\neee > Bodily Injury Claims ty Slore & be we sgles &\n(5 16) 829-4247 > Property Damage Claims Ml LS 4 ber sgles €&\n. New Location at Queens\n| 19 Laurel Drive | For convenience of our Nassau and Queens clients, we are pleased to announce the\nGreat Neck, NY 11021 | recent opening of our Queens office at 71-18 Main Street, 2nd Floor, Kew Gardens Hills\nvery dey! caver skh PY (4a) eve ald OLS vey dee! cover sk TT 4s) ve gl oh\ninn i NmNTNVY[V__L__________~>___=_______________",
       "mentions": [
         {

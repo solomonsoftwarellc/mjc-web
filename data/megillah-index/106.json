@@ -493,14 +493,8 @@
       "issueDate": "2025-09-01T04:00:00.000Z",
       "eventDate": null,
       "tags": [
-        "engagement",
-        "obituary/tribute",
-        "trip",
         "sports",
-        "holiday",
-        "editorial",
-        "MYC",
-        "UMJCA"
+        "MYC"
       ],
       "text": "How Do You Measure Victory in the Middle\n                                               Rabbi Yosef Bitton    6\nEast?                                                                                Editor-In-Chief:\nBirthright in a War Zone                         Brandon Basal       8                Adam Etessami\nJuggling Work, Motherhood, & Building\n                                                   Dalia Loloi       10\nSomething I Love                                                                       Copy Editor:\nFrom Darkness to Light: Or Levy’s Journey\n                                                 Arezou Carmili      12\n                                                                                    Veronica Kordmany\nHome and Our Meaningful Weekend Together\nA Year of Growth                                 Michal Kalaty       14      Layout Editor & Content Manager:\nKeeping Our Persian Flavors Alive, One Reel                                          Daniela Etessami\n                                                Daniella Namdar      15\nat a Time\nThe Power of Strength: Fitness for Body,                                            Associate Editors:\n                                                   Candie Zar        16\nMind & Future                                                                 Yael Bassali, Deborah Etessami,\nA Tribute to my Mother: Pary Levian z”l          Liza Etessami       17       Emanuel Hakimi, Itai Hakimian\nA Tribute to my Older Brother: Larry Levian\n                                                  Eddie Levian       18\nz”l                                                                         Digital Publishing & Web Developers:\nA Tribute to my Father                           Moossa Levian       19     Richard Bassalian, Cody Dilmanian,\nRecent Engagements                                      -            20\n                                                                                        David Kalaty\nA Letter from MYC Vice President, Matin\n                                                Matin Hakimian       23           Managing Treasurers:\nHakimian\n                                                                              Minoo Hakimian, Mason Kalaty,\nFake Letters to the Fake Editor                   Fake Editor        24\n                                                                                     Coby Kohanim\nPari’s Corner                                    Pari Hakimian       27\nMegillah condemns the assassination of                                          Supporting Editorial Staff:\n                                                 Editorial Staff     28\nCharlie Kirk\n                                                                              Ramin Aziz, Michael Hakimian,\nA Heartbreaker in the Final: Mashadi Magic                                   Nadav Hematian, Michael Liuim,\n                                                  Alec Namdar        29\nFall Short in Double OT Classic\n                                                                                     R’ Michael Livi\nEnd of Term Report from the UMJCA              Emil Hakimi and\n                                                                     30\nCentral Board                                  Michael Hakimian\n                                                                               Photo Content Contributors:\nReport from the Mashadi Youth Committee       Yael Bassali & Kayla\n                                                                     32     Maggie Banilevi, Haleh Ghalandar,\n(MYC)                                              Kashinejad\n                                                                          David Karimzadeh, Stephanie Nematzadeh\nMYC Winter Trip Photos                                  -            33\nMYC Purim Party Photos                                  -            34\n                                                                                    Editors Emeritus:\nKosherist Food & Wine Festival Photos                   -            37     Laleh Asher, Yousef Davoudzadeh,\nMYC & Friendship Circle Purim Carnival                                     Michael Dilimani, Behnaz Dilmanian,\n                                                        -            39\nPhotos                                                                     Behrooz Dilmanian, Farokh Dilmanian,\nRecap of the 2025 Israel Discovery Trip          Naomi Bassali       40      Jasmine Dilmanian, Louis Ebrani,\nMYC Israel Discovery Trip Photos                        -            42     Mehran Etessami, Nancy Hakimian,\n2025 Bar Mitzvah Boys                                   -            46    Bahman Kamali, Mickey Karimzadeh,\n                                                                                    Natascha Shaer &\nA Simple Formula for Getting Rich              Rabbi Yosef Bitton    47\n                                                                           Mehran Bassali (Fake Editor Emeritus)\nWhat are the Benefits of the New York State\nStandardized Assessments in Yeshivas &           Nabila Levian       48\nJewish Day Schools?\nFrom Grape to Greatness: Lessons in Wine\nand Life\n                                               Philippe Dallacorte   49                           is published by\nUpdated Engagement Statistics                           -            52\n                                                Adam Etessami &\nWhat Helps Mashadi Singles get Married?                              53\n                                              Rabbi Adam Sabzevari\nHow Long will Great Neck Housing be Viable     Michael Hakimian\n                                                                     57                     &\nfor Mashadis?                                   (Jabarzadeh)\nOur Sponsors                                            -            58",
       "mentions": [
@@ -941,6 +935,11 @@
           "page": 6
         },
         {
+          "name": "Tel Aviv",
+          "kind": "place",
+          "page": 6
+        },
+        {
           "name": "Yosef Bitton Iran",
           "kind": "person",
           "page": 6
@@ -972,11 +971,6 @@
         },
         {
           "name": "Saudi Arabia",
-          "kind": "person",
-          "page": 6
-        },
-        {
-          "name": "Tel Aviv",
           "kind": "person",
           "page": 6
         },
@@ -1032,6 +1026,11 @@
           "page": 7
         },
         {
+          "name": "Tel Aviv",
+          "kind": "place",
+          "page": 7
+        },
+        {
           "name": "Yosef Bitton Halakha",
           "kind": "person",
           "page": 7
@@ -1043,11 +1042,6 @@
         },
         {
           "name": "Begin Israeli",
-          "kind": "person",
-          "page": 7
-        },
-        {
-          "name": "Tel Aviv",
           "kind": "person",
           "page": 7
         },
@@ -1084,7 +1078,8 @@
       "eventDate": null,
       "tags": [
         "trip",
-        "Israel"
+        "Israel",
+        "holiday"
       ],
       "text": "Birthright in a\nWar Zone\n                                                                                12 Day\n                                                                                12 Day War\n                                                                                       War\nBrandon Basal                                   “We danced to the sirens, keeping our emunah in\n                                                       Hashem even as missiles fell overhead.”\nWhat began as an ordinary Birthright Israel Trip —\nfull of energy, wonder, and the simple joy of traveling\nIsrael together — quickly turned into an experience\nthat none of us will ever forget.\n\nOur trip, in which we had traveled from the\nmountains of the North to the shores of Tel Aviv,\nATV riding through the desert, and arriving in\nJerusalem ready to finish up our journey as Shabbat\ncame through, quickly changed in direction. We went\nfrom dancing together in the Shuk on Thursday\nnight to being targeted by a massive barrage of over\n150 ballistic missiles from Iran — the largest direct\nattack in Israel's history and a moment that changed\nour trip in an instant.\n\nAt 3:00 am our first air raid sirens pierced the silence\nas we rushed to shelters, again and again throughout\nthe night. Some of us were asleep, some mid-\nconversation, but all of us were jolted into a reality\nnone of us expected when we signed up for this\njourney. We spent hours overnight in and out of\nbomb shelters, with the sounds of explosions\noverhead and uncertainty all around. But there was             Birthright participants unite under the Israeli flag on the\none thing that my group did differently rather than                 Cyprus port after their emergency evacuation\npanic. We looked at our brothers and sisters to our\nleft and right, some African American and some             The next morning, after we had arrived at the Dead Sea Hotel, Birthright\nIsraeli, and we started to sing and dance together. We     chartered a 22-hour voyage to Cyprus carrying 1,500 Birthright participants\nstarted to dance to the sirens as we kept our emunah       and staff. As many people might think that it was a complete luxury and a\nand belief in Hashem at all times. On the night of         great time, I’m here to tell you firsthand that it wasn’t. Sure, it was fun\nShabbat, we went from a 500-person minyan to               being on a cruise ship with 1,500 Jews your age and many unnecessary\nLecha Dodi in the shelters in a snap.                      surprises onboard, but the sad reality of losing my Israel trip that I had\n                                                           been waiting for months for had been stripped and taken from me. It wasn’t\nIn the aftermath, we were sadly evacuated to the           a vacation. It was an upsetting mass evacuation from our homeland, Israel.\nDead Sea, thinking that this would be temporary and        But, somehow, in the chaos of all of this, we still managed to sing on the\nwe would soon be back in Jerusalem ready to see the        deck, share food, look out for each other, and create moments of peace and\nKotel, where many of my friends were looking               connection. As we sailed out of Israeli waters, we waved and sent kisses to\nforward to visiting for the first time. We then            our brave Israeli Navy ships that had been escorting us out throughout this\nregrouped with a full hotel of all other Birthright        entire journey.\ngroups in Israel at the time. When Ben Gurion\nAirport shut down I was not so concerned since I           Once we docked in Cyprus, the uncertainty returned. We were supposed to\nhad another 10-week trip planned for myself in Israel      be met by the U.S. Embassy with four chartered flights. However, only one\nthat was supposed to follow my Birthright trip. I was      plane showed up — and even that one had to turn around mid-air twice\nsadly then told that the 10-week Onward Israel             due to threats to the plane.\ninternship program that I had signed up for had\ngotten cancelled and that I was being forced to head       So we waited. For hours. Thousands of us sat outside on the hot port deck,\nback to New York. But there was one problem with           in over 100-degree heat. We were sleep-deprived and dehydrated. We were\nthis: all flights were canceled, which meant that there    exhausted — physically, emotionally, and spiritually — after days of sirens,\nwas only one way out — a cruise ship.                      relocations, and not knowing what would come next. Though, I saw an\n\n Megillah, Number #106                                             8                                   Elul 5785, September 2025",
       "mentions": [
@@ -1104,6 +1099,11 @@
           "page": 8
         },
         {
+          "name": "Tel Aviv",
+          "kind": "place",
+          "page": 8
+        },
+        {
           "name": "War Zone",
           "kind": "person",
           "page": 8
@@ -1115,11 +1115,6 @@
         },
         {
           "name": "Birthright Israel",
-          "kind": "person",
-          "page": 8
-        },
-        {
-          "name": "Tel Aviv",
           "kind": "person",
           "page": 8
         },
@@ -1181,17 +1176,17 @@
           "page": 9
         },
         {
+          "name": "United States",
+          "kind": "place",
+          "page": 9
+        },
+        {
           "name": "Israeli Navy",
           "kind": "person",
           "page": 9
         },
         {
           "name": "Cyprus Chabad",
-          "kind": "person",
-          "page": 9
-        },
-        {
-          "name": "United States",
           "kind": "person",
           "page": 9
         },
@@ -1314,9 +1309,7 @@
       "pageEnd": 12,
       "issueDate": "2025-09-01T04:00:00.000Z",
       "eventDate": "2023-10-07",
-      "tags": [
-        "Israel"
-      ],
+      "tags": [],
       "text": "welcoming Or to give him\nOr Levy’s Journey Home and Our                                                        strength, but ultimately,\nMeaningful Weekend Together                                                               we were the ones left\nArezou Carmili                                                                                  strengthened.”\n\nOn October 7, 2023, the world changed forever for Israelis and\nJews everywhere. In a single day, 1,200 innocent lives were\nbrutally taken, and 251",
       "mentions": [
         {
@@ -1512,9 +1505,7 @@
       "pageEnd": 15,
       "issueDate": "2025-09-01T04:00:00.000Z",
       "eventDate": null,
-      "tags": [
-        "obituary/tribute"
-      ],
+      "tags": [],
       "text": "Keeping Our Persian\nFlavors Alive, One\nReel at a Time\n                                                                                          Cooking\n                                                                                          Cooking\nDaniella Namdar\nGrowing up in a Mashadi home, you know food isn’t just food, it’s\nbasically what life revolves around. It’s Shabbat dinners with 20\ncousins squeezed around the table, tahdig being guarded like gold,\nand the question that’s always asked before any family gathering:\n“But what are we eating?” At the center of it all are our Persian\ngrandmas, the queens of the kitchen who live to feed us and\nsomehow make every dish taste like magic. Not everyone’s grandma\ncan be the best… but somehow, we all know ours is. Whether it’s her\ntahchin, her gondi, or her ash-e reshteh, no one makes it like she\ndoes — and that’s what makes it so cherished.\n\nIt’s the life we all know and love, and it’s what I’m trying to share\nand keep going through my Instagram page, @foodbydaniella.                                 @foodbydaniella on Instagram\n\nI’ve loved cooking and baking ever since elementary school. I               That’s what my page is really about. Whether I’m posting a\nactually started my food page by accident; it began as a private            recipe, a restaurant review, or a kitchen hack, my goal is to\nInstagram account and then one day I started just posting what I            make food, especially kosher food, feel fun, doable, and\nwas making in the kitchen. Eventually I made the account public,            delicious. I want people to feel like they can make Persian\nstarted sharing more, and it slowly grew into something much more           food themselves, even if they didn’t grow up cooking. I want\nmeaningful. I realized how important it is to keep our Persian (and         to help us preserve these traditions, not just for us, but for\nespecially Mashadi!) recipes alive. The dishes we all grew up eating;       the generations to come. Because one day, G-d willing, when\nthe ones our grandmas spend hours making as their way of showing            we are the moms and grandmas running the show, someone\nlove. These recipes are more than just food, they carry the                 has to know how to make the gormeh sabzi, right? It might\nmemories, flavors, and soul of our culture. I didn’t want to just           take a little practice to perfect the rice or balance the flavors,\nenjoy them at family dinners, I wanted to learn how to make them            but it’s totally possible. Everyone can do it. No one starts as\nmyself.                                                                     an expert, we all learn as we go.\n\nPersian cooking always felt a little intimidating to me, and honestly,      I also use my page to show that keeping kosher in 2025 is\nstill does sometimes. Between soaking the rice, flipping the tahdig,        way more doable than people think. I didn’t grow up fully\nremembering which herb is which, and the fact that our moms,                kosher, but I slowly started keeping kosher on my own in\ngrandmas, and aunts never use actual measurements, it can                   college. It was a personal decision, and because I made it for\ndefinitely feel like a lot. But I’ve been taking it one recipe at a time,   myself, I’ve grown to appreciate it so much. Today, I’m\nlearning slowly through trial and error. Huge thanks to my mom,             proud to say I keep kosher wherever I go, and honestly, it’s\nBibi (z”l), Maman, and my aunts for patiently answering all my              not that hard to make it work. There are so many amazing\nquestions and somehow turning “add a little” or “just enough” into          kosher restaurants in NYC and beyond. It can be fun and\nsomething I can actually work with. Without them, I wouldn’t be             exciting, and I want to share that with the world.\nwhere I am today. As I figure things out, I love sharing what I learn,\nhoping it inspires others to try too, and helps keep our traditions         One of my goals is to make Instagram a better, more\nalive in a real, modern, and approachable way.                              educational place, not just showing what I eat, but\n                                                                            helping people learn how to cook, keep kosher, and feel\nGrowing up in America, it’s easy to drift away from the food and            connected to our beautiful religion and culture.\ntraditions we all were raised on. One of the biggest reasons why I\npost Persian recipes is because I don’t want us to lose these               Whether you’re into food, figuring out how to cook, or just\nincredible dishes. Yes, spaghetti and meatballs are great, and I love a     curious about Persian flavors — come check out my page. I\ngood burger, but I genuinely don’t know what I’d do without                 share recipes, restaurant finds, and some behind-the-scenes\nkhoresht karafs in my life. These foods hold so many great                  along the way.\nmemories and feel like home. Since most of our parents and\ngrandparents cook from memory, without written recipes, I feel a            Because at the end of the day, food is how we celebrate,\nresponsibility to capture, share, and keep these traditions alive.          connect, and remember who we are. And I’m just here to\nThat’s exactly what I’m working on, one recipe at a time.                   help us all keep the flavor alive, one reel at a time.\n\n Megillah, Number #106                                              15                                      Elul 5785, September 2025",
       "mentions": [
         {
@@ -1598,10 +1589,8 @@
       "issueDate": "2025-09-01T04:00:00.000Z",
       "eventDate": null,
       "tags": [
-        "wedding",
         "birth",
-        "obituary/tribute",
-        "editorial"
+        "obituary/tribute"
       ],
       "text": "Mrs. Pary Levian z”l\n                            ‫יפה בת יצחק ז\"ל‬\nThe following section of Megillah is a tribute to Mrs. Pary Levian (Yafa bat Yitchak z\"l), of blessed memory.\n\nMrs. LeVian (1929–2025) was the beloved matriarch of the LeVian family and a devoted servant of the Mashadi Jewish\nCommunity. Throughout her life, she was known for opening her home to those in need and supporting countless\nindividuals and families. Her generosity, kindness, and hospitality became a source of comfort and strength for the\ncommunity.\n\nThe Editorial Staff of Megillah would like to extend our condolences to the family and friends of Mrs. Levian, along with our\nappreciation for her lifelong dedication and charitable contributions to the Mashadi Jewish Community.\n\n\n             A Tribute to my Mother: Pary Levian z”l\n                                                      Liza Etessami\nPary LeVian was born 95 years ago — and left us this April with 95 direct\ndescendants. A life bookended by love and legacy.\n\nShe met her husband, Mr. A. LeVian, during WWII, and one glance was all it\ntook for him to fall in love. After the war, their story of marriage unfolded —\nfilled with love, resilience, and heartbreaking loss. They welcomed a daughter,\nElizabeth, in 1948, then Lawrence in 1951. But tragedy struck — they lost a\nnewborn son three days after birth in 1956, and then Elizabeth to leukemia in\n1957. Still, Pary’s spirit never broke.\n\nShe went on to give birth to Eddie, Liz, Moossa, and Suzy — raising them in\na loving home where charity was the norm, no door was ever locked, and no\nvisitor ever left hungry.\n\nShe came from a lineage of service — her grandfather, a leader and historian;\nher mother, a helper angel who risked her life to aid others during the cholera\npandemic. And Pary, true to her bloodline, turned compassion into action.\n                                                                                        Mrs. Pary Levian z”l (1929 - 2025)\nWhen the Soviet Union collapsed, her garage became a lifeline — feeding,\nclothing, and guiding tens of thousands of refugees. Quietly. Tirelessly.\n\nPary’s heart was endless. Her joy? Her family. Her home became a sanctuary\nto family, friends, and strangers — they called it the LeVian Hotel — a living\nsymbol of charity, unity, and love. Her grace, unmatched. Her presence, regal.\n\nEven after losing her husband 25 years ago, she remained our radiant\nmatriarch — always smiling, never judging, always giving.\n\nShe adored the natural diamond and gem jewelry gifted by her husband —\neach piece a celebration of a moment in their life together.\n\nThat passion lit a spark in us, her children, to turn Le Vian into a global\nleader — creating the world’s most beautiful and desirable jewelry, and\nmaking it available and affordable to millions of American households and\nworldwide, to celebrate their special moments.\n\nPary LeVian: A queen in grace. A giant in love. A legacy that lives on in\nevery heart she touched.\n\nIn Loving Memory — Pary LeVian, 1929–2025\n                                                                                         Mr. & Mrs. Levian (c. mid 1940s)\n\n\n Megillah, Number #106                                            17                                   Elul 5785, September 2025",
       "mentions": [
@@ -1642,9 +1631,7 @@
       "issueDate": "2025-09-01T04:00:00.000Z",
       "eventDate": null,
       "tags": [
-        "birth",
-        "obituary/tribute",
-        "editorial"
+        "obituary/tribute"
       ],
       "text": "Mr. Larry Levian z”l\n                           ‫יהודה בן אפרים ז\"ל‬\nThe following section of Megillah is a tribute to Mr. Lawrence (Larry) Levian (Yehudah ben Ephraim z\"l), of blessed\nmemory.\n\nMr. Larry LeVian (1951–2025) was a beloved member of the LeVian family and a pillar of the Mashadi Jewish\nCommunity, remembered for his selflessness, integrity, and lifelong dedication to uplifting others.\n\nThe Editorial Staff of Megillah would like to extend our condolences to the family and friends of Mr. Levian, along with our\nappreciation for his lifelong dedication and volunteer service to the Mashadi Jewish Community, and for his countless hours of work on\nthe ‘Shabbat Shmooz’, a publication which brought so much joy to a generation of community members.\n\n\n\n    A Tribute to my Older Brother: Larry Levian z”l\n                                                       Eddie Levian\nOur brother Larry passed away this past January, after a courageous 25-year\nbattle with Parkinson’s disease.\n\nBorn in 1951, Larry was the eldest son of the late Pary and Abdulrahim\nEphraim LeVian. At just 20 years old, Larry began working in the family\njewelry business, where his vision, determination, and integrity helped\ntransform Le Vian into a world-renowned name.\n\nThere’s a brilliance you can’t see—a light that comes not from reflections, but\nfrom the soul itself. Our brother Larry carried that light. Quiet and steady,\nhis presence was so warm you felt it before you even saw it. Kindness was his\ninstinct. Giving was his nature. He was our guiding light, the force that held\nour family together.\n\nNo matter the challenge—business setbacks, health battles—Larry never\nbroke. He grew stronger. He showed us perseverance, positivity, and\n                                                                                       Mr. Larry Levian z”l (1951 - 2025)\ngratitude in everything he did. One Sunday, Pam called him: “Dad, where are\nyou? I need the car.” He answered, “I’ll be there soon.” But Larry wasn’t on\nhis way home. He was stepping into a stranger’s grief, offering comfort where\nmost would have walked away.\n\nLarry didn’t just save one life. He saved many. He arranged a kidney\ntransplant for his cousin and turned him into an ambassador, inspiring\nothers to become donors. One act of giving became a movement. And when\na child lost his parent and his confidence, Larry became his steady guide—\nnot just for a season, but for all his years. He was a mentor, a protector, a\nquiet strength.\n\nLarry believed moments mattered—that every milestone meant something\nlasting. A sparkle that carries memory. A sparkle that carries love.\n\nWe don’t just remember Larry. We live his mission: to bring light to others,\none piece at a time.\n                                                                                         Larry with his brothers, Eddie and\n                                                                                            Moussa, at JCK Las Vegas\n\n\n Megillah, Number #106                                           18                                   Elul 5785, September 2025",
       "mentions": [
@@ -1756,8 +1743,7 @@
       "issueDate": "2025-09-01T04:00:00.000Z",
       "eventDate": null,
       "tags": [
-        "engagement",
-        "Israel"
+        "engagement"
       ],
       "text": "RECENT ENGAGEMENTS\n\n\n\n  Joseph Bichoupan &     Ethan Kalaty &           Joshua Hajibai &    Zachary Hackman &\n   Ashley Hakimian       Avigail Simhaee            Talia Nitzani        Kelly Bassal\n\n\n\n\n   Daniel Bassali &     David Hadjibay &         Lavi Hematian &       Kevin Kashizadeh &\n   Melanie Namdar          Sofia Ijadi             Yael Lubeck          Monique Kamali\n\n\n\n\nBenjamin Davoudzadeh     Cody Lavian &           Emanuel Hakimi &     Michael Hakimian &\n  & Daniella Aharoni    Avigail Khojahiny        Alyssa Ghassabian       Chloe Asher\n\n\nMegillah, Number #106                       20                       Elul 5785, September 2025\n\nJon Kamali &     Aviel Moshenayov &     Justin Kamali &    Daniel Dilamani &\nEmma Kohanan       Kayla Kashizadeh     Audrey Dilmanian    Helena Hakimian\n\n\n\n\nJoshua Shekib &    Warren Kalaty &       Rafael Kendel &   Mordechai Wolfson &\nNadine Namdar      Brigitte Fouladi        Shiran Deil        Tehila Bitton\n\n\n\n\nEthan Akhavan &    Dylan Kamali &       Byron Hakimian &     Yaacov Liviem &\nMichal Yaghoubi   Charlotte Dilmanian     Claudia Kashi       Ahuva Livian\n\n\n\n\nAdam Kamali &      Jordan Rahimi &       Daniel Asher &     Jonathan Aziz &\nMaya Hadjibay       Alicia Banilivy     Michelle Hackman   Yasmine Sharifiazad\n\nLuke Hakimian &      Aiden Hakimian &       Yosef Moradi &         Jonah Kalaty &\n  Sabrina Maslavi       Eliane Moradi         Atara Israel         Camilla Haroonian\n\n\n\n\nMichael Gandelman &     Ben Arbiv &         Yosef Roubeni &        Jonathan Erfanian &\n   Jessica Namdar        Emily Zar          Shaiel Soleimani          Abigail Livian\n\n\n\n\n  Yossi Dilmani &     Joseph Gohari &    Jonathan Shalom Willner   Julien Hakimian &\n  Tsipora Bloorian    Olivia Bichoupan     & Rebecca Etessami       Caitlin Kohanim\n\n\n\n\n    Arieh Deil &      Matin Hakimian &     Andrew Namdar &          Elliot Namdar &\n    Avigail Elian       Danit Kashi         Kayla Hakimian          Sadie Kordvani",
       "mentions": [
@@ -2173,10 +2159,7 @@
       "issueDate": "2025-09-01T04:00:00.000Z",
       "eventDate": null,
       "tags": [
-        "engagement",
         "election",
-        "trip",
-        "holiday",
         "MYC"
       ],
       "text": "A Letter from MYC Vice President, Matin Hakimian\nI first got involved with the MYC back in 2019–2020, under the board of President Itai\nHakimian. From there, I was elected to the 2020–2022 board led by Rabbi Michael Livi,\nthen re-elected for 2022–2024 with President Nadav Hematian, and once again for the\n2024–2026 board, where I was given the opportunity to serve as Vice President.\n\nTo be honest, I first joined because I wanted the chance to have my own golf cart to\ndrive during the Seneca trip—and a walkie-talkie too. But what just started as having\nsome fun turned into a real responsibility and memorable experience.\n\nOver the years, I’ve tried to step in wherever I was needed. The MYC gave me the chance\nto learn, work with great people, and contribute to the community in different ways. My\ngoal was always simple—to support the committee and help its programs and events\nsucceed.\n\nBeing on the MYC has been an important journey and has shaped me in many ways. I’m\nalso grateful that through this time I met my fiancée, Danit, and that we’re now engaged.\n\nI feel my duty has been done and its time to hand off the torch to the younger              MYC Vice President, Matin Hakimian\ngeneration, and therefore I’m announcing my retirement from the MYC, effective on the         and his fiancé, Miss Danit Kashi\nEve of Rosh Hashanah, September 22nd, at 12 noon. I want to wish the best of luck to\nthe current MYC under President Emanuel Hakimi and Vice President Michael Liuim.\n\nThank you for your attention to this matter. - Matin Uriel Hakimian\n\n\n Megillah, Number #106                                          23                                 Elul 5785, September 2025",
@@ -2312,10 +2295,7 @@
       "pageEnd": 24,
       "issueDate": "2025-09-01T04:00:00.000Z",
       "eventDate": null,
-      "tags": [
-        "engagement",
-        "wedding"
-      ],
+      "tags": [],
       "text": "FAKE LETTERS TO\nFAKE                                                                                                       Mail TIME!\n\n\nTHE FAKE\nTHE FAKE EDITOR\nLetter to the Fake Editor:\nDear Mr. Fake Editor,\n\nI’m a young Dad in my early 30s, and I’m slowly losing my mind. Every week my wife is dragging me to an engagement party,\nL'chaim, or wedding of some friend or cousin that we are obscurely affiliated with. I can’t get into any kind of routine because\nthere's something literally every other night. On top of that, she’s constantly buying clothes for all of these functions, which is\nballooning my credit card bills. Can anything be done about this party-boom?\n\nReply from the Fake Editor:\nDear Reader,\n\nI share your concerns—these events are slowly taking over our lives. In desperate times, you must do what’s necessary to survive.\nThat means mastering two essential skills: the Javab Matrix and Avoiding Rookie Mistakes.\nMost people are familiar with the Javab Matrix, but I'll still give a quick rundown. Depending on the factors of your relation to a\nbride/groom and your difference in age, your status for their party shall be one of the following:\nGo Hard - you are on the dance floor all night, often in the ‘mosh-pit’ and enjoying a generous number of alcoholic beverages. You\nput your body on the line for the bride & groom and wake up sore the day after.\nBT - Having some Barg and Tequila, you are hanging out and spend some time on the dance floor and let loose a bit, but you don’t\nparty out of control.\nKG - On the sideline having Koobideh and Ginger-Ale, so it looks like you’re drinking alcohol but you’re just faking it. You\ngenerally keep your distance from the dance floor and maybe make one brief appearance to say hello.\nJavab - Declining to attend an event, which seems self explanatory but many fail to execute a Javab properly and in-fact commit the\neven worse offense of annoying the host of the party.\n\n\n\n\n                 RELATION\n                                                               THE JAVAB MATRIX\n                               IMMEDIATE\n                 Sibling, First Cousin, Aunt/Uncle                     GO HARD\n                                YOUR BOY\n         Same group/Dasteh, Close Friend, Good                 BT\n                       Buddy, Close co-worker\n\n\n                                      FRIEND\n      Speak to decent amount, share group chats\n                  that are active, mutual friends.\n                                                                    KG\n                  LOOSE RELATIONS\n      Speak to on occasions, 2nd cousin or close\n               friend of the hosts’ sibling/parent.\n\n\n              SAY HI AND THATS IT\n      Know each others names, maybe text each\n       other randomly for favors or to say happy\n                                        birthday.\n                                                         JAVAB\n                            WAIT, WHO?\n           Maybe you’ve heard of him/her, but no\n                               connection at all.\n\n\n\n                                                      10+ YR        5-10 YR    3-4 YR   ~2 YR   ~1 YR         SAME\n\n                                                                          AGE DIFFERENCE\n\n Megillah, Number #106                                                        24                        Elul 5785, September 2025",
       "mentions": [
         {
@@ -2449,8 +2429,7 @@
       "issueDate": "2025-09-01T04:00:00.000Z",
       "eventDate": null,
       "tags": [
-        "holiday",
-        "MYC"
+        "holiday"
       ],
       "text": "Letter to the Fake Editor:\nDear Mr. Fake Editor,\n\nI'm an 18 year old girl that is just beginning to attend the Youth Minyan at Ohr Esther (130). Back at Gym Minyan, us girls would\nattend pretty much every week. I heard that its different at 130 and that we need to be more ‘strategic’ about when we decide to\nattend. I’m not really sure what that means, can you please explain to me how I should know when to go to Kanissa?\n\n\nReply from the Fake Editor:\nDear Reader,\n\nLadies Kanissa attendance at the 130 Youth Minyan has become a major topic of discussion, it seems that since you ladies don’t\nknow when to attend, that you just STOPPED attending all together which is very sad.\n\nI’ve worked along with my Assistant Fake Editors to create a tool for you all young ladies to know when to attend Kanissa:\nThe Ladies Kanissa Matrix\n\nPlease use this Matrix when deciding to go or not go-to Kanissa and hopefully this can get us back to typical attendance numbers.\n\n\n\n\n                                                        THE LADIES KANISSA MATRIX\n                     OCCASION\n                ROSH HASHANA                                                 ARIVE BY 10:30 AM\n\n                      BIG SHABBAT\n       Some combination of important Shiras, a Brit\n  Millah, really good weather, post-Miami Passover,\n           Ten Commandments or a MYC Luncheon.\n\n             SUKKOT & CHAGS                                                                 ARRIVE PRE-MUSAF\n    Both days of Sukkot, Simcha Torah, Chanukah,\n                            First Half of Passover.\n\n\n                           STANDARD\n  Just a standard shabbat, no huge Shiras, weather                       ARRIVE POST RABBI’S SPEECH\n                                   isn’t a problem.\n\n\n                    BAD WEATHER\n    Heavy rain that will get your hair wet, very cold\n      temperatures or snowy and slippery outside.\n\n\n                     GHOST TOWN\n    A Shabbat where 50%+ of the community is on                                  TOO TIRED, COULDN’T MAKE IT\n  vacation. End of December/Early January, 2nd half\n                          of Passover, 4th of July.\n\n\n                                                        0      1         2            3-4        5-6            7+\n                                                            # OF FRIENDS GOING TO KANISSA\n\n\n\n\n         To write a letter to the Fake Editor, please email:\n                  FakeEditor@MashadiYouth.org\n Megillah, Number #106                                              26                             Elul 5785, September 2025",
       "mentions": [
@@ -2729,6 +2708,11 @@
           "page": 28
         },
         {
+          "name": "United States",
+          "kind": "place",
+          "page": 28
+        },
+        {
           "name": "Kirk family",
           "kind": "family",
           "page": 28
@@ -2740,11 +2724,6 @@
         },
         {
           "name": "Charlie Kirk",
-          "kind": "person",
-          "page": 28
-        },
-        {
-          "name": "United States",
           "kind": "person",
           "page": 28
         },

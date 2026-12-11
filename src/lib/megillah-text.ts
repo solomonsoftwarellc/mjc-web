@@ -59,6 +59,10 @@ const DICTIONARY: { name: string; kind: EntityKind; re: RegExp }[] = [
   { name: "Tehran", kind: "place", re: /\btehran\b/i },
   { name: "Mashhad", kind: "place", re: /\bmashhad\b/i },
   { name: "Long Island", kind: "place", re: /\blong island\b/i },
+  { name: "United States", kind: "place", re: /\bunited states\b/i },
+  { name: "Tel Aviv", kind: "place", re: /\btel aviv\b/i },
+  { name: "Los Angeles", kind: "place", re: /\blos angeles\b/i },
+  { name: "New Jersey", kind: "place", re: /\bnew jersey\b/i },
   { name: "UMJCA", kind: "organization", re: /\bUMJCA\b/ },
   { name: "MYC", kind: "organization", re: /\bMYC\b/ },
   { name: "AIPAC", kind: "organization", re: /\bAIPAC\b/ },
@@ -72,6 +76,7 @@ const DICTIONARY: { name: string; kind: EntityKind; re: RegExp }[] = [
   { name: "Branches of Bracha", kind: "organization", re: /branches of bracha/i },
   { name: "Magen Ephraim", kind: "organization", re: /magen ephraim/i },
   { name: "Camp MJC", kind: "organization", re: /camp mjc/i },
+  { name: "Talmud Torah", kind: "organization", re: /\btalmud torah\b/i },
   { name: "IVREAD", kind: "organization", re: /\bIVREAD\b/ },
 ];
 
@@ -96,7 +101,7 @@ const TAG_RULES: { tag: string; re: RegExp }[] = [
   },
   { tag: "editorial", re: /\beditorial\b|\bfrom the editor\b/i },
   { tag: "interview", re: /\binterview\b/i },
-  { tag: "MYC", re: /\bMYC\b|mashadi youth committee/i },
+  { tag: "MYC", re: /\bMYC\b|youth committee/i },
   { tag: "UMJCA", re: /\bUMJCA\b/ },
 ];
 
@@ -309,15 +314,30 @@ function articleBody(text: string) {
 
 export function tagText(title: string, text: string): string[] {
   const body = articleBody(text);
-  // Shabbat appears in running headers, so it only counts in the title.
-  const tags = TAG_RULES.filter((rule) => {
-    if (rule.tag === "holiday" && /\bshabbat\b/i.test(body) && !rule.re.test(title.replace(/\bshabbat\b/gi, ""))) {
-      const withoutShabbat = body.replace(/\bshabbat\b/gi, "");
-      return rule.re.test(title) || rule.re.test(withoutShabbat);
-    }
-    return rule.re.test(title) || rule.re.test(body);
+  return TAG_RULES.filter((rule) => {
+    if (rule.re.test(title)) return true;
+    // A passing z"l or the word "editorial" in a staff list is not the subject.
+    if (rule.tag === "obituary/tribute" || rule.tag === "editorial") return false;
+    return countMatches(body, rule.re) >= 2;
   }).map((rule) => rule.tag);
-  return tags;
+}
+
+function countMatches(text: string, pattern: RegExp) {
+  const flags = pattern.flags.includes("g") ? pattern.flags : `${pattern.flags}g`;
+  return [...text.matchAll(new RegExp(pattern.source, flags))].length;
+}
+
+/** Ads, staff lists, and standing sections are not article titles. */
+export function isGenericTitle(title: string) {
+  const cleaned = title.trim();
+  if (
+    /^(staff|editorial|photos?|community news|central board report|mazal tov|private capital|sponsored anonymously|table of contents|contents|disclaimer|advertisement|health & family support|community & social support)$/i.test(
+      cleaned,
+    )
+  ) {
+    return true;
+  }
+  return /board report$/i.test(cleaned) || /committee report$/i.test(cleaned) || /^sponsored\b/i.test(cleaned);
 }
 
 export function extractEventDate(text: string, issueDate: string | null): string | null {
@@ -358,6 +378,7 @@ const NOT_NAMES = new Set([
   "advice", "education", "women", "snakes", "return", "message", "committee",
   "youth", "persian", "blue", "sky", "charcoal", "sales", "boost", "free",
   "rides", "year", "community", "through", "endowment", "future", "securing",
+  "united", "states", "aviv", "america", "capital", "sponsored", "anonymously",
 ]);
 
 export function extractAuthors(text: string): string[] {
@@ -559,11 +580,44 @@ export function collectPeople(articles: Article[]): PersonRecord[] {
 
 /** Names that show up most often, for an empty search box. */
 export function popularPeople(articles: Article[], limit = 8) {
-  return collectPeople(articles)
-    .filter((person) => person.kind === "person" && person.name.split(/\s+/).length >= 2)
-    .sort((a, b) => b.mentions.length - a.mentions.length || a.name.localeCompare(b.name))
+  const merged = new Map<string, { name: string; count: number; best: number; kind: EntityKind }>();
+  for (const person of collectPeople(articles)) {
+    if (!isSuggestablePerson(person.name, person.kind)) continue;
+    const key = looseKey(person.name);
+    const count = person.mentions.length;
+    const existing = merged.get(key);
+    if (!existing) {
+      merged.set(key, { name: person.name, count, best: count, kind: "person" });
+      continue;
+    }
+    existing.count += count;
+    if (count > existing.best) {
+      existing.name = person.name;
+      existing.best = count;
+    }
+  }
+  return [...merged.values()]
+    .filter((person) => person.count >= 3)
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
     .slice(0, limit)
     .map((person) => ({ name: person.name, kind: person.kind }));
+}
+
+function isSuggestablePerson(name: string, kind: EntityKind) {
+  if (kind !== "person") return false;
+  const parts = name.split(/\s+/).filter(Boolean);
+  if (parts.length < 2 || parts.length > 3) return false;
+  if (DICTIONARY.some((entry) => entry.kind !== "person" && fold(entry.name) === fold(name))) return false;
+  if (
+    parts.some((part) => {
+      const word = part.toLowerCase().replace(/[.'’]/g, "");
+      return STOP_WORDS.has(word) || NOT_NAMES.has(word) || word.length < 2 || /\d/.test(word);
+    })
+  ) {
+    return false;
+  }
+  const letters = (name.match(/\p{L}/gu) ?? []).length;
+  return letters / name.length >= 0.8;
 }
 
 export type ArticleEdit = {
@@ -593,8 +647,16 @@ export function applyArticleEdit(article: Article, edit: ArticleEdit | null | un
   };
 }
 
+function cleanDisplayText(text: string) {
+  return text
+    .replace(/[|¦]+/g, " ")
+    .replace(/[{}[\]<>]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function snippetAround(text: string, needle: string): string {
-  const clean = text.replace(/\s+/g, " ").trim();
+  const clean = cleanDisplayText(text);
   if (!clean) return "";
   const { folded, map } = foldWithMap(clean);
   const target = fold(needle);
@@ -633,6 +695,8 @@ export type SearchResponse = {
   suggestions: { name: string; kind: EntityKind }[];
   matchedPeople: string[];
   groups: SearchGroup[];
+  total: number;
+  offset: number;
 };
 
 export function searchArticles(
@@ -644,34 +708,49 @@ export function searchArticles(
     year?: number;
     author?: string;
     limit?: number;
+    offset?: number;
   },
 ): SearchResponse {
   const query = (options.q ?? "").trim();
   const foldedQuery = fold(query);
-  const people = collectPeople(articles);
-  const suggestions =
-    foldedQuery.length >= 2
-      ? people
-          .filter(
-            (person) =>
-              person.kind === "person" || person.kind === "family"
-                ? namesFuzzyMatch(query, person.name) ||
-                  person.aliases.some((alias) => namesFuzzyMatch(query, alias))
-                : fold(person.name).includes(foldedQuery),
-          )
-          .slice(0, 8)
-          .map((person) => ({ name: person.name, kind: person.kind }))
-      : [];
+  const people = collectPeople(articles).filter((person) =>
+    isSuggestablePerson(person.name, person.kind),
+  );
+  const suggestionMap = new Map<string, { name: string; kind: EntityKind; count: number }>();
+  if (foldedQuery.length >= 2) {
+    for (const person of people) {
+      const matches =
+        namesFuzzyMatch(query, person.name) ||
+        person.aliases.some((alias) => namesFuzzyMatch(query, alias));
+      if (!matches || person.mentions.length < 2) continue;
+      const key = looseKey(person.name);
+      const existing = suggestionMap.get(key);
+      if (!existing || person.mentions.length > existing.count) {
+        suggestionMap.set(key, {
+          name: person.name,
+          kind: "person",
+          count: (existing?.count ?? 0) + person.mentions.length,
+        });
+      } else {
+        existing.count += person.mentions.length;
+      }
+    }
+  }
+  const suggestions = [...suggestionMap.values()]
+    .filter((person) => person.count >= 2)
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
+    .slice(0, 8)
+    .map((person) => ({ name: person.name, kind: person.kind }));
 
   const matchedPeople = suggestions.map((person) => person.name);
   const authorQuery = fold(options.author ?? "");
   const decade = options.decade && options.decade !== "all" ? options.decade : "";
   const tag = options.tag && options.tag !== "all" ? options.tag : "";
 
-  const hits = new Map<number, SearchHit[]>();
-  const seen = new Set<string>();
+  const best = new Map<string, { hit: SearchHit; issue: number; score: number }>();
 
   const accept = (article: Article) => {
+    if (article.issue === 98 || (isGenericTitle(article.title) && !fold(article.title).includes(foldedQuery))) return false;
     if (tag && !article.tags.includes(tag)) return false;
     if (decade && decadeLabel(article.issueDate) !== decade) return false;
     if (options.year && issueYear(article.issueDate) !== options.year) return false;
@@ -684,76 +763,91 @@ export function searchArticles(
     return true;
   };
 
-  const pushHit = (article: Article, hit: SearchHit) => {
-    const key = `${article.id}|${hit.page}|${hit.matchedName ?? ""}|${hit.snippet.slice(0, 40)}`;
-    if (seen.has(key)) return;
-    seen.add(key);
-    const list = hits.get(article.issue) ?? [];
-    if (list.length >= 6) return;
-    list.push(hit);
-    hits.set(article.issue, list);
+  const consider = (article: Article, hit: SearchHit, score: number) => {
+    const key = `${article.issue}|${hit.page}`;
+    const current = best.get(key);
+    if (!current || score > current.score || (score === current.score && isGenericTitle(current.hit.title) && !isGenericTitle(hit.title))) {
+      best.set(key, { hit, issue: article.issue, score });
+    }
   };
 
   for (const article of articles) {
     if (!accept(article)) continue;
     if (!query) {
       if (tag !== "" || decade !== "" || options.year != null || authorQuery !== "") {
-        pushHit(article, {
-          articleId: article.id,
-          title: article.title,
-          authors: article.authors,
-          page: article.pageStart,
-          snippet: snippetAround(article.text, article.title),
-          tags: article.tags,
-        });
+        consider(
+          article,
+          {
+            articleId: article.id,
+            title: article.title,
+            authors: article.authors,
+            page: article.pageStart,
+            snippet: snippetAround(article.text, article.title),
+            tags: article.tags,
+          },
+          5,
+        );
       }
       continue;
     }
 
+    let nameScore = 0;
+    let matchedName: string | undefined;
+    let matchedPage = article.pageStart;
     for (const mention of article.mentions) {
       if (!namesFuzzyMatch(query, mention.name)) continue;
-      pushHit(article, {
-        articleId: article.id,
-        title: article.title,
-        authors: article.authors,
-        page: mention.page,
-        snippet: snippetAround(article.text, mention.name),
-        tags: article.tags,
-        matchedName: mention.name,
-      });
+      nameScore += 8;
+      if (!matchedName || isSuggestablePerson(mention.name, mention.kind)) {
+        matchedName = mention.name;
+        matchedPage = mention.page;
+      }
     }
-
+    const titleMatch = fold(article.title).includes(foldedQuery);
     const textMatch =
-      fold(article.title).includes(foldedQuery) ||
+      titleMatch ||
       fold(article.text).includes(foldedQuery) ||
       article.authors.some((author) => fold(author).includes(foldedQuery));
-    if (textMatch) {
-      pushHit(article, {
+    if (nameScore === 0 && !textMatch) continue;
+    const score = nameScore + (titleMatch ? 30 : 0) + (textMatch ? 10 : 0) + (isGenericTitle(article.title) ? -40 : 15);
+    consider(
+      article,
+      {
         articleId: article.id,
         title: article.title,
         authors: article.authors,
-        page: article.pageStart,
-        snippet: snippetAround(article.text ? article.text : article.title, query),
+        page: nameScore > 0 ? matchedPage : article.pageStart,
+        snippet: snippetAround(article.text ? article.text : article.title, matchedName ?? query),
         tags: article.tags,
-      });
-    }
+        matchedName,
+      },
+      score,
+    );
   }
 
-  const groups: SearchGroup[] = [...hits.entries()]
-    .sort((a, b) => b[0] - a[0])
-    .slice(0, options.limit ?? 12)
-    .map(([issue, items]) => {
-      const sample = articles.find((article) => article.issue === issue);
-      return {
-        issue,
+  const ranked = [...best.values()].sort(
+    (a, b) => b.score - a.score || b.issue - a.issue || a.hit.page - b.hit.page,
+  );
+  const offset = Math.max(0, options.offset ?? 0);
+  const pageSize = options.limit ?? 24;
+  const window = ranked.slice(offset, offset + pageSize);
+  const groups: SearchGroup[] = [];
+  for (const row of window) {
+    const sample = articles.find((article) => article.issue === row.issue);
+    let group = groups.find((item) => item.issue === row.issue);
+    if (!group) {
+      group = {
+        issue: row.issue,
         dateLabel: formatIssueDate(sample?.issueDate),
         decade: decadeLabel(sample?.issueDate),
         year: issueYear(sample?.issueDate),
-        items,
+        items: [],
       };
-    });
+      groups.push(group);
+    }
+    group.items.push(row.hit);
+  }
 
-  return { suggestions, matchedPeople, groups };
+  return { suggestions, matchedPeople, groups, total: ranked.length, offset };
 }
 
 export type ThrowbackItem = {
@@ -777,6 +871,7 @@ export function selectThrowbacks(
   const used = new Set<string>();
 
   const datedArticles = articles.filter((article) => {
+    if (article.issue === 98 || isGenericTitle(article.title)) return false;
     const eventYear = issueYear(article.eventDate);
     const eventMonth = issueMonth(article.eventDate);
     return eventMonth === month && eventYear != null && eventYear < year;
@@ -797,12 +892,13 @@ export function selectThrowbacks(
   }
 
   const monthIssues = issues.filter((issue) => {
+    if (issue.issue === 98) return false;
     const issueYearNumber = issueYear(issue.releaseDate);
     return issueMonth(issue.releaseDate) === month && issueYearNumber != null && issueYearNumber < year;
   });
   for (const issue of monthIssues.sort((a, b) => (issueYear(b.releaseDate) ?? 0) - (issueYear(a.releaseDate) ?? 0))) {
     if (items.some((item) => item.issue === issue.issue)) continue;
-    const article = articles.find((item) => item.issue === issue.issue);
+    const article = articles.find((item) => item.issue === issue.issue && !isGenericTitle(item.title));
     if (article) {
       items.push({
         issue: issue.issue,
@@ -831,7 +927,9 @@ export function selectThrowbacks(
   if (chosen.length === 0) {
     fallback = true;
     const pool = issues.filter(
-      (issue) => Boolean(issue.blurb) || articles.some((article) => article.issue === issue.issue),
+      (issue) =>
+        issue.issue !== 98 &&
+        (Boolean(issue.blurb) || articles.some((article) => article.issue === issue.issue && !isGenericTitle(article.title))),
     );
     const source = pool.length > 0 ? pool : issues;
     if (source.length > 0) {
@@ -839,7 +937,7 @@ export function selectThrowbacks(
       let hash = 0;
       for (const char of seed) hash = (hash * 33 + char.charCodeAt(0)) >>> 0;
       const issue = source[hash % source.length]!;
-      const article = articles.find((item) => item.issue === issue.issue);
+      const article = articles.find((item) => item.issue === issue.issue && !isGenericTitle(item.title));
       chosen = [
         {
           issue: issue.issue,

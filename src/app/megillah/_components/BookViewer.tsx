@@ -27,6 +27,7 @@ export default function BookViewer({
   const [full, setFull] = useState(false);
   const [jump, setJump] = useState(String(initialPage > 0 ? initialPage : 1));
   const [leaf, setLeaf] = useState<null | { dir: "next" | "prev"; page: number }>(null);
+  const [coarse, setCoarse] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
 
@@ -36,6 +37,10 @@ export default function BookViewer({
     apply();
     media.addEventListener("change", apply);
     return () => media.removeEventListener("change", apply);
+  }, []);
+
+  useEffect(() => {
+    setCoarse(window.matchMedia("(pointer: coarse)").matches);
   }, []);
 
   useEffect(() => {
@@ -136,10 +141,10 @@ export default function BookViewer({
     <div
       id="reader"
       ref={stageRef}
-      className={full ? "flex min-h-screen flex-col bg-[#0b1b33] px-4 py-4 text-white" : "mt-8"}
+      className={full ? "flex h-[100dvh] max-h-[100dvh] flex-col overflow-hidden bg-[#0b1b33] px-3 py-3 text-white" : "mt-8"}
     >
       <div
-        className="megillah-stage relative mx-auto flex min-h-[50vh] max-w-full items-stretch justify-center"
+        className={`megillah-stage relative mx-auto flex w-full items-center justify-center ${full ? "min-h-0 flex-1" : ""}`}
         onTouchStart={(event) => {
           const t = event.changedTouches[0];
           if (t) touch.current = { x: t.clientX, y: t.clientY };
@@ -156,12 +161,12 @@ export default function BookViewer({
         }}
       >
         {shown.length === 1 && (
-          <PageFrame issue={issue} page={shown[0] ?? 1} className="w-full max-w-xl" />
+          <PageFrame issue={issue} page={shown[0] ?? 1} full={full} className="max-w-xl" />
         )}
         {shown.length === 2 && (
-          <div className="flex w-full max-w-5xl items-stretch justify-center">
-            <PageFrame issue={issue} page={shown[0] ?? 1} className="w-1/2" />
-            <PageFrame issue={issue} page={shown[1] ?? 2} className="w-1/2" spine />
+          <div className="flex w-full max-w-5xl items-center justify-center">
+            <PageFrame issue={issue} page={shown[0] ?? 1} full={full} className="w-1/2" />
+            <PageFrame issue={issue} page={shown[1] ?? 2} full={full} className="w-1/2" spine />
           </div>
         )}
         {leaf && (
@@ -217,7 +222,7 @@ export default function BookViewer({
         </button>
       </div>
       <p className={`mt-2 text-center font-sans text-xs ${full ? "text-white/70" : "text-muted-foreground"}`}>
-        Arrow keys turn the page. Swipe on a phone. Press F for full screen.
+        {coarse ? "Swipe to turn the page." : "Arrow keys turn the page. Press F for full screen."}
       </p>
     </div>
   );
@@ -228,11 +233,13 @@ function PageFrame({
   page,
   className = "",
   spine = false,
+  full = false,
 }: {
   issue: number;
   page: number;
   className?: string;
   spine?: boolean;
+  full?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -241,9 +248,9 @@ function PageFrame({
     setFailed(false);
   }, [issue, page]);
   return (
-    <div className={`relative bg-[#f7f3ea] shadow-[0_24px_50px_-28px_rgba(13,34,79,0.65)] ${spine ? "border-l border-[#0d224f]/10" : ""} ${className}`}>
+    <div className={`relative ${spine ? "border-l border-[#0d224f]/10" : ""} ${className}`}>
       {failed ? (
-        <div className="flex min-h-[50vh] items-center justify-center p-6 text-center text-sm text-muted-foreground">
+        <div className="flex min-h-[40vh] items-center justify-center p-6 text-center text-sm text-muted-foreground">
           Page {page} isn’t available yet.
         </div>
       ) : (
@@ -256,7 +263,9 @@ function PageFrame({
           <img
             src={pageImageUrl(issue, page)}
             alt={`Issue ${issue}, page ${page}`}
-            className={`max-h-[70vh] w-full object-contain ${loaded ? "" : "opacity-0"}`}
+            className={`mx-auto block h-auto w-auto max-w-full object-contain ${
+              full ? "max-h-[calc(100dvh-8rem)]" : "max-h-[72vh]"
+            } ${loaded ? "" : "min-h-[40vh] opacity-0"}`}
             draggable={false}
             onLoad={() => setLoaded(true)}
             onError={() => setFailed(true)}

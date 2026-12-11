@@ -991,11 +991,6 @@
           "page": 22
         },
         {
-          "name": "United Kingdom",
-          "kind": "person",
-          "page": 22
-        },
-        {
           "name": "Sex Mee",
           "kind": "person",
           "page": 22
@@ -1167,6 +1162,11 @@
         },
         {
           "name": "New York",
+          "kind": "place",
+          "page": 25
+        },
+        {
+          "name": "New Jersey",
           "kind": "place",
           "page": 25
         },

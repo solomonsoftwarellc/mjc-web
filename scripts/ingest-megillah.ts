@@ -36,6 +36,7 @@ type RemoteIssue = {
 
 const args = process.argv.slice(2);
 const force = args.includes("--force");
+const skipPeople = args.includes("--skip-people");
 const issueArg = readArg("--issue");
 const limitArg = readArg("--limit");
 const onlyIssues = new Set(
@@ -72,7 +73,7 @@ async function main() {
   for (const issue of queue) {
     try {
       await ingestIssue(issue);
-      await writePeopleRollup();
+      if (!skipPeople) await writePeopleRollup();
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       console.error(`issue ${issue.issue} failed`, message);
@@ -83,7 +84,7 @@ async function main() {
       );
     }
   }
-  await writePeopleRollup();
+  if (!skipPeople) await writePeopleRollup();
   if (failures.length === 0) {
     await rm(path.join(root, "data", "megillah-ingest-failures.json"), { force: true });
   }
@@ -94,14 +95,14 @@ async function listIssues(): Promise<RemoteIssue[]> {
   const response = await fetch(url);
   if (!response.ok) throw new Error(`Could not list issues (${response.status})`);
   const body = (await response.json()) as {
-    documents?: { fields?: Record<string, { stringValue?: string; integerValue?: string }> }[];
+    documents?: { fields?: Record<string, { stringValue?: string; integerValue?: string; timestampValue?: string }> }[];
   };
   return (body.documents ?? []).map((doc) => {
     const fields = doc.fields ?? {};
     const issue = Number(fields.issue?.integerValue ?? "0");
     return {
       issue,
-      releaseDate: fields.releaseDate?.stringValue ?? null,
+      releaseDate: fields.releaseDate?.stringValue ?? fields.releaseDate?.timestampValue ?? null,
       pdfPath: fields.pdfPathOnFirebaseStorage?.stringValue ?? null,
     };
   });

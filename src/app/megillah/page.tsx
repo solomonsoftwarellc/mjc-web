@@ -80,6 +80,7 @@ export default async function MegillahPage() {
             <MegillahItem
               megillah={latest}
               blurb={latest.blurb}
+              blurbVariant="full"
               priority
               sizes="(max-width: 640px) 80vw, 320px"
             />

@@ -1,6 +1,8 @@
-import { loadArticles } from "~/lib/megillah-data";
+import { loadArticles, loadBundledBlurbs } from "~/lib/megillah-data";
 import { applyArticleEdit, popularPeople, searchArticles, type ArticleEdit } from "~/lib/megillah-text";
+import { formatIssueDate } from "~/lib/megillah-public";
 import { firestoreQuery } from "~/lib/firestore-rest";
+import { listMegillahMeta } from "~/lib/megillahs";
 import type { Article } from "~/lib/megillah-public";
 
 export const dynamic = "force-dynamic";
@@ -27,14 +29,35 @@ function stringList(value: unknown) {
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
+  const [edited, meta] = await Promise.all([articlesWithEdits(), listMegillahMeta()]);
+  const dates = new Map(meta.map((item) => [item.issue, item.releaseDate]));
+  const blurbs = loadBundledBlurbs();
   const year = Number(url.searchParams.get("year"));
-  const articles = await articlesWithEdits();
+  const offset = Number(url.searchParams.get("offset"));
+  const articles = edited.map((article) => {
+    const dated = dates.get(article.issue);
+    if (article.issueDate != null || !dated) return article;
+    return { ...article, issueDate: dated.toISOString() };
+  });
   const result = searchArticles(articles, {
     q: url.searchParams.get("q") ?? "",
     tag: url.searchParams.get("tag") ?? "",
     decade: url.searchParams.get("decade") ?? "",
     year: Number.isFinite(year) && year > 1800 ? year : undefined,
     author: url.searchParams.get("author") ?? "",
+    limit: 24,
+    offset: Number.isFinite(offset) && offset > 0 ? offset : 0,
   });
+  for (const group of result.groups) {
+    const dated = dates.get(group.issue);
+    if (dated) {
+      group.dateLabel = formatIssueDate(dated);
+      group.year = dated.getUTCFullYear();
+      group.decade = `${Math.floor(dated.getUTCFullYear() / 10) * 10}s`;
+      continue;
+    }
+    const blurbDate = blurbs.find((item) => item.issue === group.issue)?.date;
+    if (blurbDate) group.dateLabel = blurbDate;
+  }
   return Response.json({ ...result, popular: popularPeople(articles) });
 }

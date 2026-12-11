@@ -551,11 +551,6 @@
           "page": 3
         },
         {
-          "name": "Capital Corp",
-          "kind": "person",
-          "page": 3
-        },
-        {
           "name": "Brats Bor",
           "kind": "person",
           "page": 3
@@ -716,6 +711,11 @@
           "page": 4
         },
         {
+          "name": "United States",
+          "kind": "place",
+          "page": 4
+        },
+        {
           "name": "Hayyim Kassorla",
           "kind": "person",
           "page": 4
@@ -752,11 +752,6 @@
         },
         {
           "name": "Mile East",
-          "kind": "person",
-          "page": 4
-        },
-        {
-          "name": "United States",
           "kind": "person",
           "page": 4
         },
@@ -809,6 +804,11 @@
           "name": "Hamelech George",
           "kind": "person",
           "page": 4
+        },
+        {
+          "name": "Middle East",
+          "kind": "person",
+          "page": 4
         }
       ]
     },
@@ -822,7 +822,6 @@
       "issueDate": "2002-01-01T05:00:00.000Z",
       "eventDate": "2001-09-20",
       "tags": [
-        "engagement",
         "obituary/tribute",
         "Israel"
       ],
