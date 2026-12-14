@@ -41,7 +41,7 @@ export function isJunkTitle(title: string): boolean {
   return false;
 }
 
-const HUMOR_RE = /\b(fake editor|fake letters|eccentric corner|faux flattery|satire|parody|trivia time|\briddles?\b)\b/i;
+const HUMOR_RE = /\b(fake editor|fake letters|eccentric corner|faux flattery|satire|parody|trivia time|pari'?s corner|\briddles?\b)\b/i;
 const PHOTO_RE = /\b(photos?|pictorial|photo spread|\bgallery\b)\b/i;
 const PHOTO_EVENT_RE = /\b(party|picnic|food\s?fest|soir[eé]e|carnival|jamaati|winter trip|bingo)\b/i;
 const TRIP_RE = /\b(discovery trip|israel trip|israel tour|birthright|volunteer trip|solidarity trip|bar mitzvah trip|bat mitzvah trip|trip recap|trip photos|tour registration|myc israel)\b/i;
