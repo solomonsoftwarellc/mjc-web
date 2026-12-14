@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T20:40:18.228Z",
+  "generatedAt": "2026-12-14T20:59:24.130Z",
   "contributors": [
     {
       "name": "Daniel Agalar",
@@ -63,6 +63,17 @@
       "lastYear": 2024,
       "aliases": [],
       "maidenName": ""
+    },
+    {
+      "name": "Ella Aziz",
+      "slug": "aziz-ella",
+      "count": 1,
+      "firstYear": 2024,
+      "lastYear": 2024,
+      "aliases": [
+        "Ella Hakimian"
+      ],
+      "maidenName": "Hakimian"
     },
     {
       "name": "Tony Aziz",
@@ -867,15 +878,6 @@
       "count": 2,
       "firstYear": 1996,
       "lastYear": 1996,
-      "aliases": [],
-      "maidenName": ""
-    },
-    {
-      "name": "Ella Hakimian",
-      "slug": "hakimian-ella",
-      "count": 1,
-      "firstYear": 2024,
-      "lastYear": 2024,
       "aliases": [],
       "maidenName": ""
     },

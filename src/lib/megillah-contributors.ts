@@ -126,6 +126,12 @@ export function contributorSlug(name: string) {
   return slugify(`${last} ${first}`);
 }
 
+/** One year when every article is from that year. A span uses an en dash. */
+export function yearsActiveLabel(first: number | null, last: number | null): string {
+  if (first == null || last == null) return "Years not recorded";
+  return first === last ? String(first) : `${first}–${last}`;
+}
+
 export function lastName(name: string) {
   const parts = name.split(/\s+/);
   return parts[parts.length - 1] ?? name;

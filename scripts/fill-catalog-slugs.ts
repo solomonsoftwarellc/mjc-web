@@ -37,6 +37,7 @@ const maidens = [
   { name: "Maya Bassaly", maiden: "Ebrahimi", aliases: ["Maya Ebrahimi"] },
   { name: "Laleh Zar", maiden: "Asher", aliases: ["Laleh Asher"] },
   { name: "Natascha Shaer", maiden: "Nassimi", aliases: [] as string[] },
+  { name: "Ella Aziz", maiden: "Hakimian", aliases: ["Ella Hakimian"] },
 ];
 
 for (const person of maidens) {

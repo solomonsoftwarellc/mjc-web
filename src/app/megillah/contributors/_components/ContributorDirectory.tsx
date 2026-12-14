@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Portrait } from "../../_components/ContributorEditor";
-import { lastName } from "~/lib/megillah-contributors";
+import { lastName, yearsActiveLabel } from "~/lib/megillah-contributors";
 
 export type TopicChip = { slug: string; name: string; color: string };
 
@@ -71,7 +71,7 @@ export default function ContributorDirectory({ people }: { people: ContributorRo
           <h2 className="megillah-rule font-serif text-2xl">{group.initial}</h2>
           <ul className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {group.people.map((person) => {
-              const years = person.firstYear && person.lastYear ? `${person.firstYear}–${person.lastYear}` : "Years not recorded";
+              const years = yearsActiveLabel(person.firstYear, person.lastYear);
               return (
                 <li key={person.slug} className="megillah-card">
                   <Link href={`/megillah/contributors/${person.slug}`} className="flex h-full gap-3 p-4 hover:bg-[#f7f3ea]">

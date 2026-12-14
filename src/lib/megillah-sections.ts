@@ -13,7 +13,7 @@ export type SectionDef = {
 export const SECTIONS: SectionDef[] = [
   { slug: "feature-editorials", name: "Feature Articles", color: "#0d224f", description: "Essays, editorials, interviews, Torah, and personal stories." },
   { slug: "community-updates", name: "Community Updates", color: "#7a3048", description: "Reports, announcements, simchas, and community news." },
-  { slug: "israel-news", name: "Israel News", color: "#0072b0", description: "News and reporting about Israel." },
+  { slug: "israel-news", name: "Israel News", color: "#0072b0", description: "Israel, Zionism, antisemitism, war, hostages, and Israeli politics." },
   { slug: "photos", name: "Photos", color: "#1f6b4a", description: "Photo spreads and pictured events." },
   { slug: "humor", name: "Humor", color: "#8a5a12", description: "Columns, letters, and pieces written to be funny." },
 ];
@@ -41,24 +41,44 @@ export function isJunkTitle(title: string): boolean {
   return false;
 }
 
+const HUMOR_RE = /\b(fake editor|fake letters|eccentric corner|faux flattery|satire|parody|trivia time|\briddles?\b)\b/i;
+const PHOTO_RE = /\b(photos?|pictorial|photo spread|\bgallery\b)\b/i;
+const PHOTO_EVENT_RE = /\b(party|picnic|food\s?fest|soir[eé]e|carnival|jamaati|winter trip|bingo)\b/i;
+const TRIP_RE = /\b(discovery trip|israel trip|israel tour|birthright|volunteer trip|solidarity trip|bar mitzvah trip|bat mitzvah trip|trip recap|trip photos|tour registration|myc israel)\b/i;
+const PERSONAL_ISRAEL_RE = /\b(my israel|letter from israel|mother'?s letter|from israel\b.*\bletter)\b/i;
+const ISRAEL_SUBJECT_RE = /\b(hostages?|gaza|antisemit|zionis|\bidf\b|hamas|hezbollah|knesset|netanyahu|fallen soldiers|israeli (politics|democracy|peace)|peace process|yom ha.?atzmaut|am israel chai|war on|the war|middle east)\b/i;
+const COMMUNITY_RE = /\b(reports?|community news|elections?|obituar|in memory|condolences?|tributes?|announcements?|committee|board|sisterhood|kanissa|graduation|honors|ceremony|senior club|recaps?|schedules?|central board|minyan|talmud torah|mazal tov)\b/i;
+const LISTING_RE = /\b(engagements?|weddings?|births?|marriages?)\b/i;
+
 /**
  * One of the five categories, from the printed title and the opening of the page.
- * A photo page with almost no prose is Photos even when the title is an event name.
+ * Israel News is only Israel, Zionism, antisemitism, war, hostages, and Israeli politics.
+ * A trip, a trip recap, or trip photos is Community Updates or Photos.
  */
 export function classifySection(article: Classifiable & { pageText?: string }): string {
   const title = article.title.replace(/\s+/g, " ").trim();
-  const pageText = article.pageText ?? article.summary ?? "";
+  const pageText = (article.pageText ?? article.summary ?? "").replace(/\s+/g, " ").trim();
+  const opening = pageText.slice(0, 500);
   const letters = (pageText.match(/[A-Za-z]/g) ?? []).length;
-  if (/\b(fake editor|trivia|satire|parody|eccentric corner|faux flattery|silly)\b/i.test(title) || /\bhumor\b/i.test(title)) return "humor";
-  if (/\b(photos?|pictorial|photo spread|gallery)\b/i.test(title)) return "photos";
-  if (/\b(party|picnic|foodfest|soir[eé]e|jamaati)\b/i.test(title) && letters > 0 && letters < 400) return "photos";
-  const personalIsrael = /\bmy israel\b/i.test(title);
-  const israelTrip = /\bisrael\b/i.test(title) && /\btrip\b/i.test(title);
-  if (!personalIsrael && (israelTrip || /\b(hostage|gaza|idf\b|aliyah|fallen soldiers|am israel chai|war on|yom ha.?atzmaut)\b/i.test(title) || (/\bisrael/i.test(title) && !/\b(decision|experience)\b/i.test(title)))) {
-    return "israel-news";
-  }
-  if (/\b(report|community news|mazal tov|engagements?|elections?|statistics|winners|recap|announcement|committee|board|sisterhood|picnic|bingo|soir[eé]e|jamaati|graduation|honors|ceremony|senior club|bar mitzvah|bat mitzvah)\b/i.test(title) || /\b(message from the|letter from (?:the |myc|umjca))/i.test(title)) {
-    return "community-updates";
+
+  if (HUMOR_RE.test(title) || HUMOR_RE.test(opening)) return "humor";
+
+  const trip = TRIP_RE.test(title) || TRIP_RE.test(opening.slice(0, 240));
+  const photoWords = PHOTO_RE.test(title) || (letters > 0 && PHOTO_RE.test(opening.slice(0, 180)));
+  const eventTitle = PHOTO_EVENT_RE.test(title) && !/\?|\bhow to\b|\bproblem\b|\brecap\b/i.test(title) && title.split(/\s+/).length <= 10;
+  const thinEvent = letters > 0 && letters < 900 && PHOTO_EVENT_RE.test(opening.slice(0, 220));
+  if (photoWords || eventTitle || thinEvent || (trip && (photoWords || (letters > 0 && letters < 550)))) return "photos";
+  if (trip) return "community-updates";
+
+  const personal = PERSONAL_ISRAEL_RE.test(title);
+  const israelTitle = !personal && (ISRAEL_SUBJECT_RE.test(title) || (/\bisrael\b/i.test(title) && /\b(news|update|war|democracy|peace|politics|economy|stock market|fifty|50th|anniversary)\b/i.test(title)));
+  if (israelTitle) return "israel-news";
+
+  const listing = LISTING_RE.test(title) && !/\?|\bhow\b/i.test(title) && title.split(/\s+/).length <= 6;
+  if (listing || COMMUNITY_RE.test(title) || /\b(message from the|letter from (?:the |myc|umjca)|reported by)\b/i.test(title)) return "community-updates";
+  if (!/[A-Za-z]{4}/.test(title) || title.length < 8) {
+    if (COMMUNITY_RE.test(opening)) return "community-updates";
+    if (ISRAEL_SUBJECT_RE.test(opening) && !TRIP_RE.test(opening)) return "israel-news";
   }
   return "feature-editorials";
 }
@@ -68,7 +88,7 @@ export type IssuePiece = { title: string; page: number; authors?: IssueAuthor[] 
 
 const ORG_BYLINE = /staff|committee|board|council|sisterhood|\bmyc\b|editorial|branches of bracha|fake editor|synagogue|organization|umjca|kanissa/i;
 
-function pieceAuthors(raw: string | undefined, slugsRaw?: string): IssueAuthor[] | undefined {
+export function articleAuthors(raw: string | undefined, slugsRaw?: string): IssueAuthor[] | undefined {
   const text = raw?.replace(/\s+/g, " ").trim();
   if (!text) return undefined;
   const parts = text
@@ -102,7 +122,7 @@ export function sectionsForIssue(
   for (const article of articles) {
     const slug = article.section && isSectionSlug(article.section) ? article.section : "community-updates";
     const list = groups.get(slug) ?? [];
-    const authors = pieceAuthors(article.authors, article.contributor_slugs);
+    const authors = articleAuthors(article.authors, article.contributor_slugs);
     list.push(authors ? { title: article.title, page: article.page_start, authors } : { title: article.title, page: article.page_start });
     groups.set(slug, list);
   }

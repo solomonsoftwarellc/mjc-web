@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { personQueryMatches, searchEntities } from "./megillah-sections";
+import { classifySection, personQueryMatches, searchEntities } from "./megillah-sections";
 import { contributorsFromCatalog } from "./megillah-contributors";
 
 const articles = [
@@ -50,5 +50,27 @@ assert.deepEqual(byMaiden.people.map((person) => person.name), ["Jane Etessami"]
 assert.equal(byMaiden.people.some((person) => person.name === "Janet Etessami"), false);
 const byMarried = searchEntities(maidenArticles, { q: "Jane Etessami", merges: maidenMerges, maidens: [{ slug: "etessami-jane", maidenName: "Jane Cohen" }] });
 assert.deepEqual(byMarried.people.map((person) => person.name), ["Jane Etessami"]);
+
+assert.equal(classifySection({ title: "World News Update: The War on Iran" }), "israel-news");
+assert.equal(classifySection({ title: "Names of Hostages" }), "israel-news");
+assert.equal(classifySection({ title: "MYC Israel Discovery Trip Photos", pageText: " " }), "photos");
+assert.equal(classifySection({ title: "Recap of the 2025 Israel Discovery Trip", pageText: "The group spent the week in Jerusalem and Tel Aviv. ".repeat(40) }), "community-updates");
+assert.equal(classifySection({ title: "Mashadi Youth Volunteer Trip to Israel", pageText: "We volunteered in the south. ".repeat(30) }), "community-updates");
+assert.equal(classifySection({ title: "A Mother's Letter from Israel" }), "feature-editorials");
+assert.equal(classifySection({ title: "Fake Letters to the Fake Editor" }), "humor");
+assert.equal(classifySection({ title: "The Party Problem: How to Remake Mashadi Weddings?" }), "feature-editorials");
+assert.equal(classifySection({ title: "Youth Committee Report" }), "community-updates");
+assert.equal(classifySection({ title: "MYC Winter Trip Photos" }), "photos");
+
+const ellaArticles = [
+  { title: "March For Israel in Washington D.C.", authors: "Ella Hakimian", issue: 104, date: "2024-04-01T04:00:00.000Z", page_start: 28, summary: "", topics: "", section: "israel-news" },
+];
+const ellaMerges = [{ canonical: "Ella Aziz", aliases: ["Ella Hakimian"] }];
+const ellaMaiden = [{ slug: "aziz-ella", maidenName: "Hakimian" }];
+const ellaByMaiden = searchEntities(ellaArticles, { q: "Ella Hakimian", merges: ellaMerges, maidens: ellaMaiden });
+assert.deepEqual(ellaByMaiden.people.map((person) => person.name), ["Ella Aziz"]);
+const ellaByMarried = searchEntities(ellaArticles, { q: "Ella Aziz", merges: ellaMerges, maidens: ellaMaiden });
+assert.deepEqual(ellaByMarried.people.map((person) => person.name), ["Ella Aziz"]);
+assert.equal(ellaByMarried.people.some((person) => person.name === "Ella Hakimian"), false);
 
 console.log("megillah-sections tests passed");

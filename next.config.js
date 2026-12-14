@@ -19,6 +19,11 @@ const config = {
         destination: "/megillah/sections",
         permanent: true,
       },
+      {
+        source: "/megillah/contributors/hakimian-ella",
+        destination: "/megillah/contributors/aziz-ella",
+        permanent: true,
+      },
     ];
   },
   async rewrites() {

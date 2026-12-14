@@ -4,7 +4,6 @@ import { useState } from "react";
 import { deleteObject, ref, uploadBytes } from "firebase/storage";
 import { storage } from "firebaseConfig";
 import { useMegillah } from "./MegillahProviders";
-import Initials from "./Initials";
 import { storageMediaUrl } from "~/lib/megillah-public";
 
 export function contributorPhotoPath(slug: string) {
@@ -26,7 +25,6 @@ export async function squareJpeg(file: File): Promise<Blob> {
 }
 
 export function Portrait({
-  name,
   photoPath,
   className = "h-16 w-16 text-xl",
 }: {
@@ -34,13 +32,11 @@ export function Portrait({
   photoPath?: string;
   className?: string;
 }) {
-  if (photoPath) {
-    return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img src={storageMediaUrl(photoPath)} alt="" className={`${className} rounded-full object-cover`} />
-    );
-  }
-  return <Initials name={name} className={`${className} rounded-full`} />;
+  if (!photoPath) return null;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={storageMediaUrl(photoPath)} alt="" className={`${className} rounded-full object-cover`} />
+  );
 }
 
 export default function ContributorEditor({

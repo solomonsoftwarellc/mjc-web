@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { maidenRecords } from "~/lib/megillah-data";
 import { loadLiveAuthorAliases, loadLiveCatalog, loadLiveTopics } from "~/lib/megillah-live";
-import { contributorsFromCatalog, neeLabel, withRecordedNames } from "~/lib/megillah-contributors";
+import { contributorsFromCatalog, neeLabel, withRecordedNames, yearsActiveLabel } from "~/lib/megillah-contributors";
 import { formatIssueDate, pageImageUrl } from "~/lib/megillah-public";
 import { firestoreGet } from "~/lib/firestore-rest";
 import SiteShell from "~/components/SiteShell";
@@ -30,7 +30,7 @@ export default async function ContributorPage({ params }: { params: Params }) {
   const displayName = typeof profile?.data.displayName === "string" && profile.data.displayName ? profile.data.displayName : person.name;
   const bio = typeof profile?.data.bio === "string" ? profile.data.bio : "";
   const photoPath = typeof profile?.data.photoPath === "string" ? profile.data.photoPath : "";
-  const years = person.firstYear && person.lastYear ? `${person.firstYear}–${person.lastYear}` : "Years not recorded";
+  const years = yearsActiveLabel(person.firstYear, person.lastYear);
   const topicBySlug = new Map(topics.map((topic) => [topic.slug, topic]));
   const counts = new Map<string, number>();
   for (const article of person.articles) {
