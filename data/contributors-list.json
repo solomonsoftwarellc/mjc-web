@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T20:22:09.052Z",
+  "generatedAt": "2026-12-14T20:40:18.228Z",
   "contributors": [
     {
       "name": "Daniel Agalar",
@@ -119,15 +119,6 @@
       "maidenName": ""
     },
     {
-      "name": "Kimberly Bass",
-      "slug": "bass-kimberly",
-      "count": 1,
-      "firstYear": 1999,
-      "lastYear": 1999,
-      "aliases": [],
-      "maidenName": ""
-    },
-    {
       "name": "Arun Bassalali",
       "slug": "bassalali-arun",
       "count": 2,
@@ -148,10 +139,12 @@
     {
       "name": "Rama Bassalali",
       "slug": "bassalali-rama",
-      "count": 1,
-      "firstYear": 2026,
+      "count": 2,
+      "firstYear": 1991,
       "lastYear": 2026,
-      "aliases": [],
+      "aliases": [
+        "Rama Bassali"
+      ],
       "maidenName": ""
     },
     {
@@ -177,9 +170,9 @@
     {
       "name": "Dana Bassali",
       "slug": "bassali-dana",
-      "count": 1,
+      "count": 2,
       "firstYear": 1998,
-      "lastYear": 1998,
+      "lastYear": 2001,
       "aliases": [
         "Dana Rafinia"
       ],
@@ -253,8 +246,8 @@
     {
       "name": "Besalel Ben",
       "slug": "ben-besalel",
-      "count": 1,
-      "firstYear": 2024,
+      "count": 2,
+      "firstYear": 1999,
       "lastYear": 2024,
       "aliases": [],
       "maidenName": ""
@@ -289,17 +282,17 @@
     {
       "name": "Robert Bichoupan",
       "slug": "bixupan-robert",
-      "count": 3,
+      "count": 7,
       "firstYear": 2003,
-      "lastYear": 2024,
+      "lastYear": 2025,
       "aliases": [],
       "maidenName": ""
     },
     {
       "name": "Yosef Bitton",
       "slug": "bitton-yosef",
-      "count": 7,
-      "firstYear": 2022,
+      "count": 9,
+      "firstYear": 2008,
       "lastYear": 2025,
       "aliases": [],
       "maidenName": ""
@@ -372,7 +365,7 @@
     {
       "name": "Vivian Cohen",
       "slug": "cohen-vivian",
-      "count": 2,
+      "count": 3,
       "firstYear": 2002,
       "lastYear": 2004,
       "aliases": [],
@@ -433,6 +426,15 @@
       "maidenName": ""
     },
     {
+      "name": "Steven Dilamani",
+      "slug": "dilamani-steven",
+      "count": 1,
+      "firstYear": 2004,
+      "lastYear": 2004,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
       "name": "Aiden Dilmanian",
       "slug": "dilmanian-aiden",
       "count": 1,
@@ -444,9 +446,9 @@
     {
       "name": "Behrouz Dilmanian",
       "slug": "dilmanian-behruz",
-      "count": 1,
+      "count": 2,
       "firstYear": 1998,
-      "lastYear": 1998,
+      "lastYear": 2009,
       "aliases": [],
       "maidenName": ""
     },
@@ -469,11 +471,20 @@
       "maidenName": ""
     },
     {
-      "name": "Hooman Dilmanian",
-      "slug": "dilmanian-human",
+      "name": "Hajir Dilmanian",
+      "slug": "dilmanian-hajir",
       "count": 1,
       "firstYear": 1992,
       "lastYear": 1992,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Hooman Dilmanian",
+      "slug": "dilmanian-human",
+      "count": 2,
+      "firstYear": 1992,
+      "lastYear": 1993,
       "aliases": [],
       "maidenName": ""
     },
@@ -496,11 +507,38 @@
       "maidenName": ""
     },
     {
+      "name": "Talia Dilmanian",
+      "slug": "dilmanian-talia",
+      "count": 1,
+      "firstYear": 2009,
+      "lastYear": 2009,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Yaghoub Dilmanian",
+      "slug": "dilmanian-yagub",
+      "count": 1,
+      "firstYear": 1988,
+      "lastYear": 1988,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "David Ebrani",
+      "slug": "ebrani-david",
+      "count": 1,
+      "firstYear": 2003,
+      "lastYear": 2003,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
       "name": "Honey Ebrani",
       "slug": "ebrani-honey",
-      "count": 2,
+      "count": 3,
       "firstYear": 1993,
-      "lastYear": 1995,
+      "lastYear": 2005,
       "aliases": [
         "Honey Ebrant"
       ],
@@ -509,21 +547,30 @@
     {
       "name": "Leon Ebrani",
       "slug": "ebrani-leon",
-      "count": 1,
+      "count": 2,
       "firstYear": 1994,
-      "lastYear": 1994,
+      "lastYear": 1996,
       "aliases": [],
       "maidenName": ""
     },
     {
       "name": "Nora Ebrani",
       "slug": "ebrani-nora",
-      "count": 7,
+      "count": 9,
       "firstYear": 1998,
       "lastYear": 2003,
       "aliases": [
         "Nora Ebrant"
       ],
+      "maidenName": ""
+    },
+    {
+      "name": "Ramin Ebrani",
+      "slug": "ebrani-ramin",
+      "count": 1,
+      "firstYear": 1991,
+      "lastYear": 1991,
+      "aliases": [],
       "maidenName": ""
     },
     {
@@ -572,11 +619,29 @@
       "maidenName": ""
     },
     {
+      "name": "Abdolrahim Etessami",
+      "slug": "etessami-abdolrahim",
+      "count": 1,
+      "firstYear": 1992,
+      "lastYear": 1992,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
       "name": "Adam Etessami",
       "slug": "etessami-adam",
       "count": 9,
       "firstYear": 2023,
       "lastYear": 2026,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Caroline Etessami",
+      "slug": "etessami-caroline",
+      "count": 1,
+      "firstYear": 1992,
+      "lastYear": 1992,
       "aliases": [],
       "maidenName": ""
     },
@@ -610,9 +675,9 @@
     {
       "name": "Janet Etessami",
       "slug": "etessami-janet",
-      "count": 5,
+      "count": 6,
       "firstYear": 1991,
-      "lastYear": 1996,
+      "lastYear": 1997,
       "aliases": [],
       "maidenName": ""
     },
@@ -628,17 +693,17 @@
     {
       "name": "Mehran Etessami",
       "slug": "etessami-mehran",
-      "count": 9,
+      "count": 12,
       "firstYear": 1992,
-      "lastYear": 2002,
+      "lastYear": 2009,
       "aliases": [],
       "maidenName": ""
     },
     {
       "name": "Miriam Etessami",
       "slug": "etessami-miriam",
-      "count": 1,
-      "firstYear": 1996,
+      "count": 2,
+      "firstYear": 1995,
       "lastYear": 1996,
       "aliases": [],
       "maidenName": ""
@@ -725,9 +790,18 @@
       "maidenName": ""
     },
     {
+      "name": "Odelia Hakimi",
+      "slug": "hakimi-odelia",
+      "count": 2,
+      "firstYear": 1999,
+      "lastYear": 1999,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
       "name": "Payam Hakimi",
       "slug": "hakimi-payam",
-      "count": 4,
+      "count": 5,
       "firstYear": 1997,
       "lastYear": 1999,
       "aliases": [],
@@ -748,6 +822,15 @@
       "count": 1,
       "firstYear": 1999,
       "lastYear": 1999,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Adam Hakimian",
+      "slug": "hakimian-adam",
+      "count": 1,
+      "firstYear": 1998,
+      "lastYear": 1998,
       "aliases": [],
       "maidenName": ""
     },
@@ -779,6 +862,15 @@
       "maidenName": ""
     },
     {
+      "name": "Debbie Hakimian",
+      "slug": "hakimian-debbie",
+      "count": 2,
+      "firstYear": 1996,
+      "lastYear": 1996,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
       "name": "Ella Hakimian",
       "slug": "hakimian-ella",
       "count": 1,
@@ -793,6 +885,15 @@
       "count": 7,
       "firstYear": 1994,
       "lastYear": 2002,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Halleh Hakimian",
+      "slug": "hakimian-halleh",
+      "count": 1,
+      "firstYear": 2008,
+      "lastYear": 2008,
       "aliases": [],
       "maidenName": ""
     },
@@ -835,9 +936,9 @@
     {
       "name": "Leah Hakimian",
       "slug": "hakimian-leah",
-      "count": 1,
-      "firstYear": 1999,
-      "lastYear": 1999,
+      "count": 3,
+      "firstYear": 1993,
+      "lastYear": 2009,
       "aliases": [],
       "maidenName": ""
     },
@@ -856,6 +957,15 @@
       "count": 1,
       "firstYear": 2025,
       "lastYear": 2025,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Mehran Hakimian",
+      "slug": "hakimian-mehran",
+      "count": 1,
+      "firstYear": 1997,
+      "lastYear": 1997,
       "aliases": [],
       "maidenName": ""
     },
@@ -887,6 +997,15 @@
       "maidenName": ""
     },
     {
+      "name": "Payam Hakimian",
+      "slug": "hakimian-payam",
+      "count": 1,
+      "firstYear": 1996,
+      "lastYear": 1996,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
       "name": "Pierce Hakimian",
       "slug": "hakimian-pierce",
       "count": 1,
@@ -903,17 +1022,6 @@
       "lastYear": 1995,
       "aliases": [],
       "maidenName": ""
-    },
-    {
-      "name": "Tiffany Hakimian",
-      "slug": "hakimian-tiffany",
-      "count": 1,
-      "firstYear": 1995,
-      "lastYear": 1995,
-      "aliases": [
-        "Tiffany Rahmanan"
-      ],
-      "maidenName": "Rahmanan"
     },
     {
       "name": "Yousef Hakimian",
@@ -945,8 +1053,8 @@
     {
       "name": "Elana Hazghia",
       "slug": "hazgia-elana",
-      "count": 1,
-      "firstYear": 2005,
+      "count": 2,
+      "firstYear": 2004,
       "lastYear": 2005,
       "aliases": [],
       "maidenName": ""
@@ -1105,6 +1213,15 @@
       "maidenName": ""
     },
     {
+      "name": "Bahram Kamali",
+      "slug": "kamali-bahram",
+      "count": 1,
+      "firstYear": 1995,
+      "lastYear": 1995,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
       "name": "Barham Kamali",
       "slug": "kamali-barham",
       "count": 1,
@@ -1116,7 +1233,7 @@
     {
       "name": "Linda Kamali",
       "slug": "kamali-linda",
-      "count": 1,
+      "count": 2,
       "firstYear": 2003,
       "lastYear": 2003,
       "aliases": [],
@@ -1143,7 +1260,7 @@
     {
       "name": "Mansour Karimzadeh",
       "slug": "karimzadeh-mansur",
-      "count": 3,
+      "count": 4,
       "firstYear": 2002,
       "lastYear": 2004,
       "aliases": [],
@@ -1155,6 +1272,15 @@
       "count": 4,
       "firstYear": 1994,
       "lastYear": 2004,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Mickey Karimzadeh",
+      "slug": "karimzadeh-mickey",
+      "count": 1,
+      "firstYear": 2002,
+      "lastYear": 2002,
       "aliases": [],
       "maidenName": ""
     },
@@ -1260,8 +1386,8 @@
     {
       "name": "David Kordvani",
       "slug": "kordvani-david",
-      "count": 2,
-      "firstYear": 2003,
+      "count": 3,
+      "firstYear": 1995,
       "lastYear": 2023,
       "aliases": [],
       "maidenName": ""
@@ -1269,7 +1395,7 @@
     {
       "name": "Karen Koren",
       "slug": "koren-karen",
-      "count": 1,
+      "count": 2,
       "firstYear": 2024,
       "lastYear": 2024,
       "aliases": [],
@@ -1307,7 +1433,7 @@
     {
       "name": "Nabila Levian",
       "slug": "levian-nabila",
-      "count": 2,
+      "count": 4,
       "firstYear": 2004,
       "lastYear": 2025,
       "aliases": [],
@@ -1381,9 +1507,9 @@
     {
       "name": "Tina Livian",
       "slug": "livian-tina",
-      "count": 1,
+      "count": 2,
       "firstYear": 1993,
-      "lastYear": 1993,
+      "lastYear": 1996,
       "aliases": [
         "Tina Namdar"
       ],
@@ -1527,7 +1653,7 @@
     {
       "name": "Yossi Namdar",
       "slug": "namdar-yossi",
-      "count": 3,
+      "count": 4,
       "firstYear": 2002,
       "lastYear": 2024,
       "aliases": [],
@@ -1554,7 +1680,7 @@
     {
       "name": "Edward Nassimi",
       "slug": "nassimi-edward",
-      "count": 10,
+      "count": 13,
       "firstYear": 1995,
       "lastYear": 2001,
       "aliases": [
@@ -1630,20 +1756,11 @@
       "maidenName": ""
     },
     {
-      "name": "Jack Rahmanan",
-      "slug": "rahmanan-jack",
-      "count": 1,
-      "firstYear": 1995,
-      "lastYear": 1995,
-      "aliases": [],
-      "maidenName": ""
-    },
-    {
       "name": "Shahrouz Rahmanan",
       "slug": "rahmanan-shahruz",
-      "count": 3,
-      "firstYear": 1992,
-      "lastYear": 1995,
+      "count": 5,
+      "firstYear": 1988,
+      "lastYear": 1999,
       "aliases": [
         "Shahrooz Rahmanan"
       ],
@@ -1706,11 +1823,20 @@
     {
       "name": "Natascha Shaer",
       "slug": "shaer-natasxa",
-      "count": 1,
-      "firstYear": 2005,
+      "count": 2,
+      "firstYear": 1995,
       "lastYear": 2005,
       "aliases": [],
       "maidenName": "Nassimi"
+    },
+    {
+      "name": "Parham Shaer",
+      "slug": "shaer-parham",
+      "count": 1,
+      "firstYear": 1997,
+      "lastYear": 1997,
+      "aliases": [],
+      "maidenName": ""
     },
     {
       "name": "Gideon Shirazi",
@@ -1787,7 +1913,7 @@
     {
       "name": "Laleh Zar",
       "slug": "zar-laleh",
-      "count": 5,
+      "count": 7,
       "firstYear": 2000,
       "lastYear": 2003,
       "aliases": [

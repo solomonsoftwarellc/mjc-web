@@ -9,8 +9,8 @@ export default function SectionList({ issue, sections }: { issue: number; sectio
   if (sections.length === 0) return null;
   const active = sections.find((section) => section.slug === open) ?? null;
   return (
-    <div className="mt-3">
-      <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:thin]" role="toolbar" aria-label={`Categories in issue ${issue}`}>
+    <div className="mt-3 min-w-0">
+      <div className="flex flex-wrap gap-2" role="toolbar" aria-label={`Categories in issue ${issue}`}>
         {sections.map((section) => {
           const selected = open === section.slug;
           return (
@@ -19,7 +19,7 @@ export default function SectionList({ issue, sections }: { issue: number; sectio
               type="button"
               aria-expanded={selected}
               onClick={() => setOpen(selected ? null : section.slug)}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 font-sans text-[13px] font-medium leading-none"
+              className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-sans text-[13px] font-medium leading-none"
               style={{
                 color: selected ? "#fffdf8" : section.color,
                 borderColor: section.color,
@@ -33,15 +33,30 @@ export default function SectionList({ issue, sections }: { issue: number; sectio
         })}
       </div>
       {active && (
-        <ul className="mt-2 max-h-64 space-y-1 overflow-auto rounded-md border border-[#e4dccb] bg-[#fffdf8]/80 p-3">
+        <ul className="mt-2 max-h-72 overflow-auto rounded-md border border-[#e4dccb] bg-[#fffdf8]/90">
           {active.pieces.map((piece) => (
-            <li key={`${piece.page}-${piece.title}`} className="font-sans text-sm leading-snug">
-              <Link href={`/megillah/${issue}?page=${piece.page}`} className="hover:text-brand" style={{ color: active.color }}>
+            <li key={`${piece.page}-${piece.title}`} className="border-b border-[#e7e0d2] px-3 py-2 font-sans text-sm leading-snug last:border-b-0">
+              <Link href={`/megillah/${issue}?page=${piece.page}`} className="hover:underline" style={{ color: active.color }}>
                 {piece.title}
               </Link>
-              <span className="text-muted-foreground">
-                {piece.author ? ` · ${piece.author}` : ""} · p. {piece.page}
-              </span>
+              {piece.authors && piece.authors.length > 0 && (
+                <span className="text-muted-foreground">
+                  {" · "}
+                  {piece.authors.map((author, index) => (
+                    <span key={`${author.name}-${index}`}>
+                      {index > 0 ? " & " : ""}
+                      {author.slug ? (
+                        <Link href={`/megillah/contributors/${author.slug}`} className="hover:text-brand hover:underline">
+                          {author.name}
+                        </Link>
+                      ) : (
+                        author.name
+                      )}
+                    </span>
+                  ))}
+                </span>
+              )}
+              <span className="text-muted-foreground"> · p. {piece.page}</span>
             </li>
           ))}
         </ul>

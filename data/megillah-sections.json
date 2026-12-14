@@ -2,9 +2,9 @@
   "sections": [
     {
       "slug": "feature-editorials",
-      "name": "Feature Articles & Editorials",
+      "name": "Feature Articles",
       "color": "#0d224f",
-      "description": "Essays, editorials, interviews, and reported features."
+      "description": "Essays, editorials, interviews, Torah, and personal stories."
     },
     {
       "slug": "community-updates",

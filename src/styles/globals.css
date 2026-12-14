@@ -171,6 +171,13 @@
   perspective: 2200px;
 }
 
+.reader-full:fullscreen,
+.reader-full:-webkit-full-screen {
+  width: 100vw;
+  height: 100vh;
+  background: #141414;
+}
+
 .megillah-leaf {
   transform-style: preserve-3d;
   animation: megillah-turn-next 0.55s ease-in-out forwards;

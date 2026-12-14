@@ -1,4 +1,4 @@
-import { loadTopics, maidenRecords } from "~/lib/megillah-data";
+import { maidenRecords } from "~/lib/megillah-data";
 import { loadLiveAuthorAliases, loadLiveCatalog } from "~/lib/megillah-live";
 import { firestoreQuery } from "~/lib/firestore-rest";
 import { searchEntities } from "~/lib/megillah-sections";
@@ -18,7 +18,7 @@ export async function GET(request: Request) {
     maidens: maidenRecords(
       profiles.map((profile) => ({ slug: profile.id, maidenName: typeof profile.data.maidenName === "string" ? profile.data.maidenName : "" })),
     ),
-    topics: loadTopics().map((topic) => ({ slug: topic.slug, name: topic.name })),
+    topics: [],
     limit: 12,
   });
   return Response.json(result, {

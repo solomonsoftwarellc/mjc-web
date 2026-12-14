@@ -17,10 +17,7 @@ export default async function SectionsPage() {
   const catalog = await loadLiveCatalog();
   return (
     <SiteShell archive>
-      <MegillahHeading title="Sections" lede="Five categories cover the magazine. Finer subjects still live under Topics." />
-      <p className="mt-4 font-sans text-sm">
-        <Link href="/megillah/topics" className="text-brand hover:underline">Browse finer topics</Link>
-      </p>
+      <MegillahHeading title="Sections" lede="Five categories cover the magazine: features, community news, Israel, photos, and humor." />
       <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {SECTIONS.map((section) => {
           const rows = catalog.filter((article) => (article.section || "community-updates") === section.slug);

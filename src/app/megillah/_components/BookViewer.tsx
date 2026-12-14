@@ -116,6 +116,9 @@ export default function BookViewer({
       const turning = dir === "next" ? current[current.length - 1] : current[0];
       if (!reduce && turning) setLeaf({ dir, page: turning });
       setPage(target);
+      setBar(true);
+      if (hideBar.current) window.clearTimeout(hideBar.current);
+      hideBar.current = window.setTimeout(() => setBar(false), 1500);
       window.setTimeout(() => setLeaf(null), reduce ? 0 : 560);
     },
     [leaf, page, pageCount, single],
@@ -180,7 +183,7 @@ export default function BookViewer({
 
   function scheduleHideBar() {
     if (hideBar.current) window.clearTimeout(hideBar.current);
-    hideBar.current = window.setTimeout(() => setBar(false), 700);
+    hideBar.current = window.setTimeout(() => setBar(false), 1500);
   }
 
   function toggleFull() {
@@ -211,7 +214,7 @@ export default function BookViewer({
     <div
       id="reader"
       ref={stageRef}
-      className={full ? "relative h-[100dvh] w-full overflow-hidden bg-[#0b1b33] text-white" : "mt-8"}
+      className={full ? "reader-full fixed inset-0 z-50 h-screen w-screen overflow-hidden bg-[#141414] text-white" : "mt-8"}
       onMouseMove={(event) => {
         if (!full || coarse) return;
         const rect = event.currentTarget.getBoundingClientRect();
@@ -221,7 +224,7 @@ export default function BookViewer({
       <div
         ref={scrollerRef}
         data-stage
-        className={`megillah-stage relative mx-auto w-full ${full ? "absolute inset-0 overflow-auto bg-[#f4efe4]" : "flex items-center justify-center"}`}
+        className={`megillah-stage mx-auto w-full ${full ? "absolute inset-0 overflow-auto bg-[#141414]" : "relative flex items-center justify-center"}`}
         style={full && zoom > 100 ? { touchAction: "pan-x pan-y" } : undefined}
         onTouchStart={(event) => {
           const t = event.changedTouches[0];
@@ -249,21 +252,21 @@ export default function BookViewer({
       >
         {shown.length === 1 && (
           full ? (
-            <ZoomFrame percent={zoom} stage={stageSize}>
-              <PageFrame issue={issue} page={shown[0] ?? 1} full className="flex h-full max-h-full w-full items-center justify-center" />
-            </ZoomFrame>
+            <FitStage zoom={zoom} viewport={stageSize} pages={1}>
+              <PageFrame issue={issue} page={shown[0] ?? 1} full className="flex h-full w-full items-center justify-center" />
+            </FitStage>
           ) : (
             <PageFrame issue={issue} page={shown[0] ?? 1} className="max-w-xl" />
           )
         )}
         {shown.length === 2 && (
           full ? (
-            <ZoomFrame percent={zoom} stage={stageSize}>
-              <div className="flex h-full max-h-full w-full items-center justify-center">
-                <PageFrame issue={issue} page={shown[0] ?? 1} full spread className="h-full max-w-[50%]" />
-                <PageFrame issue={issue} page={shown[1] ?? 2} full spread spine className="h-full max-w-[50%]" />
+            <FitStage zoom={zoom} viewport={stageSize} pages={2}>
+              <div className="flex h-full w-full items-center justify-center">
+                <PageFrame issue={issue} page={shown[0] ?? 1} full spread className="h-full w-1/2" />
+                <PageFrame issue={issue} page={shown[1] ?? 2} full spread spine className="h-full w-1/2" />
               </div>
-            </ZoomFrame>
+            </FitStage>
           ) : (
             <div className="flex w-full max-w-5xl items-center justify-center">
               <PageFrame issue={issue} page={shown[0] ?? 1} spread className="w-1/2" />
@@ -287,11 +290,16 @@ export default function BookViewer({
           </div>
         )}
       </div>
+      {full && (
+        <div className="pointer-events-none fixed inset-x-0 bottom-0 z-50 h-[120px]" onMouseEnter={showBar} onMouseLeave={scheduleHideBar}>
+          <div className="pointer-events-auto absolute inset-x-0 bottom-0 h-full" />
+        </div>
+      )}
       <div
         className={
           full
-            ? `absolute inset-x-0 bottom-0 z-30 flex flex-nowrap items-center justify-center gap-1 overflow-x-auto bg-[#0b1b33]/80 px-2 py-2 font-sans text-sm text-white shadow-[0_-8px_24px_rgba(0,0,0,0.25)] backdrop-blur transition duration-200 ${
-                bar ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-full opacity-0"
+            ? `pointer-events-none fixed inset-x-0 bottom-0 z-50 flex flex-nowrap items-center justify-center gap-1 bg-black/55 px-2 py-2 font-sans text-sm text-white backdrop-blur transition-opacity duration-200 ${
+                bar ? "pointer-events-auto opacity-100" : "opacity-0"
               }`
             : "mx-auto mt-4 flex max-w-3xl flex-wrap items-center justify-center gap-2 font-sans text-sm"
         }
@@ -359,22 +367,31 @@ export default function BookViewer({
   );
 }
 
-function ZoomFrame({
-  percent,
-  stage,
+function FitStage({
+  zoom,
+  viewport,
+  pages,
   children,
 }: {
-  percent: number;
-  stage: { w: number; h: number };
+  zoom: number;
+  viewport: { w: number; h: number };
+  pages: number;
   children: ReactNode;
 }) {
-  const width = Math.max(1, Math.round((stage.w * percent) / 100));
-  const height = Math.max(1, Math.round((stage.h * percent) / 100));
+  const margin = 28;
+  const availW = Math.max(1, viewport.w - margin * 2);
+  const availH = Math.max(1, viewport.h - margin * 2);
+  const aspect = 0.78 * pages;
+  let fitH = availH;
+  let fitW = fitH * aspect;
+  if (fitW > availW) {
+    fitW = availW;
+    fitH = fitW / aspect;
+  }
+  const width = Math.max(1, Math.round((fitW * zoom) / 100));
+  const height = Math.max(1, Math.round((fitH * zoom) / 100));
   return (
-    <div
-      className="flex items-center justify-center"
-      style={{ width: Math.max(stage.w, width), height: Math.max(stage.h, height) }}
-    >
+    <div className="flex min-h-full min-w-full items-center justify-center">
       <div className="flex shrink-0 items-center justify-center" style={{ width, height }}>
         {children}
       </div>
@@ -419,8 +436,8 @@ function PageFrame({
           <img
             src={pageImageUrl(issue, page)}
             alt={`Issue ${issue}, page ${page}`}
-            className={`relative mx-auto block h-auto w-auto object-contain ${
-              full ? "max-h-full max-w-full" : spread ? "max-h-[78vh] w-full" : "max-h-[78vh] max-w-full"
+            className={`relative mx-auto block object-contain ${
+              full ? "h-full w-full" : spread ? "h-auto max-h-[78vh] w-full" : "h-auto max-h-[78vh] max-w-full"
             }`}
             draggable={false}
             onLoad={() => setLoaded(true)}

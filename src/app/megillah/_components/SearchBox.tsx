@@ -118,14 +118,13 @@ export default function SearchBox({ initialQuery = "", className = "" }: { initi
             })}
           </ResultBlock>
         )}
-        {result && result.topics.length > 0 && (
-          <ResultBlock title="Sections and topics">
-            {result.topics.map((topic) => (
-              <li key={`${topic.kind}-${topic.slug}`}>
-                <Link href={topic.kind === "section" ? `/megillah/sections/${topic.slug}` : `/megillah/topics/${topic.slug}`} className="font-serif text-lg hover:text-brand">
+        {result && result.topics.some((topic) => topic.kind === "section") && (
+          <ResultBlock title="Sections">
+            {result.topics.filter((topic) => topic.kind === "section").map((topic) => (
+              <li key={topic.slug}>
+                <Link href={`/megillah/sections/${topic.slug}`} className="font-serif text-lg hover:text-brand">
                   {topic.name}
                 </Link>
-                <p className="font-sans text-xs uppercase tracking-wide text-muted-foreground">{topic.kind}</p>
               </li>
             ))}
           </ResultBlock>

@@ -29,8 +29,8 @@ const issue = searchEntities(articles, { q: "Issue 104", merges });
 assert.equal(issue.issues[0]?.issue, 104);
 assert.equal(issue.people.length, 0);
 
-const topic = searchEntities(articles, { q: "Torah", merges, topics: [{ slug: "torah-holidays", name: "Torah & Holidays" }] });
-assert.ok(topic.topics.some((item) => item.name === "Torah & Holidays" && item.kind === "topic"));
+const topic = searchEntities(articles, { q: "Feature", merges });
+assert.ok(topic.topics.some((item) => item.name === "Feature Articles" && item.kind === "section"));
 
 const humor = searchEntities(articles, { q: "Humor", merges });
 assert.ok(humor.topics.some((item) => item.name === "Humor" && item.kind === "section"));

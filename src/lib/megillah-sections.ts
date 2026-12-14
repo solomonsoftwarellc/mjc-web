@@ -1,5 +1,5 @@
-import { canonicalName, contributorsFromCatalog, lastName, withRecordedNames, type AuthorMerge, type Contributor } from "./megillah-contributors";
-import { fold } from "./megillah-text";
+import { canonicalName, contributorSlug, contributorsFromCatalog, lastName, withRecordedNames, type AuthorMerge, type Contributor } from "./megillah-contributors";
+import { clipByline, fold, isCleanByline } from "./megillah-text";
 import { formatIssueDate } from "./megillah-public";
 
 export type SectionDef = {
@@ -11,7 +11,7 @@ export type SectionDef = {
 
 /** The five categories. Colors stay the same on every issue. */
 export const SECTIONS: SectionDef[] = [
-  { slug: "feature-editorials", name: "Feature Articles & Editorials", color: "#0d224f", description: "Essays, editorials, interviews, and reported features." },
+  { slug: "feature-editorials", name: "Feature Articles", color: "#0d224f", description: "Essays, editorials, interviews, Torah, and personal stories." },
   { slug: "community-updates", name: "Community Updates", color: "#7a3048", description: "Reports, announcements, simchas, and community news." },
   { slug: "israel-news", name: "Israel News", color: "#0072b0", description: "News and reporting about Israel." },
   { slug: "photos", name: "Photos", color: "#1f6b4a", description: "Photo spreads and pictured events." },
@@ -63,7 +63,30 @@ export function classifySection(article: Classifiable & { pageText?: string }): 
   return "feature-editorials";
 }
 
-export type IssuePiece = { title: string; page: number; author?: string };
+export type IssueAuthor = { name: string; slug?: string };
+export type IssuePiece = { title: string; page: number; authors?: IssueAuthor[] };
+
+const ORG_BYLINE = /staff|committee|board|council|sisterhood|\bmyc\b|editorial|branches of bracha|fake editor|synagogue|organization|umjca|kanissa/i;
+
+function pieceAuthors(raw: string | undefined, slugsRaw?: string): IssueAuthor[] | undefined {
+  const text = raw?.replace(/\s+/g, " ").trim();
+  if (!text) return undefined;
+  const parts = text
+    .split(/\s*(?:;|&|\band\b)\s*/i)
+    .map((name) => name.replace(/^(?:submitted|co-authored|written|translation)\s+by\s+/i, "").trim())
+    .filter((name) => name && name !== "-" && name !== "—");
+  if (parts.length === 0) return undefined;
+  const slugs = (slugsRaw ?? "").split(";").filter(Boolean);
+  let slugAt = 0;
+  return parts.map((name) => {
+    if (ORG_BYLINE.test(name)) return { name };
+    const person = clipByline(name.replace(/^(?:rabbi|dr|mr|mrs|ms)\.?\s+/i, "")) ?? clipByline(name);
+    if (!person || !isCleanByline(person)) return { name };
+    const slug = slugs[slugAt] ?? contributorSlug(canonicalName(person));
+    slugAt += 1;
+    return { name, slug };
+  });
+}
 export type IssueSectionGroup = {
   slug: string;
   name: string;
@@ -73,14 +96,14 @@ export type IssueSectionGroup = {
 };
 
 export function sectionsForIssue(
-  articles: { title: string; page_start: number; section?: string; authors?: string }[],
+  articles: { title: string; page_start: number; section?: string; authors?: string; contributor_slugs?: string }[],
 ): IssueSectionGroup[] {
   const groups = new Map<string, IssuePiece[]>();
   for (const article of articles) {
     const slug = article.section && isSectionSlug(article.section) ? article.section : "community-updates";
     const list = groups.get(slug) ?? [];
-    const author = article.authors?.trim();
-    list.push(author ? { title: article.title, page: article.page_start, author } : { title: article.title, page: article.page_start });
+    const authors = pieceAuthors(article.authors, article.contributor_slugs);
+    list.push(authors ? { title: article.title, page: article.page_start, authors } : { title: article.title, page: article.page_start });
     groups.set(slug, list);
   }
   return SECTIONS.flatMap((section) => {

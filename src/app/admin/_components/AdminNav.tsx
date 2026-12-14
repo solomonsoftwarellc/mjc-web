@@ -3,7 +3,6 @@ import Link from "next/link";
 const LINKS: [string, string][] = [
   ["/admin", "Issues"],
   ["/admin/articles", "Articles"],
-  ["/admin/topics", "Topics"],
   ["/admin/contributors", "Contributors"],
   ["/admin/comments", "Comments"],
 ];
