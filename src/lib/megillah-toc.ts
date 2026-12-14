@@ -37,8 +37,13 @@ export function highlightEntries(
 
 function keepHighlight(title: string) {
   const cleaned = title.replace(/\s+/g, " ").trim();
-  if (SKIP.test(cleaned) || /mazal tov|sponsored anonymously|private capital/i.test(cleaned)) return false;
+  if (SKIP.test(cleaned) || /mazal tov|sponsored anonymously|private capital|private office|\bdj\b|cowork|salon/i.test(cleaned)) {
+    return false;
+  }
   if (/^(?:[IVX]{1,4}|\d+)\.\s/.test(cleaned)) return false;
+  const letters = cleaned.replace(/[^A-Za-z]/g, "");
+  const capitals = cleaned.replace(/[^A-Z]/g, "").length;
+  if (letters.length >= 4 && capitals / letters.length > 0.7 && cleaned.split(/\s+/).length <= 6) return false;
   return isReadableTitle(cleaned) && !isFragmentTitle(cleaned);
 }
 
