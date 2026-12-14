@@ -12,6 +12,8 @@ type Hit = {
   snippet: string;
   tags: string[];
   matchedName?: string;
+  role?: "byline" | "mention";
+  topics?: string[];
 };
 
 type Group = {
@@ -222,8 +224,17 @@ export default function SearchBox({ className = "" }: { className?: string }) {
                           {item.title}
                           <span className="eyebrow ml-2 text-muted-foreground">p. {item.page}</span>
                         </p>
-                        {item.authors.length > 0 && (
-                          <p className="font-sans text-xs text-muted-foreground">{item.authors.join(", ")}</p>
+                        <p className="font-sans text-xs uppercase tracking-wide text-brand">
+                          {item.role === "byline" ? `By ${item.authors.join(", ") || "the author"}` : "Mentioned"}
+                        </p>
+                        {item.topics && item.topics.length > 0 && (
+                          <p className="mt-1 flex flex-wrap gap-1">
+                            {item.topics.map((topic) => (
+                              <Link key={topic} href={`/megillah/topics/${topic}`} className="rounded-full bg-secondary px-2 py-0.5 font-sans text-[11px] uppercase tracking-wide text-foreground">
+                                {topic.replace(/-/g, " ")}
+                              </Link>
+                            ))}
+                          </p>
                         )}
                         <p className="mt-1 font-sans text-sm leading-relaxed text-muted-foreground">{item.snippet}</p>
                       </Link>

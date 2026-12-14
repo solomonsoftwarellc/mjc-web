@@ -7,6 +7,7 @@ import type { Megillah } from "types";
 import { Button } from "~/components/ui/button";
 import MegillahForm from "./MegillahForm";
 import Thumbnail from "./Thumbnail";
+import AdminNav from "./AdminNav";
 import { deleteDoc, doc, setDoc, updateDoc } from "firebase/firestore";
 import { deleteObject, ref, uploadBytes } from "firebase/storage";
 import { auth, db, storage } from "firebaseConfig";
@@ -131,6 +132,7 @@ export default function AdminDashboard({
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+      <AdminNav current="/admin" />
       <header className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-6">
         <div>
           <p className="eyebrow text-muted-foreground">mashadi.io admin</p>

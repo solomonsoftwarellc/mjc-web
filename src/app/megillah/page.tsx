@@ -23,7 +23,7 @@ export default async function MegillahPage() {
   const teaser = throwback.items[0];
 
   return (
-    <SiteShell>
+    <SiteShell archive>
       <MegillahHeading
         title="Megillah"
         lede="The magazine of our community, in photographs and words."

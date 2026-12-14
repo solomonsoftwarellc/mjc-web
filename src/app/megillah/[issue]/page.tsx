@@ -108,7 +108,7 @@ export default async function IssuePage({
         : null;
 
   return (
-    <SiteShell>
+    <SiteShell archive>
       <IssueExperience
         issue={megillah.issue}
         dateLabel={formatIssueDate(release)}

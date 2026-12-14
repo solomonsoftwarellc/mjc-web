@@ -1,4 +1,5 @@
 import { loadBundledBlurbs, loadSearchBundle } from "~/lib/megillah-data";
+import { loadLiveCatalog } from "~/lib/megillah-live";
 import { applyArticleEdit, searchArticles, type ArticleEdit } from "~/lib/megillah-text";
 import { formatIssueDate } from "~/lib/megillah-public";
 import { firestoreQuery } from "~/lib/firestore-rest";
@@ -94,6 +95,10 @@ export async function GET(request: Request) {
     }
     const blurbDate = blurbs.find((item) => item.issue === group.issue)?.date;
     if (blurbDate) group.dateLabel = blurbDate;
+  }
+  const topicsById = new Map((await loadLiveCatalog()).map((row) => [row.article_id, row.topics.split(";").filter(Boolean)]));
+  for (const group of result.groups) {
+    for (const item of group.items) item.topics = topicsById.get(item.articleId) ?? [];
   }
   return Response.json(
     { ...result, popular: bundle.popular },

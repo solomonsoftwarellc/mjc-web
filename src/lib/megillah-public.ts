@@ -30,6 +30,8 @@ export type Mention = {
   keys?: string[];
 };
 
+export type BlockKind = "article" | "toc" | "ad" | "sponsor" | "listing" | "masthead";
+
 export type Article = {
   id: string;
   issue: number;
@@ -42,6 +44,8 @@ export type Article = {
   /** A date mentioned in the article, YYYY-MM-DD, when it differs from the issue month. */
   eventDate: string | null;
   tags: string[];
+  /** What this record is, so search can skip contents pages, ads, and lists. */
+  block?: BlockKind;
   text: string;
   mentions: Mention[];
   /** Readable table-of-contents heading for this page, when the OCR title is not usable. */

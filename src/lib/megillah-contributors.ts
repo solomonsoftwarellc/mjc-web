@@ -1,0 +1,124 @@
+import { issueYear } from "./megillah-public";
+import { fold, isCleanByline, looseKey, slugify } from "./megillah-text";
+
+export type ContributorArticle = {
+  title: string;
+  issue: number;
+  issueDate: string | null;
+  page: number;
+  snippet: string;
+};
+
+export type Contributor = {
+  slug: string;
+  name: string;
+  /** Other spellings folded into this profile. */
+  aliases: string[];
+  count: number;
+  firstYear: number | null;
+  lastYear: number | null;
+  articles: ContributorArticle[];
+};
+
+export type BylineRow = ContributorArticle & { author: string };
+
+/**
+ * One profile per person. Spelling variants merge only when the first name
+ * and the surname both match. Different first names stay separate, even
+ * when the surname is the same.
+ */
+export function contributorsFromCatalog(
+  articles: { authors: string; title: string; issue: number; date: string | null; page_start: number; summary: string }[],
+): Contributor[] {
+  const rows: BylineRow[] = [];
+  for (const article of articles) {
+    if (!article.authors || !isCleanByline(article.authors)) continue;
+    rows.push({
+      author: article.authors,
+      title: article.title,
+      issue: article.issue,
+      issueDate: article.date,
+      page: article.page_start,
+      snippet: article.summary,
+    });
+  }
+  return groupBylines(rows);
+}
+
+export function groupBylines(rows: BylineRow[]): Contributor[] {
+  const groups = new Map<string, BylineRow[]>();
+  for (const row of rows) {
+    if (!isCleanByline(row.author)) continue;
+    const key = personKey(row.author);
+    if (!key) continue;
+    const list = groups.get(key) ?? [];
+    list.push(row);
+    groups.set(key, list);
+  }
+
+  const usedSlugs = new Set<string>();
+  const people = [...groups.values()].map((list) => {
+    const counts = new Map<string, number>();
+    for (const row of list) counts.set(row.author, (counts.get(row.author) ?? 0) + 1);
+    const name = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0] ?? list[0]!.author;
+    const aliases = [...counts.keys()].filter((alias) => alias !== name).sort();
+    const articles = dedupeArticles(list).sort((a, b) => b.issue - a.issue || b.page - a.page);
+    const years = articles.map((article) => issueYear(article.issueDate)).filter((year): year is number => year != null);
+    let slug = contributorSlug(name);
+    if (usedSlugs.has(slug)) slug = `${slug}-${looseKey(name).slice(0, 6)}`;
+    usedSlugs.add(slug);
+    return {
+      slug,
+      name,
+      aliases,
+      count: articles.length,
+      firstYear: years.length ? Math.min(...years) : null,
+      lastYear: years.length ? Math.max(...years) : null,
+      articles,
+    };
+  });
+
+  return people.sort((a, b) => lastName(a.name).localeCompare(lastName(b.name)) || a.name.localeCompare(b.name));
+}
+
+export function contributorSlug(name: string) {
+  const parts = name.split(/\s+/);
+  const last = parts[parts.length - 1] ?? name;
+  const first = parts[0] ?? "";
+  return slugify(`${last} ${first}`);
+}
+
+export function lastName(name: string) {
+  const parts = name.split(/\s+/);
+  return parts[parts.length - 1] ?? name;
+}
+
+export function personKey(name: string): string | null {
+  const parts = name.split(/\s+/).filter(Boolean);
+  if (parts.length < 2) return null;
+  const first = parts[0] ?? "";
+  const firstLoose = looseKey(first);
+  // A long consonant skeleton catches Adam/Adem-style OCR. Short skeletons collide (Mina/Minoo).
+  const firstKey = firstLoose.length >= 4 ? firstLoose : fold(first);
+  const last = looseKey(parts[parts.length - 1] ?? "");
+  if (firstKey.length < 3 || last.length < 3) return null;
+  return `${firstKey}|${last}`;
+}
+
+function dedupeArticles(rows: BylineRow[]): ContributorArticle[] {
+  const seen = new Set<string>();
+  const articles: ContributorArticle[] = [];
+  for (const row of rows) {
+    const key = `${row.issue}|${row.page}|${fold(row.title)}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    articles.push({
+      title: row.title,
+      issue: row.issue,
+      issueDate: row.issueDate,
+      page: row.page,
+      snippet: row.snippet,
+    });
+  }
+  return articles;
+}

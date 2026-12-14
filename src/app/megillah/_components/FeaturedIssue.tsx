@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ArchiveIssue } from "~/lib/megillah-archive";
 import LikeButton from "./LikeButton";
+import HighlightList from "./HighlightList";
 import { IssueCover } from "./MegillahItem/MegillahItem";
 
 const FALLBACK = "No highlight for this issue.";
@@ -8,7 +9,7 @@ const FALLBACK = "No highlight for this issue.";
 export default function FeaturedIssue({ issue }: { issue: ArchiveIssue }) {
   const highlight = issue.blurb?.trim() ? issue.blurb.trim() : null;
   return (
-    <article className="mt-8 border border-border bg-card p-5 shadow-sm sm:p-8">
+    <article className="megillah-card mt-8 p-5 sm:p-8">
       <p className="eyebrow text-brand">Latest issue</p>
       <div className="mt-5 flex flex-col items-start gap-6 sm:flex-row">
         <IssueCover
@@ -19,8 +20,8 @@ export default function FeaturedIssue({ issue }: { issue: ArchiveIssue }) {
         />
         <div className="min-w-0 flex-1">
           <p
-            className={`font-sans text-base leading-relaxed sm:text-lg ${
-              highlight ? "text-foreground/90" : "text-muted-foreground"
+            className={`font-serif text-base leading-relaxed sm:text-lg ${
+              highlight ? "italic text-foreground/90" : "text-muted-foreground"
             }`}
           >
             {highlight ?? FALLBACK}
@@ -36,6 +37,7 @@ export default function FeaturedIssue({ issue }: { issue: ArchiveIssue }) {
           </div>
         </div>
       </div>
+      <HighlightList issue={issue.issue} entries={issue.highlights} />
     </article>
   );
 }

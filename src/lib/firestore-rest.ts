@@ -197,3 +197,24 @@ export async function firestoreQuery(options: {
       data: decodeFields(row.document!.fields),
     }));
 }
+
+/** Up to 500 writes. Used to seed the article catalog. */
+export async function firestoreCommit(
+  writes: { collectionId: string; id: string; data: Record<string, unknown> }[],
+  idToken?: string,
+) {
+  const url = withKey(`${BASE}:commit`, idToken);
+  const response = await fetch(url, {
+    method: "POST",
+    headers: authHeaders(idToken),
+    body: JSON.stringify({
+      writes: writes.map((write) => ({
+        update: {
+          name: `projects/${PROJECT}/databases/(default)/documents/${write.collectionId}/${write.id}`,
+          fields: encodeFields(write.data).fields,
+        },
+      })),
+    }),
+  });
+  return parse(response);
+}

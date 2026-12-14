@@ -7,6 +7,8 @@ const LINKS = [
   { href: "/megillah", label: "Home" },
   { href: "/megillah/today", label: "Today in Megillah" },
   { href: "/megillah/issues", label: "All issues" },
+  { href: "/megillah/topics", label: "Topics" },
+  { href: "/megillah/contributors", label: "Contributors" },
 ];
 
 export default function MegillahNav() {
@@ -14,7 +16,10 @@ export default function MegillahNav() {
   return (
     <nav aria-label="Megillah sections" className="mt-5 flex flex-wrap gap-2">
       {LINKS.map((link) => {
-        const active = link.href === "/megillah" ? path === "/megillah" : path === link.href;
+        const active =
+          link.href === "/megillah"
+            ? path === "/megillah"
+            : path === link.href || path.startsWith(`${link.href}/`);
         return (
           <Link
             key={link.href}
@@ -42,7 +47,8 @@ export function MegillahHeading({
   return (
     <header className="pt-2 sm:pt-4">
       <p className="eyebrow text-muted-foreground">Mashadi Youth Committee</p>
-      <h1 className="mt-3 font-serif text-4xl sm:text-5xl">{title}</h1>
+      <h1 className="mt-3 font-serif text-4xl tracking-tight sm:text-5xl">{title}</h1>
+      <div className="mt-4 h-px w-16 bg-brand" aria-hidden="true" />
       {lede && <p className="mt-3 max-w-2xl text-lg leading-relaxed text-muted-foreground">{lede}</p>}
       <MegillahNav />
     </header>

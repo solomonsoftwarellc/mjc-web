@@ -170,5 +170,30 @@ service cloud.firestore {
         && request.resource.data.blurb.size() <= 500;
       allow delete: if isAdmin();
     }
+
+    match /megillahArticles/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && request.resource.data.issue is int
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() < 300
+        && request.resource.data.summary is string
+        && request.resource.data.summary.size() <= 500
+        && request.resource.data.topics is list
+        && request.resource.data.topics.size() <= 3
+        && request.resource.data.editedBy is string
+        && request.resource.data.editedAt is string;
+      allow delete: if isAdmin();
+    }
+
+    match /megillahTopics/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() < 80;
+      allow delete: if isAdmin();
+    }
   }
 }

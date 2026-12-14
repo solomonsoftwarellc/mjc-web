@@ -2,6 +2,9 @@ import { existsSync, readdirSync, readFileSync, statSync } from "fs";
 import path from "path";
 import type { Article, BlurbRecord, EntityKind, IssueIndex, PersonRecord } from "./megillah-public";
 import { collectPeople, popularPeople, type SearchPerson } from "./megillah-text";
+import type { Highlight } from "./megillah-toc";
+import type { CatalogArticle, TopicDef } from "./megillah-catalog";
+import type { Contributor } from "./megillah-contributors";
 
 const INDEX_DIR = path.join(process.cwd(), "data", "megillah-index");
 const BLURB_FILE = path.join(process.cwd(), "data", "megillah-blurbs.json");
@@ -82,6 +85,25 @@ export function loadSearchArticles(): Article[] {
   return loadSearchBundle().articles;
 }
 
+const HIGHLIGHT_FILE = path.join(process.cwd(), "data", "megillah-highlights.json");
+let highlightCache: { mtime: number; value: Map<number, Highlight[]> } | null = null;
+
+export function loadHighlights(): Map<number, Highlight[]> {
+  if (!existsSync(HIGHLIGHT_FILE)) return new Map();
+  const mtime = statSync(HIGHLIGHT_FILE).mtimeMs;
+  if (highlightCache && highlightCache.mtime === mtime) return highlightCache.value;
+  const parsed = JSON.parse(readFileSync(HIGHLIGHT_FILE, "utf8")) as {
+    issues?: Record<string, Highlight[]>;
+  };
+  const value = new Map<number, Highlight[]>();
+  for (const [issue, entries] of Object.entries(parsed.issues ?? {})) {
+    const number = Number(issue);
+    if (Number.isInteger(number) && entries.length > 0) value.set(number, entries);
+  }
+  highlightCache = { mtime, value };
+  return value;
+}
+
 export function loadPeople(): PersonRecord[] {
   if (existsSync(PEOPLE_FILE)) {
     try {
@@ -130,4 +152,30 @@ export function blurbFor(
   const record = loadBundledBlurbs().find((item) => item.issue === issue);
   const text = record?.blurb?.trim();
   return text ? text : null;
+}
+
+export function loadTopics(): TopicDef[] {
+  const file = path.join(process.cwd(), "data", "megillah-topics.json");
+  if (!existsSync(file)) return [];
+  const parsed = JSON.parse(readFileSync(file, "utf8")) as TopicDef[];
+  return Array.isArray(parsed) ? parsed : [];
+}
+
+export function loadCatalog(): CatalogArticle[] {
+  const file = path.join(process.cwd(), "data", "megillah-articles.json");
+  if (!existsSync(file)) return [];
+  const parsed = JSON.parse(readFileSync(file, "utf8")) as { articles?: CatalogArticle[] };
+  return parsed.articles ?? [];
+}
+
+export function loadContributors(): Contributor[] {
+  const file = path.join(process.cwd(), "data", "megillah-contributors.json");
+  if (!existsSync(file)) return [];
+  const parsed = JSON.parse(readFileSync(file, "utf8")) as { contributors?: Contributor[] };
+  return parsed.contributors ?? [];
+}
+
+export function topicsForArticle(articleId: string, catalog = loadCatalog()): string[] {
+  const row = catalog.find((item) => item.article_id === articleId);
+  return row ? row.topics.split(";").filter(Boolean) : [];
 }

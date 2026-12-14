@@ -40,6 +40,12 @@ Short blurbs live in `data/megillah-blurbs.json` as `{ issue, date, blurb, sourc
 - To refresh from the working blurb file on this machine: `npm run blurbs:sync`
 - Admins can edit a blurb on the issue page. That writes `megillahBlurbs/{issue}` in Firestore and overrides the file. **Use archive blurb** deletes the override.
 
+## Article catalog
+
+Classified articles live in `data/megillah-articles.csv` and `data/megillah-articles.json`. Those files are the seed and the backup export. The live catalog is the Firestore collection `megillahArticles`, edited at `/admin/articles`. Topics are edited at `/admin/topics` (`megillahTopics`). Public topic pages, contributor profiles, search chips, and issue contents read that live catalog, cached for a minute and refreshed when an admin saves.
+
+Rebuild the seed from the OCR index with `npx tsx scripts/build-catalog.ts`, then load it with `npx tsx scripts/seed-catalog.ts`. Before launch, deploy `firestore.rules` (`megillahArticles` and `megillahTopics`: public read, admin write). No extra composite index is required; the site reads each collection and filters in memory.
+
 ## Search, articles, and throwbacks
 
 Search matches names in a forgiving way: case, punctuation, and common transliteration spellings (`Hakimi` / `Hakimy`, `Dilamani` / `Dilmanian`) still find each other, and the records stay separate. Results are grouped by issue, with the page, a snippet, and a link that opens the reader on that page. Filters cover subject, decade, year, and author. Name suggestions come from the people index.

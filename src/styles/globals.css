@@ -134,6 +134,18 @@
   }
 }
 
+.megillah-paper {
+  background-color: #f3eee4;
+  background-image: radial-gradient(rgba(13, 34, 79, 0.045) 0.7px, transparent 0.7px);
+  background-size: 6px 6px;
+}
+
+.megillah-card {
+  border: 1px solid #d7deea;
+  background: #fffdf8;
+  box-shadow: 0 16px 36px -24px rgba(13, 34, 79, 0.55);
+}
+
 .megillah-stage {
   perspective: 2200px;
 }

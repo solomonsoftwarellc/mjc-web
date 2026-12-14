@@ -1,5 +1,6 @@
 import {
   type Article,
+  type BlockKind,
   type EntityKind,
   type Mention,
   type PersonRecord,
@@ -347,6 +348,65 @@ export function isGenericTitle(title: string) {
   return /board report$/i.test(cleaned) || /committee report$/i.test(cleaned) || /^sponsored\b/i.test(cleaned);
 }
 
+/** Contents pages, ads, donor lists, simcha lists, and mastheads are not articles. */
+export function classifyBlock(title: string, text: string): BlockKind {
+  const cleaned = title.trim();
+  const head = text.slice(0, 700);
+  const leaders = (text.match(/(?:[.\u2026\u00b7]\s*){4,}/g) ?? []).length;
+  if (/table of contents/i.test(head) || (/\bcontents\b/i.test(head) && leaders >= 2) || leaders >= 5) {
+    return "toc";
+  }
+  if (/^(mazal tov|simchas?|engagements?|births?|community news|letters|classifieds)\b/i.test(cleaned)) {
+    return "listing";
+  }
+  if (/^(contributions|donors|our supporters|sponsor(?:ed)?(?:\s+anonymously)?)\b/i.test(cleaned)) {
+    return "sponsor";
+  }
+  if (/^(staff|megillah staff|masthead|disclaimer|published by)\b/i.test(cleaned)) return "masthead";
+  if (
+    /^(sponsored|advertisement|private capital|health & family support|community & social support)\b/i.test(
+      cleaned,
+    ) ||
+    /sponsored anonymously|private capital/i.test(head.slice(0, 180))
+  ) {
+    return "ad";
+  }
+  return "article";
+}
+
+/** A byline only when it is a clean personal name, not a staff credit. */
+export function extractByline(title: string, text: string): string | null {
+  const authored = extractAuthors(text)[0];
+  if (authored && cleanByline(authored)) return authored;
+  const lines = text
+    .split(/\n/)
+    .map((line) => line.replace(/\s+/g, " ").trim())
+    .filter(Boolean);
+  const titleFold = fold(title);
+  const at = lines.findIndex((line) => {
+    const folded = fold(line);
+    return folded === titleFold || (titleFold.length >= 12 && folded.startsWith(titleFold.slice(0, 18)));
+  });
+  const next = lines[at >= 0 ? at + 1 : 1] ?? "";
+  const stripped = next.replace(/^(?:by|written by)\s+/i, "").replace(/[.,]+$/g, "").trim();
+  return cleanByline(stripped) ? stripped : null;
+}
+
+export function isCleanByline(name: string) {
+  return cleanByline(name);
+}
+
+function cleanByline(name: string) {
+  if (!/^[A-Z][a-z'’.-]+(?:\s+[A-Z][a-z'’.-]+){1,2}$/.test(name)) return false;
+  if (/staff|committee|editor|megillah|board/i.test(name)) return false;
+  const words = name.toLowerCase().split(/\s+/);
+  const common = new Set(
+    "creating lasting impact very important special edition community values family career financial goals life market delivering housing young about after before during through under over into more most other such than then them these those what when where which while will would year years your our their this that with from".split(" "),
+  );
+  if (words.some((word) => common.has(word) || word.length < 2 || !/[aeiouy]/.test(word))) return false;
+  return true;
+}
+
 const NOT_PHRASES = /^(mazal tov|shabbat shalom|shanah tovah|baruch hashem|yom kippur|rosh hashanah|l['’]?iluy nishmat)$/i;
 
 export function isReadableTitle(title: string) {
@@ -407,6 +467,8 @@ function headingFor(toc: { title: string; page: number }[], page: number) {
 /** Fields the search route reads instead of folding every page on each query. */
 export function compactArticle(article: Article, toc: { title: string; page: number }[] = []): Article {
   const text = article.text.replace(/[\u0590-\u08FF]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 1800);
+  const byline = article.authors.length > 0 ? null : extractByline(article.title, article.text);
+  const authors = byline ? [byline] : article.authors;
   const mentions = article.mentions.slice(0, 24).map((mention) => ({
     ...mention,
     keys: mention.keys ?? nameKeys(mention.name),
@@ -414,13 +476,15 @@ export function compactArticle(article: Article, toc: { title: string; page: num
   return {
     ...article,
     issueDate: article.issueDate,
+    authors,
     text,
     tags: tagText(article.title, article.text),
+    block: classifyBlock(article.title, article.text),
     mentions,
     heading: article.heading ?? headingFor(toc, article.pageStart),
     foldedTitle: fold(article.title),
     foldedText: fold(text),
-    foldedAuthors: article.authors.map((author) => fold(author)).join(" "),
+    foldedAuthors: authors.map((author) => fold(author)).join(" "),
   };
 }
 
@@ -832,6 +896,9 @@ export type SearchHit = {
   snippet: string;
   tags: string[];
   matchedName?: string;
+  /** Byline match, or the name shows up in the article. */
+  role?: "byline" | "mention";
+  topics?: string[];
 };
 
 export type SearchGroup = {
@@ -901,13 +968,23 @@ export function searchArticles(
   const decade = options.decade && options.decade !== "all" ? options.decade : "";
   const tag = options.tag && options.tag !== "all" ? options.tag : "";
 
-  const best = new Map<string, { article: Article; page: number; score: number; matchedName?: string; title: string }>();
+  const best = new Map<
+    string,
+    { article: Article; page: number; score: number; matchedName?: string; title: string; role: "byline" | "mention" }
+  >();
 
-  const consider = (article: Article, page: number, score: number, matchedName: string | undefined, title: string) => {
-    const key = `${article.issue}|${page}`;
+  const consider = (
+    article: Article,
+    page: number,
+    score: number,
+    matchedName: string | undefined,
+    title: string,
+    role: "byline" | "mention",
+  ) => {
+    const key = article.id;
     const current = best.get(key);
     if (!current || score > current.score || (score === current.score && !goodTitle(current.title) && goodTitle(title))) {
-      best.set(key, { article, page, score, matchedName, title });
+      best.set(key, { article, page, score, matchedName, title, role });
     }
   };
 
@@ -923,7 +1000,7 @@ export function searchArticles(
     if (!query) {
       if (!goodTitle(article.title)) continue;
       if (tag !== "" || decade !== "" || options.year != null || authorQuery !== "") {
-        consider(article, article.pageStart, 5, undefined, displayTitle(article.title, article.pageStart, article.heading));
+        consider(article, article.pageStart, 5, undefined, displayTitle(article.title, article.pageStart, article.heading), "mention");
       }
       continue;
     }
@@ -942,23 +1019,37 @@ export function searchArticles(
     }
     const foldedText = article.foldedText ?? fold(article.text);
     const foldedAuthors = article.foldedAuthors ?? article.authors.map((author) => fold(author)).join(" ");
-    const titleMatch = foldedTitle.includes(foldedQuery);
-    const textMatch = titleMatch || foldedText.includes(foldedQuery) || foldedAuthors.includes(foldedQuery);
+    const titleMatch = foldedQuery.length > 0 && foldedTitle.includes(foldedQuery);
+    const block = article.block ?? classifyBlock(article.title, article.text);
+    if (block !== "article" && !titleMatch) continue;
+    const bylineHit =
+      article.authors.some((author) => namesFuzzyMatch(query, author)) ||
+      (foldedAuthors.length > 0 && foldedAuthors.includes(foldedQuery));
+    const textMatch = titleMatch || foldedText.includes(foldedQuery) || bylineHit;
     if (nameScore === 0 && !textMatch) continue;
-    const score = nameScore + (titleMatch ? 30 : 0) + (textMatch ? 10 : 0) + (goodTitle(article.title) ? 15 : -40);
+    const role = bylineHit ? "byline" : "mention";
+    const score =
+      (bylineHit ? 80 : 0) +
+      nameScore +
+      (titleMatch ? 30 : 0) +
+      (textMatch ? 10 : 0) +
+      (goodTitle(article.title) ? 15 : -40) +
+      (block === "article" ? 0 : -200);
     consider(
       article,
-      nameScore > 0 ? matchedPage : article.pageStart,
+      bylineHit ? article.pageStart : nameScore > 0 ? matchedPage : article.pageStart,
       score,
       matchedName,
-      displayTitle(article.title, nameScore > 0 ? matchedPage : article.pageStart, article.heading),
+      displayTitle(article.title, bylineHit ? article.pageStart : nameScore > 0 ? matchedPage : article.pageStart, article.heading),
+      role,
     );
   }
 
   const ranked = [...best.values()].sort((a, b) => {
-    if (options.sort === "newest") return b.article.issue - a.article.issue || b.score - a.score || a.page - b.page;
-    if (options.sort === "oldest") return a.article.issue - b.article.issue || b.score - a.score || a.page - b.page;
-    return b.score - a.score || b.article.issue - a.article.issue || a.page - b.page;
+    const roleRank = (role: "byline" | "mention") => (role === "byline" ? 1 : 0);
+    if (options.sort === "newest") return b.article.issue - a.article.issue || roleRank(b.role) - roleRank(a.role) || b.score - a.score;
+    if (options.sort === "oldest") return a.article.issue - b.article.issue || roleRank(b.role) - roleRank(a.role) || b.score - a.score;
+    return roleRank(b.role) - roleRank(a.role) || b.score - a.score || b.article.issue - a.article.issue || a.page - b.page;
   });
   const offset = Math.max(0, options.offset ?? 0);
   const pageSize = options.limit ?? 24;
@@ -984,6 +1075,7 @@ export function searchArticles(
       snippet: snippetAround(row.article.text ? row.article.text : row.article.title, row.matchedName ?? query),
       tags: row.article.tags,
       matchedName: row.matchedName,
+      role: row.role,
     });
   }
 

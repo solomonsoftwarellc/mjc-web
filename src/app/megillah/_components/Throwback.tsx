@@ -4,13 +4,15 @@ import { useState } from "react";
 import Link from "next/link";
 import type { ThrowbackItem } from "~/lib/megillah-text";
 
+type Shown = ThrowbackItem & { pageUrl?: string | null; coverUrl?: string | null };
+
 export default function Throwback({
   items,
   fallback,
   socialText,
   page = false,
 }: {
-  items: ThrowbackItem[];
+  items: Shown[];
   fallback: boolean;
   socialText: string;
   page?: boolean;
@@ -40,22 +42,47 @@ export default function Throwback({
           {copied ? "Copied" : "Copy for a social post"}
         </button>
       </div>
-      <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+      <ul className={page ? "mt-8 space-y-5" : "mt-8 grid gap-4 sm:grid-cols-2"}>
         {items.map((item) => (
-          <li key={`${item.kind}-${item.issue}-${item.page}-${item.title}`} className="border border-border bg-card p-5">
-            <p className="eyebrow text-muted-foreground">
-              Issue {item.issue}
-              {item.year ? ` · ${item.year}` : ""} · {item.dateLabel}
-            </p>
-            <h3 className="mt-2 font-serif text-2xl">
-              <Link href={`/megillah/${item.issue}?page=${item.page}`} className="hover:text-brand">
-                {item.title}
-              </Link>
-            </h3>
-            {item.detail && <p className="mt-2 text-muted-foreground">{item.detail}</p>}
+          <li key={`${item.kind}-${item.issue}-${item.page}-${item.title}`} className="megillah-card overflow-hidden">
+            <div className={page ? "flex flex-col sm:flex-row" : "p-5"}>
+              {page && <ThrowbackPicture item={item} />}
+              <div className={page ? "p-5" : ""}>
+                <p className="eyebrow text-muted-foreground">
+                  Issue {item.issue}
+                  {item.year ? ` · ${item.year}` : ""} · {item.dateLabel}
+                </p>
+                <h3 className="mt-2 font-serif text-2xl">
+                  <Link href={`/megillah/${item.issue}?page=${item.page}`} className="hover:text-brand">
+                    {item.title}
+                  </Link>
+                </h3>
+                {item.detail && <p className="mt-2 text-muted-foreground">{item.detail}</p>}
+              </div>
+            </div>
           </li>
         ))}
       </ul>
     </section>
+  );
+}
+
+function ThrowbackPicture({ item }: { item: Shown }) {
+  const [src, setSrc] = useState(item.pageUrl ?? item.coverUrl ?? "");
+  if (!src) return null;
+  return (
+    <Link href={`/megillah/${item.issue}?page=${item.page}`} className="block shrink-0 sm:w-52">
+      {/* Page JPEG rendered at ingest. The cover is only a fallback. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={src}
+        alt=""
+        loading="lazy"
+        className="aspect-[3/4] h-56 w-full object-cover object-top sm:h-full"
+        onError={() => {
+          if (item.coverUrl && src !== item.coverUrl) setSrc(item.coverUrl);
+        }}
+      />
+    </Link>
   );
 }

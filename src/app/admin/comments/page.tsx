@@ -5,6 +5,7 @@ import Link from "next/link";
 import { onAuthStateChanged, type User } from "firebase/auth";
 import { auth } from "firebaseConfig";
 import { Button } from "~/components/ui/button";
+import AdminNav from "../_components/AdminNav";
 
 type Comment = {
   id: string;
@@ -98,6 +99,7 @@ export default function AdminCommentsPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+      <AdminNav current="/admin/comments" />
       <p className="eyebrow text-muted-foreground">
         <Link href="/admin">Megillah issues</Link>
       </p>

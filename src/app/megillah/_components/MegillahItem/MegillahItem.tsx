@@ -74,8 +74,8 @@ export default function MegillahItem({
     <div className="flex min-w-0 flex-1 items-start gap-4 sm:gap-6">
       <IssueCover megillah={megillah} priority={priority} sizes={sizes} />
       <p
-        className={`min-w-0 flex-1 pt-1 font-sans text-sm leading-relaxed sm:text-base ${
-          highlight ? "text-foreground/90" : "text-muted-foreground"
+        className={`min-w-0 flex-1 pt-1 font-serif text-sm leading-relaxed sm:text-base ${
+          highlight ? "italic text-foreground/90" : "font-sans not-italic text-muted-foreground"
         }`}
       >
         {highlight ?? FALLBACK_BLURB}

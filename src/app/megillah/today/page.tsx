@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { loadArchive } from "~/lib/megillah-archive";
+import { pageImageUrl } from "~/lib/megillah-public";
 import SiteShell from "~/components/SiteShell";
 import { MegillahHeading } from "../_components/MegillahNav";
 import Throwback from "../_components/Throwback";
@@ -12,15 +13,21 @@ export const metadata: Metadata = {
 };
 
 export default async function TodayPage() {
-  const { throwback } = await loadArchive();
+  const { issues, throwback } = await loadArchive();
+  const covers = new Map(issues.map((issue) => [issue.issue, issue.thumbnailUrl]));
+  const items = throwback.items.map((item) => ({
+    ...item,
+    pageUrl: pageImageUrl(item.issue, item.page),
+    coverUrl: covers.get(item.issue) ?? null,
+  }));
   return (
-    <SiteShell>
+    <SiteShell archive>
       <MegillahHeading
         title="Today in Megillah"
         lede="Pieces from this month in earlier years of the magazine."
       />
       <Throwback
-        items={throwback.items}
+        items={items}
         fallback={throwback.fallback}
         socialText={throwback.socialText}
         page

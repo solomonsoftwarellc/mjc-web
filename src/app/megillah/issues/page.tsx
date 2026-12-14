@@ -18,7 +18,7 @@ export default async function AllIssuesPage() {
   const { groups, labels } = groupByDecade(issues);
 
   return (
-    <SiteShell>
+    <SiteShell archive>
       <MegillahHeading title="All issues" lede="Every issue, from the newest back through the archive." />
       {labels.length > 0 && (
         <div className="mt-10">
