@@ -1,5 +1,6 @@
 import AdminNav from "../_components/AdminNav";
 import AdminContributorList from "./_components/AdminContributorList";
+import { maidenRecords } from "~/lib/megillah-data";
 import { loadLiveAuthorAliases, loadLiveCatalog } from "~/lib/megillah-live";
 import { contributorsFromCatalog } from "~/lib/megillah-contributors";
 import { firestoreQuery } from "~/lib/firestore-rest";
@@ -27,7 +28,10 @@ export default async function AdminContributorsPage() {
             count: person.count,
             photoPath: typeof profile?.photoPath === "string" ? profile.photoPath : "",
             bio: typeof profile?.bio === "string" ? profile.bio : "",
-            maidenName: typeof profile?.maidenName === "string" ? profile.maidenName : "",
+            maidenName:
+              maidenRecords([{ slug: person.slug, maidenName: typeof profile?.maidenName === "string" ? profile.maidenName : "" }]).find(
+                (row) => row.slug === person.slug,
+              )?.maidenName ?? "",
           };
         })}
       />

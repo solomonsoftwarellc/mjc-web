@@ -49,16 +49,17 @@ export function classifySection(article: Classifiable & { pageText?: string }): 
   const title = article.title.replace(/\s+/g, " ").trim();
   const pageText = article.pageText ?? article.summary ?? "";
   const letters = (pageText.match(/[A-Za-z]/g) ?? []).length;
-  if (/\b(fake editor|trivia time|parasha humor|\bhumor\b|comic)\b/i.test(title)) return "humor";
-  if (/^(photos?|photo spread|in pictures|pictorial)$/i.test(title) || /\bphoto spread\b/i.test(title)) return "photos";
-  if (/\b(party|picnic|foodfest|soir[eé]e|exhibition|jamaati|photo)\b/i.test(title) && (letters === 0 || letters < 900)) return "photos";
-  if (/\b(winter trip|summer trip)\b/i.test(title) && (letters === 0 || letters < 900)) return "photos";
-  if (/\b(israel|israeli|jerusalem|gaza|aliyah|netanyahu)\b/i.test(title) && !/\b(trip|decision|magic|discovery)\b/i.test(title)) return "israel-news";
-  if (/\b(world news|war on iran|ehud barak)\b/i.test(title)) return "israel-news";
-  if (/\b(report|community news|mazal tov|engagements?|elections? results|winners|statistics|board report|committee report|synagogue report)\b/i.test(title)) {
+  if (/\b(fake editor|trivia|satire|parody|eccentric corner|faux flattery|silly)\b/i.test(title) || /\bhumor\b/i.test(title)) return "humor";
+  if (/\b(photos?|pictorial|photo spread|gallery)\b/i.test(title)) return "photos";
+  if (/\b(party|picnic|foodfest|soir[eé]e|jamaati)\b/i.test(title) && letters > 0 && letters < 400) return "photos";
+  const personalIsrael = /\bmy israel\b/i.test(title);
+  const israelTrip = /\bisrael\b/i.test(title) && /\btrip\b/i.test(title);
+  if (!personalIsrael && (israelTrip || /\b(hostage|gaza|idf\b|aliyah|fallen soldiers|am israel chai|war on|yom ha.?atzmaut)\b/i.test(title) || (/\bisrael/i.test(title) && !/\b(decision|experience)\b/i.test(title)))) {
+    return "israel-news";
+  }
+  if (/\b(report|community news|mazal tov|engagements?|elections?|statistics|winners|recap|announcement|committee|board|sisterhood|picnic|bingo|soir[eé]e|jamaati|graduation|honors|ceremony|senior club|bar mitzvah|bat mitzvah)\b/i.test(title) || /\b(message from the|letter from (?:the |myc|umjca))/i.test(title)) {
     return "community-updates";
   }
-  if (/\b(editorial|from the editor)\b/i.test(title) && !/\breport\b/i.test(title)) return "feature-editorials";
   return "feature-editorials";
 }
 

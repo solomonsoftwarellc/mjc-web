@@ -154,6 +154,25 @@ export function blurbFor(
   return text ? text : null;
 }
 
+export type MaidenRecord = { name: string; slug: string; maidenName: string };
+
+export function loadMaidenNames(): MaidenRecord[] {
+  const file = path.join(process.cwd(), "data", "megillah-maiden-names.json");
+  if (!existsSync(file)) return [];
+  const parsed = JSON.parse(readFileSync(file, "utf8")) as { profiles?: MaidenRecord[] };
+  return Array.isArray(parsed.profiles) ? parsed.profiles : [];
+}
+
+/** Repo maiden names, with a Firestore value winning when an editor has set one. */
+export function maidenRecords(live: { slug: string; maidenName: string }[] = []): { slug: string; maidenName: string }[] {
+  const map = new Map(loadMaidenNames().map((row) => [row.slug, row.maidenName]));
+  for (const row of live) {
+    const name = row.maidenName.trim();
+    if (name) map.set(row.slug, name);
+  }
+  return [...map.entries()].filter(([, name]) => name).map(([slug, maidenName]) => ({ slug, maidenName }));
+}
+
 export function loadAuthorAliases(): AuthorMerge[] {
   const file = path.join(process.cwd(), "data", "megillah-author-aliases.json");
   if (!existsSync(file)) return [];

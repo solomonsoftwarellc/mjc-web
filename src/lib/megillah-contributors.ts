@@ -64,10 +64,12 @@ export function contributorsFromCatalog(
       .map((name) => name.replace(/^(?:submitted|co-authored|written)\s+by\s+/i, "").trim())
       .filter(Boolean);
     for (const name of names) {
-      const clipped = clipByline(name) ?? name;
-      if (!isCleanByline(clipped)) continue;
+      const printed = clipByline(name) ?? name;
+      const mapped = canonicalName(name, merges);
+      const author = isCleanByline(printed) ? printed : isCleanByline(mapped) ? mapped : "";
+      if (!author) continue;
       rows.push({
-        author: clipped,
+        author,
         title: article.title,
         issue: article.issue,
         issueDate: article.date,
@@ -164,7 +166,10 @@ export function personKey(name: string): string | null {
   const firstLoose = looseKey(first);
   // A long consonant skeleton catches Adam/Adem-style OCR. Short skeletons collide (Mina/Minoo).
   const firstKey = firstLoose.length >= 4 ? firstLoose : fold(first);
-  const last = looseKey(parts[parts.length - 1] ?? "");
+  const surname = parts[parts.length - 1] ?? "";
+  const lastLoose = looseKey(surname);
+  // Short surnames such as Levy and Zar lose their vowels. Keep the folded spelling.
+  const last = lastLoose.length >= 3 ? lastLoose : fold(surname);
   if (firstKey.length < 3 || last.length < 3) return null;
   return `${firstKey}|${last}`;
 }

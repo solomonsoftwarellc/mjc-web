@@ -1,0 +1,13 @@
+{
+  "profiles": [
+    { "name": "Ilene Levy", "slug": "levy-ilene", "maidenName": "Etessami" },
+    { "name": "Jennifer Pittleman", "slug": "pittleman-jennifer", "maidenName": "Kohanim" },
+    { "name": "Sharleen Bassalali", "slug": "bassalali-sharlin", "maidenName": "Pouladian" },
+    { "name": "Dana Bassali", "slug": "bassali-dana", "maidenName": "Rafinia" },
+    { "name": "Tina Livian", "slug": "livian-tina", "maidenName": "Namdar" },
+    { "name": "Tiffany Hakimian", "slug": "hakimian-tiffany", "maidenName": "Rahmanan" },
+    { "name": "Maya Bassaly", "slug": "bassaly-maya", "maidenName": "Ebrahimi" },
+    { "name": "Laleh Zar", "slug": "zar-laleh", "maidenName": "Asher" },
+    { "name": "Natascha Shaer", "slug": "shaer-natasxa", "maidenName": "Nassimi" }
+  ]
+}

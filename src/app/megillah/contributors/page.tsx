@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { maidenRecords } from "~/lib/megillah-data";
 import { loadLiveAuthorAliases, loadLiveCatalog, loadLiveTopics } from "~/lib/megillah-live";
 import { contributorsFromCatalog, withRecordedNames } from "~/lib/megillah-contributors";
 import { firestoreQuery } from "~/lib/firestore-rest";
@@ -24,9 +25,9 @@ export default async function ContributorsPage() {
   const photoBySlug = new Map(
     profiles.map((profile) => [profile.id, typeof profile.data.photoPath === "string" ? profile.data.photoPath : ""]),
   );
-  const maidens = profiles
-    .map((profile) => ({ slug: profile.id, maidenName: typeof profile.data.maidenName === "string" ? profile.data.maidenName : "" }))
-    .filter((profile) => profile.maidenName);
+  const maidens = maidenRecords(
+    profiles.map((profile) => ({ slug: profile.id, maidenName: typeof profile.data.maidenName === "string" ? profile.data.maidenName : "" })),
+  );
   const people = withRecordedNames(contributorsFromCatalog(catalog, merges), merges, maidens).map((person) => {
     const counts = new Map<string, number>();
     for (const article of person.articles) {

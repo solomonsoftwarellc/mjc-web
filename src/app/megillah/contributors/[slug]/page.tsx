@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { maidenRecords } from "~/lib/megillah-data";
 import { loadLiveAuthorAliases, loadLiveCatalog, loadLiveTopics } from "~/lib/megillah-live";
 import { contributorsFromCatalog, neeLabel, withRecordedNames } from "~/lib/megillah-contributors";
 import { formatIssueDate, pageImageUrl } from "~/lib/megillah-public";
@@ -21,7 +22,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function ContributorPage({ params }: { params: Params }) {
   const [catalog, topics, merges] = await Promise.all([loadLiveCatalog(), loadLiveTopics(), loadLiveAuthorAliases()]);
   const profile = await firestoreGet("contributors", params.slug).catch(() => null);
-  const maidenName = typeof profile?.data.maidenName === "string" ? profile.data.maidenName : "";
+  const maidenName = maidenRecords([
+    { slug: params.slug, maidenName: typeof profile?.data.maidenName === "string" ? profile.data.maidenName : "" },
+  ]).find((row) => row.slug === params.slug)?.maidenName ?? "";
   const person = withRecordedNames(contributorsFromCatalog(catalog, merges), merges, [{ slug: params.slug, maidenName }]).find((item) => item.slug === params.slug);
   if (!person) notFound();
   const displayName = typeof profile?.data.displayName === "string" && profile.data.displayName ? profile.data.displayName : person.name;

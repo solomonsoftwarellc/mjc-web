@@ -1,4 +1,4 @@
-import { loadTopics } from "~/lib/megillah-data";
+import { loadTopics, maidenRecords } from "~/lib/megillah-data";
 import { loadLiveAuthorAliases, loadLiveCatalog } from "~/lib/megillah-live";
 import { firestoreQuery } from "~/lib/firestore-rest";
 import { searchEntities } from "~/lib/megillah-sections";
@@ -15,9 +15,9 @@ export async function GET(request: Request) {
   const result = searchEntities(articles, {
     q: query,
     merges,
-    maidens: profiles
-      .map((profile) => ({ slug: profile.id, maidenName: typeof profile.data.maidenName === "string" ? profile.data.maidenName : "" }))
-      .filter((profile) => profile.maidenName),
+    maidens: maidenRecords(
+      profiles.map((profile) => ({ slug: profile.id, maidenName: typeof profile.data.maidenName === "string" ? profile.data.maidenName : "" })),
+    ),
     topics: loadTopics().map((topic) => ({ slug: topic.slug, name: topic.name })),
     limit: 12,
   });
