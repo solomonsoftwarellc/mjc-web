@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { buildArticles, displayTitle, extractToc, isReadableTitle, namesFuzzyMatch, searchArticles } from "./megillah-text";
+import { acceptByline, buildArticles, displayTitle, extractToc, isReadableTitle, namesFuzzyMatch, searchArticles } from "./megillah-text";
 
 const tocPage = `
 TABLE OF CONTENTS
@@ -32,6 +32,7 @@ assert.equal(displayTitle("Page 4", 4, "Community Values"), "Community Values");
 assert.equal(displayTitle("vga MR OE eee. em", 4, "Community Values"), "vga MR OE eee. em");
 assert.equal(displayTitle("Staff", 11), "Staff");
 assert.equal(displayTitle("Page 11", 11), "Page 11");
+assert.equal(acceptByline("Shira Chadasha", true), false);
 
 const articles = buildArticles({
   issue: 100,

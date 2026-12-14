@@ -379,7 +379,7 @@ export function classifyBlock(title: string, text: string): BlockKind {
 }
 
 const NOT_A_NAME = new Set(
-  `loan modification discovery trip war zone health philosophy memory preferences vocabulary cosmetic cultures center centre platinum inspiration meeting mecting after real soy junior withheld fake editor anticancer redneck asymmetrical mashadi jewish megillah youth committee board report staff photos photo the and for from with this that name on in of to a an inspection village israel central approached perhaps assembly according different birthplace reputation shits legalizing documentation`.split(" "),
+  `loan modification discovery trip war zone health philosophy memory preferences vocabulary cosmetic cultures center centre platinum inspiration meeting mecting after real soy junior withheld fake editor anticancer redneck asymmetrical mashadi jewish megillah youth committee board report staff photos photo the and for from with this that name on in of to a an inspection village israel central approached perhaps assembly according different birthplace reputation shits legalizing documentation chadasha`.split(" "),
 );
 
 /** Words of a byline, stopping when the next token is a title rather than a name. */
