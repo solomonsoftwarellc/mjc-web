@@ -31,6 +31,7 @@ for (const file of files) {
         issueDate: row.date,
         page: row.page_start,
         snippet: row.summary || article.text.replace(/\s+/g, " ").trim().slice(0, 180),
+        topics: row.topics.split(";").filter(Boolean),
       });
     }
   }

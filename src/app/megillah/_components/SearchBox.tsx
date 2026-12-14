@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { SUBJECT_TAGS, type EntityKind } from "~/lib/megillah-public";
+import topics from "../../../../data/megillah-topics.json";
+import { SUBJECT_TAGS, pageImageUrl, type EntityKind } from "~/lib/megillah-public";
 
 type Hit = {
   articleId: string;
@@ -213,31 +214,47 @@ export default function SearchBox({ className = "" }: { className?: string }) {
                   Issue {group.issue}
                   <span className="eyebrow ml-3 text-muted-foreground">{group.dateLabel}</span>
                 </h3>
-                <ul className="mt-2 divide-y divide-border border-y border-border">
+                <ul className="mt-3 space-y-3">
                   {group.items.map((item) => (
-                    <li key={`${item.articleId}-${item.page}-${item.matchedName ?? "text"}`}>
-                      <Link
-                        href={`/megillah/${group.issue}?page=${item.page}`}
-                        className="block py-3 hover:bg-secondary/60"
-                      >
-                        <p className="font-serif text-lg">
-                          {item.title}
-                          <span className="eyebrow ml-2 text-muted-foreground">p. {item.page}</span>
-                        </p>
-                        <p className="font-sans text-xs uppercase tracking-wide text-brand">
-                          {item.role === "byline" ? `By ${item.authors.join(", ") || "the author"}` : "Mentioned"}
-                        </p>
-                        {item.topics && item.topics.length > 0 && (
-                          <p className="mt-1 flex flex-wrap gap-1">
-                            {item.topics.map((topic) => (
-                              <Link key={topic} href={`/megillah/topics/${topic}`} className="rounded-full bg-secondary px-2 py-0.5 font-sans text-[11px] uppercase tracking-wide text-foreground">
-                                {topic.replace(/-/g, " ")}
-                              </Link>
-                            ))}
+                    <li key={`${item.articleId}-${item.page}-${item.matchedName ?? "text"}`} className="megillah-card">
+                      <div className="flex gap-3 p-3">
+                        <Link href={`/megillah/${group.issue}?page=${item.page}`} className="shrink-0">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={pageImageUrl(group.issue, item.page)}
+                            alt=""
+                            loading="lazy"
+                            className="h-24 w-16 rounded-sm object-cover object-top ring-1 ring-border"
+                          />
+                        </Link>
+                        <div className="min-w-0">
+                          <Link href={`/megillah/${group.issue}?page=${item.page}`} className="font-serif text-lg leading-snug hover:text-brand">
+                            {item.title}
+                            <span className="eyebrow ml-2 text-muted-foreground">p. {item.page}</span>
+                          </Link>
+                          <p className="font-sans text-xs uppercase tracking-wide text-brand">
+                            {item.role === "byline" ? `By ${item.authors.join(", ") || "the author"}` : "Mentioned"}
                           </p>
-                        )}
-                        <p className="mt-1 font-sans text-sm leading-relaxed text-muted-foreground">{item.snippet}</p>
-                      </Link>
+                          {item.topics && item.topics.length > 0 && (
+                            <p className="mt-1 flex flex-wrap gap-1">
+                              {item.topics.map((slug) => {
+                                const topic = topics.find((entry) => entry.slug === slug);
+                                return (
+                                  <Link
+                                    key={slug}
+                                    href={`/megillah/topics/${slug}`}
+                                    className="rounded-full border px-2 py-0.5 font-sans text-[11px] uppercase tracking-wide"
+                                    style={{ color: topic?.color ?? "#0072b0", borderColor: topic?.color ?? "#0072b0" }}
+                                  >
+                                    {topic?.name ?? slug.replace(/-/g, " ")}
+                                  </Link>
+                                );
+                              })}
+                            </p>
+                          )}
+                          {item.snippet && <p className="mt-1 font-sans text-sm leading-relaxed text-muted-foreground">{item.snippet}</p>}
+                        </div>
+                      </div>
                     </li>
                   ))}
                 </ul>

@@ -362,6 +362,10 @@ export function classifyBlock(title: string, text: string): BlockKind {
   if (/^(contributions|donors|our supporters|sponsor(?:ed)?(?:\s+anonymously)?)\b/i.test(cleaned)) {
     return "sponsor";
   }
+  if (/committe/i.test(cleaned) || /committe/i.test(head.slice(0, 280))) return "listing";
+  const couples = (text.match(/\s&\s/g) ?? []).length;
+  const kin = (text.match(/\b(?:son|daughter) of\b/gi) ?? []).length;
+  if (couples >= 4 || kin >= 3) return "listing";
   if (/^(staff|megillah staff|masthead|disclaimer|published by)\b/i.test(cleaned)) return "masthead";
   if (
     /^(sponsored|advertisement|private capital|health & family support|community & social support)\b/i.test(
@@ -412,6 +416,7 @@ const NOT_PHRASES = /^(mazal tov|shabbat shalom|shanah tovah|baruch hashem|yom k
 export function isReadableTitle(title: string) {
   const cleaned = title.replace(/[.…]+$/g, "").trim();
   if (/[:;]$/.test(cleaned) || /\d$/.test(cleaned)) return false;
+  if (/[;|]/.test(cleaned) || /^by\b/i.test(cleaned)) return false;
   if (/\b(and|the|of|for|with|a|to|as|at|in|on|or)$/i.test(cleaned)) return false;
   if (cleaned.length < 6 || cleaned.length > 90) return false;
   if (/[|@=<>{}[\]]/.test(cleaned)) return false;
@@ -423,6 +428,9 @@ export function isReadableTitle(title: string) {
   if (alpha.length === 0) return false;
   if (alpha.some((word) => /(.)\1\1/i.test(word) || /[bcdfghjklmnpqrstvwxyz]{4,}/i.test(word))) return false;
   if (alpha.filter((word) => /[aeiouy]/i.test(word)).length < Math.ceil(alpha.length * 0.8)) return false;
+  const letters = cleaned.replace(/[^A-Za-z]/g, "");
+  const capitals = cleaned.replace(/[^A-Z]/g, "").length;
+  if (letters.length >= 8 && capitals / letters.length > 0.8) return false;
   const uncapped = alpha.filter(
     (word) => /^[a-z]/.test(word) && !/^(of|the|and|a|to|for|in|on|with|from|by|or|was|were|is|are|as|at|be|an|its|our|their|has|have|been|into|over|after|before|vs)$/.test(word),
   );
@@ -440,10 +448,69 @@ export function goodTitle(title: string) {
   return isReadableTitle(cleaned) && !isGenericTitle(cleaned) && !isFragmentTitle(cleaned);
 }
 
-export function displayTitle(title: string, page: number, heading?: string | null) {
-  if (goodTitle(title)) return title.trim();
-  if (heading && goodTitle(heading)) return heading.trim();
-  return `Page ${page}`;
+/** First lines of a page, joined when the headline wraps. Null when nothing readable is there. */
+export function headingFromText(text: string): string | null {
+  const lines = text
+    .split(/\n/)
+    .map((line) => line.replace(/\s{2,}.*$/, "").replace(/\s+/g, " ").trim())
+    .filter((line) => line.length >= 2 && !/^\d+$/.test(line) && !/^_+$/.test(line));
+  if (lines.length < 2) {
+    const flat = (lines[0] ?? text).replace(/\s+/g, " ").trim();
+    const sentence = flat.split(/(?<=[.!?])\s+/)[0]?.trim() ?? "";
+    const candidate = sentence.replace(/[.!]+$/, "").trim();
+    return goodTitle(candidate) ? candidate : null;
+  }
+  const personLine = (line: string) => /^(?:[A-Z][a-z.'’]+)(?:\s+[A-Z][a-z.'’]+){1,2}$/.test(line);
+  let title = "";
+  for (const line of lines.slice(0, 6)) {
+    if (/^(inspiration|cooking|by)\b/i.test(line)) {
+      if (title) break;
+      continue;
+    }
+    if (/^\d/.test(line)) continue;
+    if (title && goodTitle(title) && (personLine(line) || line.length > 42 || (/^[a-z]/.test(line) && line.split(/\s+/).length > 6))) break;
+    if (title && line.split(/\s+/).length === 1 && line.length < 12) continue;
+    if (!/[a-z]/.test(line) && line.length < 14) continue;
+    if (title && line.length > 42) {
+      const clip = (line.split(/[“"]/)[0] ?? line).trim();
+      if (clip.length > 0 && clip.length <= 42 && clip.split(/\s+/).length <= 8) {
+        title = `${title} ${clip}`.replace(/\s+/g, " ").trim();
+      }
+      break;
+    }
+    title = `${title} ${line}`.replace(/\s+/g, " ").trim();
+    if (/[?!]$/.test(line) && goodTitle(title.replace(/[.!]+$/, ""))) break;
+  }
+  const finished = title.replace(/[.!]+$/, "").replace(/\s+/g, " ").trim();
+  return goodTitle(finished) ? finished : null;
+}
+
+function sharesStem(title: string, heading: string) {
+  const a = fold(title).replace(/[^a-z0-9 ]/g, "").trim();
+  const b = fold(heading).replace(/[^a-z0-9 ]/g, "").trim();
+  if (a.length < 8 || b.length < 8) return false;
+  return b.startsWith(a.slice(0, Math.min(24, a.length))) || a.startsWith(b.slice(0, Math.min(18, b.length)));
+}
+
+function readableFragment(title: string) {
+  const cleaned = title.replace(/\s+/g, " ").trim();
+  if (cleaned.length < 8 || cleaned.length > 90 || /^[a-z]/.test(cleaned) || /[;|@=<>]/.test(cleaned)) return false;
+  const letters = cleaned.replace(/[^A-Za-z]/g, "");
+  if (letters.length < 8) return false;
+  const vowels = (letters.match(/[aeiouy]/gi) ?? []).length;
+  return vowels / letters.length >= 0.3;
+}
+
+export function displayTitle(title: string, page: number, heading?: string | null, text?: string) {
+  const cleaned = title.replace(/\s+/g, " ").trim();
+  if (goodTitle(cleaned)) return cleaned;
+  const fromText = text ? headingFromText(text) : null;
+  const related = [heading, fromText].find((item) => item && goodTitle(item) && sharesStem(cleaned, item));
+  if (related) return related.trim();
+  if (readableFragment(cleaned)) return cleaned;
+  const fallback = [heading, fromText].find((item) => item && goodTitle(item));
+  if (fallback) return fallback.trim();
+  return `Untitled article, p. ${page}`;
 }
 
 export type SearchPerson = {
@@ -481,7 +548,7 @@ export function compactArticle(article: Article, toc: { title: string; page: num
     tags: tagText(article.title, article.text),
     block: classifyBlock(article.title, article.text),
     mentions,
-    heading: article.heading ?? headingFor(toc, article.pageStart),
+    heading: article.heading ?? headingFromText(article.text) ?? headingFor(toc, article.pageStart),
     foldedTitle: fold(article.title),
     foldedText: fold(text),
     foldedAuthors: authors.map((author) => fold(author)).join(" "),
@@ -853,39 +920,53 @@ function cleanDisplayText(text: string) {
     .trim();
 }
 
-function looksLikeToc(slice: string) {
-  return (slice.match(/\b\d{1,3}\b/g) ?? []).length >= 2;
+function sentenceQuality(sentence: string) {
+  const letters = sentence.replace(/[^A-Za-z]/g, "");
+  if (letters.length < 40) return 0;
+  const vowels = (letters.match(/[aeiouy]/gi) ?? []).length;
+  if (vowels / letters.length < 0.3) return 0;
+  const words = sentence.split(/\s+/);
+  if (words.filter((word) => word.length > 2 && word === word.toUpperCase() && /[A-Z]/.test(word)).length > 1) return 0;
+  if (words.some((word) => /[A-Z]{4,}/.test(word) || (word.replace(/[^A-Za-z]/g, "").length >= 4 && !/[aeiouy]/i.test(word)))) return 0;
+  if ((sentence.match(/\d/g) ?? []).length > 6) return 0;
+  return letters.length;
+}
+
+function polishSnippet(sentence: string) {
+  return sentence
+    .replace(/^(?:by:?\s+)?(?:[A-Z][a-z'’.-]+\s+){1,3}(?=[A-Z])/, "")
+    .replace(/^by:\s*/i, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function clipSnippet(sentence: string) {
+  const cleaned = sentence.replace(/\s+/g, " ").trim();
+  if (cleaned.length <= 220) return cleaned;
+  return `${cleaned.slice(0, 210).trim()}…`;
 }
 
 function snippetAround(text: string, needle: string): string {
   const clean = cleanDisplayText(text);
   if (!clean) return "";
-  const { folded, map } = foldWithMap(clean);
   const target = fold(needle);
-  const windowAt = (index: number) => {
-    const origin = map[index] ?? 0;
-    const from = Math.max(0, origin - 70);
-    const to = Math.min(clean.length, origin + Math.max(needle.length, 8) + 90);
-    const snippet = clean
-      .slice(from, to)
-      .replace(/\b(?:[A-Z][\w'’:&-]*\s+){1,6}\d{1,3}\b/g, " ")
-      .replace(/\s+/g, " ")
-      .trim();
-    return `${from > 0 ? "…" : ""}${snippet}${to < clean.length ? "…" : ""}`;
-  };
-  if (!target) return clean.slice(0, 180);
-  let fallback = "";
-  for (let from = 0; from < folded.length; ) {
-    const at = folded.indexOf(target, from);
-    if (at < 0 || map[at] == null) break;
-    const snippet = windowAt(at);
-    if (!fallback) fallback = snippet;
-    if (!looksLikeToc(snippet)) return snippet;
-    from = at + Math.max(target.length, 1);
-  }
-  const looseAt = folded.indexOf(looseKey(needle));
-  if (!fallback && looseAt >= 0 && map[looseAt] != null) return windowAt(looseAt);
-  return fallback || clean.slice(0, 180);
+  const parts = clean
+    .split(/(?<=[.!?])\s+|\n+/)
+    .map((sentence) => sentence.trim())
+    .filter(Boolean);
+  const ranked = parts
+    .map((sentence) => polishSnippet(sentence))
+    .filter(Boolean)
+    .map((sentence) => ({
+      sentence,
+      quality: sentenceQuality(sentence),
+      hit: Boolean(target) && fold(sentence).includes(target),
+    }))
+    .filter((row) => row.quality > 0);
+  const match = ranked.find((row) => row.hit);
+  if (match) return clipSnippet(match.sentence);
+  if (!target) return ranked[0] ? clipSnippet(ranked[0].sentence) : "";
+  return "";
 }
 
 export type SearchHit = {
@@ -1000,7 +1081,7 @@ export function searchArticles(
     if (!query) {
       if (!goodTitle(article.title)) continue;
       if (tag !== "" || decade !== "" || options.year != null || authorQuery !== "") {
-        consider(article, article.pageStart, 5, undefined, displayTitle(article.title, article.pageStart, article.heading), "mention");
+        consider(article, article.pageStart, 5, undefined, displayTitle(article.title, article.pageStart, article.heading, article.text), "mention");
       }
       continue;
     }
@@ -1020,7 +1101,7 @@ export function searchArticles(
     const foldedText = article.foldedText ?? fold(article.text);
     const foldedAuthors = article.foldedAuthors ?? article.authors.map((author) => fold(author)).join(" ");
     const titleMatch = foldedQuery.length > 0 && foldedTitle.includes(foldedQuery);
-    const block = article.block ?? classifyBlock(article.title, article.text);
+    const block = classifyBlock(article.title, article.text);
     if (block !== "article" && !titleMatch) continue;
     const bylineHit =
       article.authors.some((author) => namesFuzzyMatch(query, author)) ||
@@ -1040,7 +1121,7 @@ export function searchArticles(
       bylineHit ? article.pageStart : nameScore > 0 ? matchedPage : article.pageStart,
       score,
       matchedName,
-      displayTitle(article.title, bylineHit ? article.pageStart : nameScore > 0 ? matchedPage : article.pageStart, article.heading),
+      displayTitle(article.title, bylineHit ? article.pageStart : nameScore > 0 ? matchedPage : article.pageStart, article.heading, article.text),
       role,
     );
   }

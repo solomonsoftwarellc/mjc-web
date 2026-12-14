@@ -25,14 +25,22 @@ export async function squareJpeg(file: File): Promise<Blob> {
   return blob;
 }
 
-export function Portrait({ name, photoPath }: { name: string; photoPath?: string }) {
+export function Portrait({
+  name,
+  photoPath,
+  className = "h-16 w-16 text-xl",
+}: {
+  name: string;
+  photoPath?: string;
+  className?: string;
+}) {
   if (photoPath) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={storageMediaUrl(photoPath)} alt="" className="h-16 w-16 rounded-full object-cover" />
+      <img src={storageMediaUrl(photoPath)} alt="" className={`${className} rounded-full object-cover`} />
     );
   }
-  return <Initials name={name} className="h-16 w-16 text-xl" />;
+  return <Initials name={name} className={`${className} rounded-full`} />;
 }
 
 export default function ContributorEditor({

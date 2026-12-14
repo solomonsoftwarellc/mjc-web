@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { SUBJECT_TAGS, type Mention } from "~/lib/megillah-public";
@@ -49,6 +49,10 @@ export default function IssueExperience({
   const visibleArticles = articles.filter((article) => goodTitle(article.title));
   const { session, authFetch } = useMegillah();
   const [pageNote, setPageNote] = useState(initialPage);
+
+  useEffect(() => {
+    if (initialPage > 1) document.getElementById("reader")?.scrollIntoView({ block: "start" });
+  }, [initialPage]);
 
   return (
     <article>

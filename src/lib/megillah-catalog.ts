@@ -1,5 +1,5 @@
 import type { Article } from "./megillah-public";
-import { classifyBlock, extractByline, fold, isCleanByline } from "./megillah-text";
+import { classifyBlock, displayTitle, extractByline, fold, headingFromText, isCleanByline } from "./megillah-text";
 import { contributorSlug, personKey } from "./megillah-contributors";
 
 export type TopicDef = {
@@ -87,7 +87,7 @@ export function catalogRow(
     date: article.issueDate ?? issueDate,
     page_start: article.pageStart,
     page_end: article.pageEnd,
-    title: article.title.replace(/\s+/g, " ").trim(),
+    title: displayTitle(article.title, article.pageStart, headingFromText(article.text)),
     authors: author ?? "",
     contributor_slugs: slug,
     topics: judged.topics.join(";"),

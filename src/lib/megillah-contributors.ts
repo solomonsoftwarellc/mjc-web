@@ -7,6 +7,7 @@ export type ContributorArticle = {
   issueDate: string | null;
   page: number;
   snippet: string;
+  topics: string[];
 };
 
 export type Contributor = {
@@ -28,7 +29,7 @@ export type BylineRow = ContributorArticle & { author: string };
  * when the surname is the same.
  */
 export function contributorsFromCatalog(
-  articles: { authors: string; title: string; issue: number; date: string | null; page_start: number; summary: string }[],
+  articles: { authors: string; title: string; issue: number; date: string | null; page_start: number; summary: string; topics?: string }[],
 ): Contributor[] {
   const rows: BylineRow[] = [];
   for (const article of articles) {
@@ -40,6 +41,7 @@ export function contributorsFromCatalog(
       issueDate: article.date,
       page: article.page_start,
       snippet: article.summary,
+      topics: (article.topics ?? "").split(";").map((topic) => topic.trim()).filter(Boolean),
     });
   }
   return groupBylines(rows);
@@ -118,6 +120,7 @@ function dedupeArticles(rows: BylineRow[]): ContributorArticle[] {
       issueDate: row.issueDate,
       page: row.page,
       snippet: row.snippet,
+      topics: row.topics ?? [],
     });
   }
   return articles;

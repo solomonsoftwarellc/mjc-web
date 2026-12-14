@@ -26,7 +26,8 @@ export default function FeaturedIssue({ issue }: { issue: ArchiveIssue }) {
           >
             {highlight ?? FALLBACK}
           </p>
-          <div className="mt-6 flex flex-wrap items-center gap-4">
+          <HighlightList issue={issue.issue} entries={issue.highlights} compact />
+          <div className="mt-5 flex flex-wrap items-center gap-4">
             <Link
               href={`/megillah/${issue.issue}`}
               className="inline-flex h-11 items-center rounded-md bg-primary px-6 font-sans text-sm font-medium text-primary-foreground shadow hover:bg-primary/90"
@@ -37,7 +38,6 @@ export default function FeaturedIssue({ issue }: { issue: ArchiveIssue }) {
           </div>
         </div>
       </div>
-      <HighlightList issue={issue.issue} entries={issue.highlights} />
     </article>
   );
 }

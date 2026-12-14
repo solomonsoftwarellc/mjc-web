@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { loadLiveCatalog } from "~/lib/megillah-live";
+import { loadLiveCatalog, loadLiveTopics } from "~/lib/megillah-live";
 import { contributorsFromCatalog } from "~/lib/megillah-contributors";
+import { firestoreQuery } from "~/lib/firestore-rest";
 import SiteShell from "~/components/SiteShell";
 import { MegillahHeading } from "../_components/MegillahNav";
 import ContributorDirectory from "./_components/ContributorDirectory";
@@ -13,13 +14,35 @@ export const metadata: Metadata = {
 };
 
 export default async function ContributorsPage() {
-  const people = contributorsFromCatalog(await loadLiveCatalog()).map((person) => ({
-    slug: person.slug,
-    name: person.name,
-    count: person.count,
-    firstYear: person.firstYear,
-    lastYear: person.lastYear,
-  }));
+  const [catalog, topics, profiles] = await Promise.all([
+    loadLiveCatalog(),
+    loadLiveTopics(),
+    firestoreQuery({ collectionId: "contributors", limit: 200 }).catch(() => []),
+  ]);
+  const topicBySlug = new Map(topics.map((topic) => [topic.slug, topic]));
+  const photoBySlug = new Map(
+    profiles.map((profile) => [profile.id, typeof profile.data.photoPath === "string" ? profile.data.photoPath : ""]),
+  );
+  const people = contributorsFromCatalog(catalog).map((person) => {
+    const counts = new Map<string, number>();
+    for (const article of person.articles) {
+      for (const slug of article.topics) counts.set(slug, (counts.get(slug) ?? 0) + 1);
+    }
+    const top = [...counts.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3)
+      .map(([slug]) => topicBySlug.get(slug))
+      .filter((topic): topic is NonNullable<typeof topic> => topic != null);
+    return {
+      slug: person.slug,
+      name: person.name,
+      count: person.count,
+      firstYear: person.firstYear,
+      lastYear: person.lastYear,
+      photoPath: photoBySlug.get(person.slug) ?? "",
+      topics: top.map((topic) => ({ slug: topic.slug, name: topic.name, color: topic.color })),
+    };
+  });
   return (
     <SiteShell archive>
       <MegillahHeading title="Contributors" lede="People with a byline in the magazine. Spelling variants are combined only when the first name and surname both match." />

@@ -29,7 +29,7 @@ assert.equal(isReadableTitle("vga MR OE eee. em"), false);
 assert.equal(isReadableTitle("ss EEE EEE"), false);
 assert.equal(isReadableTitle("The Housing Crisis:"), false);
 assert.equal(displayTitle("vga MR OE eee. em", 4, "Community Values"), "Community Values");
-assert.equal(displayTitle("Staff", 11), "Page 11");
+assert.equal(displayTitle("Staff", 11), "Untitled article, p. 11");
 
 const articles = buildArticles({
   issue: 100,
@@ -39,7 +39,7 @@ const articles = buildArticles({
     { page: 2, text: tocPage },
     {
       page: 3,
-      text: "The Return of Megillah\nBy Adam Etessami\nWelcome back to our community magazine.",
+      text: "The Return of Megillah\nBy Adam Etessami\nWelcome back. The Hakimian family celebrated the return.",
     },
     {
       page: 12,
