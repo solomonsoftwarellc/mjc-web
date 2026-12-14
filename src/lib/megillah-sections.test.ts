@@ -73,4 +73,16 @@ const ellaByMarried = searchEntities(ellaArticles, { q: "Ella Aziz", merges: ell
 assert.deepEqual(ellaByMarried.people.map((person) => person.name), ["Ella Aziz"]);
 assert.equal(ellaByMarried.people.some((person) => person.name === "Ella Hakimian"), false);
 
+const pamelaMerges = [{ canonical: "Pamela Kashanian", aliases: ["Pamela Kashi"] }];
+const pamelaMaiden = [{ slug: "kashanian-pamela", maidenName: "Kashi" }];
+const pamelaArticles = [
+  { title: "A fashion show", authors: "Pamela Kashi", issue: 64, date: "1999-04-01T05:00:00.000Z", page_start: 15, summary: "", topics: "", section: "feature-editorials" },
+];
+const byKashi = searchEntities(pamelaArticles, { q: "Pamela Kashi", merges: pamelaMerges, maidens: pamelaMaiden });
+assert.deepEqual(byKashi.people.map((person) => person.name), ["Pamela Kashanian"]);
+const byKashanian = searchEntities(pamelaArticles, { q: "Pamela Kashanian", merges: pamelaMerges, maidens: pamelaMaiden });
+assert.deepEqual(byKashanian.people.map((person) => person.name), ["Pamela Kashanian"]);
+assert.equal(contributorsFromCatalog([{ title: "Shavuot", authors: "God. In Pesach", issue: 10, date: "1984-06-01T04:00:00.000Z", page_start: 5, summary: "", topics: "" }]).length, 0);
+assert.equal(contributorsFromCatalog([{ title: "Permit", authors: "Time Value", issue: 45, date: "1994-07-01T04:00:00.000Z", page_start: 1, summary: "", topics: "" }]).length, 0);
+
 console.log("megillah-sections tests passed");

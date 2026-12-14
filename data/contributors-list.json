@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T21:50:46.918Z",
+  "generatedAt": "2026-12-14T22:08:35.646Z",
   "contributors": [
     {
       "name": "Reuben Agadi",
@@ -334,19 +334,12 @@
     {
       "name": "Daniel Benilevi",
       "slug": "benilevi-daniel",
-      "count": 2,
+      "count": 3,
       "firstYear": 1995,
-      "lastYear": 1995,
-      "aliases": [],
-      "maidenName": ""
-    },
-    {
-      "name": "Daniel Benilevt",
-      "slug": "benilevt-daniel",
-      "count": 1,
-      "firstYear": 1996,
       "lastYear": 1996,
-      "aliases": [],
+      "aliases": [
+        "Daniel Benilevt"
+      ],
       "maidenName": ""
     },
     {
@@ -714,15 +707,6 @@
       "count": 4,
       "firstYear": 2000,
       "lastYear": 2004,
-      "aliases": [],
-      "maidenName": ""
-    },
-    {
-      "name": "Ohr Esther",
-      "slug": "esther-ohr",
-      "count": 1,
-      "firstYear": 2023,
-      "lastYear": 2023,
       "aliases": [],
       "maidenName": ""
     },
@@ -1258,15 +1242,6 @@
       "maidenName": ""
     },
     {
-      "name": "Babram Kamali",
-      "slug": "kamali-babram",
-      "count": 1,
-      "firstYear": 1988,
-      "lastYear": 1988,
-      "aliases": [],
-      "maidenName": ""
-    },
-    {
       "name": "Bahman Kamali",
       "slug": "kamali-bahman",
       "count": 2,
@@ -1278,10 +1253,12 @@
     {
       "name": "Bahram Kamali",
       "slug": "kamali-bahram",
-      "count": 1,
-      "firstYear": 1995,
+      "count": 2,
+      "firstYear": 1988,
       "lastYear": 1995,
-      "aliases": [],
+      "aliases": [
+        "Babram Kamali"
+      ],
       "maidenName": ""
     },
     {
@@ -1375,13 +1352,15 @@
       "maidenName": ""
     },
     {
-      "name": "Pamela Kashi",
-      "slug": "kashi-pamela",
+      "name": "Pamela Kashanian",
+      "slug": "kashanian-pamela",
       "count": 1,
       "firstYear": 1999,
       "lastYear": 1999,
-      "aliases": [],
-      "maidenName": ""
+      "aliases": [
+        "Pamela Kashi"
+      ],
+      "maidenName": "Kashi"
     },
     {
       "name": "Joseph Kashimallak",
@@ -1660,29 +1639,11 @@
       "maidenName": ""
     },
     {
-      "name": "Shalom Magazine",
-      "slug": "magazine-shalom",
-      "count": 1,
-      "firstYear": 2023,
-      "lastYear": 2023,
-      "aliases": [],
-      "maidenName": ""
-    },
-    {
       "name": "Randa Maher",
       "slug": "maher-randa",
       "count": 1,
       "firstYear": 1993,
       "lastYear": 1993,
-      "aliases": [],
-      "maidenName": ""
-    },
-    {
-      "name": "All Makes",
-      "slug": "makes-all",
-      "count": 1,
-      "firstYear": 2003,
-      "lastYear": 2003,
       "aliases": [],
       "maidenName": ""
     },
@@ -1906,15 +1867,6 @@
       "maidenName": ""
     },
     {
-      "name": "God. In Pesach",
-      "slug": "pesax-god",
-      "count": 1,
-      "firstYear": 1984,
-      "lastYear": 1984,
-      "aliases": [],
-      "maidenName": ""
-    },
-    {
       "name": "Jennifer Pittleman",
       "slug": "pittleman-jennifer",
       "count": 4,
@@ -2078,33 +2030,6 @@
       "count": 1,
       "firstYear": 1994,
       "lastYear": 1994,
-      "aliases": [],
-      "maidenName": ""
-    },
-    {
-      "name": "Share Tova",
-      "slug": "tova-share",
-      "count": 1,
-      "firstYear": 1992,
-      "lastYear": 1992,
-      "aliases": [],
-      "maidenName": ""
-    },
-    {
-      "name": "Time Value",
-      "slug": "value-time",
-      "count": 4,
-      "firstYear": 1994,
-      "lastYear": 2002,
-      "aliases": [],
-      "maidenName": ""
-    },
-    {
-      "name": "Name Withheld",
-      "slug": "withheld-name",
-      "count": 1,
-      "firstYear": 1998,
-      "lastYear": 1998,
       "aliases": [],
       "maidenName": ""
     },

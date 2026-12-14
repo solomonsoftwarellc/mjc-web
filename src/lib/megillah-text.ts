@@ -379,7 +379,7 @@ export function classifyBlock(title: string, text: string): BlockKind {
 }
 
 const NOT_A_NAME = new Set(
-  `loan modification discovery trip war zone health philosophy memory preferences vocabulary cosmetic cultures center centre platinum inspiration meeting mecting after real soy junior withheld fake editor anticancer redneck asymmetrical mashadi jewish megillah youth committee board report staff photos photo the and for from with this that name on in of to a an inspection village israel central approached perhaps assembly according different birthplace reputation shits legalizing documentation chadasha`.split(" "),
+  `loan modification discovery trip war zone health philosophy memory preferences vocabulary cosmetic cultures center centre platinum inspiration meeting mecting after real soy junior withheld fake editor anticancer redneck asymmetrical mashadi jewish megillah youth committee board report staff photos photo the and for from with this that name on in of to a an inspection village israel central approached perhaps assembly according different birthplace reputation shits legalizing documentation chadasha god pesach time value makes all ohr magazine share tova`.split(" "),
 );
 
 /** Words of a byline, stopping when the next token is a title rather than a name. */
@@ -454,12 +454,14 @@ export function isCleanByline(name: string) {
 
 function cleanByline(name: string) {
   if (!/^[A-Z][a-z'’.-]+(?:\s+[A-Z][a-z'’.-]+){1,2}$/.test(name)) return false;
-  if (/staff|committee|editor|megillah|board|council|synagogue|organization/i.test(name)) return false;
+  if (/staff|committee|editor|megillah|board|council|synagogue|organization|magazine/i.test(name)) return false;
+  // "God." is a sentence fragment. "M." is a middle initial.
+  if (name.split(/\s+/).some((word) => /[.]/.test(word) && word.replace(/[.]/g, "").length > 1)) return false;
   const words = name.toLowerCase().split(/\s+/);
   const common = new Set(
     "creating lasting impact very important special edition community values family career financial goals life market delivering housing young about after before during through under over into more most other such than then them these those what when where which while will would year years your our their this that with from".split(" "),
   );
-  if (words.some((word) => common.has(word) || word.length < 2 || !/[aeiouy]/.test(word))) return false;
+  if (words.some((word) => common.has(word) || NOT_A_NAME.has(word.replace(/[.'’]/g, "")) || word.replace(/[.'’]/g, "").length < 2 || !/[aeiouy]/.test(word.replace(/[.]/g, "")))) return false;
   return true;
 }
 

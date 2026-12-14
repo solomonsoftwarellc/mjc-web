@@ -24,6 +24,11 @@ const config = {
         destination: "/megillah/contributors/aziz-ella",
         permanent: true,
       },
+      {
+        source: "/megillah/contributors/kashi-pamela",
+        destination: "/megillah/contributors/kashanian-pamela",
+        permanent: true,
+      },
     ];
   },
   async rewrites() {
