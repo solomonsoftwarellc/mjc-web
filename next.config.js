@@ -7,6 +7,20 @@ await import("./src/env.js");
 /** @type {import("next").NextConfig} */
 const config = {
   poweredByHeader: false,
+  async redirects() {
+    return [
+      {
+        source: "/megillah/topics",
+        destination: "/megillah/sections",
+        permanent: true,
+      },
+      {
+        source: "/megillah/topics/:path*",
+        destination: "/megillah/sections",
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     return [
       {
