@@ -1,5 +1,6 @@
 import { blurbFor, loadBundledBlurbs, loadSearchArticles } from "~/lib/megillah-data";
 import { loadLiveCatalog } from "~/lib/megillah-live";
+import { accentFor } from "~/lib/megillah-accent";
 import { sectionsForIssue, type IssueSectionGroup } from "~/lib/megillah-sections";
 import { selectThrowbacks } from "~/lib/megillah-text";
 import { decadeLabel } from "~/lib/megillah-public";
@@ -10,6 +11,7 @@ export type ArchiveIssue = ResolvedMegillah & {
   blurb: string | null;
   likeCount: number;
   sections: IssueSectionGroup[];
+  accent: string;
 };
 
 const DECADE_ORDER = ["2020s", "2010s", "2000s", "1990s", "1980s", "Undated"];
@@ -34,6 +36,7 @@ export async function loadArchive() {
       : (blurbFor(megillah.issue) ?? bundled.get(megillah.issue)?.trim() ?? null),
     likeCount: likes.get(megillah.issue) ?? 0,
     sections: sectionsForIssue(catalog.filter((article) => article.issue === megillah.issue)),
+    accent: accentFor(megillah.issue, megillah.accentColor),
   }));
 
   const throwback = selectThrowbacks(

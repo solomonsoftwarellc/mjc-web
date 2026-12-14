@@ -209,7 +209,7 @@ function ArticleDrawer({
   const [pageStart, setPageStart] = useState(String(article.page_start));
   const [pageEnd, setPageEnd] = useState(String(article.page_end));
   const [chosen, setChosen] = useState(article.topics.split(";").filter(Boolean));
-  const [section, setSection] = useState(article.section || "community-news");
+  const [section, setSection] = useState(article.section || "community-updates");
   return (
     <aside className="fixed inset-y-0 right-0 z-40 w-full max-w-md overflow-y-auto border-l bg-background p-6 shadow-xl">
       <div className="flex items-center justify-between">

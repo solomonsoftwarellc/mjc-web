@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { SUBJECT_TAGS, type Mention } from "~/lib/megillah-public";
-import { goodTitle } from "~/lib/megillah-text";
 import { Button } from "~/components/ui/button";
 import BookViewer from "./BookViewer";
 import Comments from "./Comments";
@@ -46,7 +45,7 @@ export default function IssueExperience({
   articles: PublicArticle[];
 }) {
   const router = useRouter();
-  const visibleArticles = articles.filter((article) => goodTitle(article.title));
+  const visibleArticles = articles.filter((article) => article.title.trim().length > 0);
   const { session, authFetch } = useMegillah();
   const [pageNote, setPageNote] = useState(initialPage);
 

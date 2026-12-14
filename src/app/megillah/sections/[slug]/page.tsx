@@ -21,7 +21,7 @@ export default async function SectionPage({ params, searchParams }: { params: Pa
   if (!section) notFound();
   const issueFilter = Number(searchParams.issue);
   const articles = (await loadLiveCatalog())
-    .filter((article) => (article.section || "community-news") === section.slug)
+    .filter((article) => (article.section || "community-updates") === section.slug)
     .filter((article) => !Number.isFinite(issueFilter) || issueFilter <= 0 || article.issue === issueFilter)
     .sort((a, b) => b.issue - a.issue || a.page_start - b.page_start);
   return (

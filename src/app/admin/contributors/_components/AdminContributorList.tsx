@@ -9,7 +9,7 @@ import { contributorPhotoPath, squareJpeg } from "~/app/megillah/_components/Con
 import Initials from "~/app/megillah/_components/Initials";
 import { storageMediaUrl } from "~/lib/megillah-public";
 
-export type AdminPerson = { slug: string; name: string; count: number; photoPath: string; bio: string };
+export type AdminPerson = { slug: string; name: string; count: number; photoPath: string; bio: string; maidenName: string };
 
 export default function AdminContributorList({ people }: { people: AdminPerson[] }) {
   const [user, setUser] = useState<User | null>(null);
@@ -30,14 +30,30 @@ export default function AdminContributorList({ people }: { people: AdminPerson[]
     setMessage(response.ok ? `${alias} now opens the ${canonical} profile.` : "Could not merge those bylines.");
   }
 
-  async function save(slug: string, displayName: string, bio: string, photoPath: string) {
+  async function save(person: AdminPerson, photoPath: string) {
     if (!user) return;
     const response = await fetch("/api/megillah/contributor", {
       method: "POST",
       headers: { Authorization: `Bearer ${await user.getIdToken()}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ slug, displayName, bio, photoPath }),
+      body: JSON.stringify({ slug: person.slug, displayName: person.name, bio: person.bio, photoPath, maidenName: person.maidenName }),
     });
     if (!response.ok) throw new Error("Could not save that profile.");
+  }
+
+  async function saveMaiden(person: AdminPerson, maidenName: string) {
+    if (!user) return;
+    setMessage(null);
+    const response = await fetch("/api/megillah/contributor", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${await user.getIdToken()}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "maiden", slug: person.slug, canonical: person.name, maidenName }),
+    });
+    if (!response.ok) {
+      setMessage("Could not save that maiden name.");
+      return;
+    }
+    setRows((current) => current.map((row) => (row.slug === person.slug ? { ...row, maidenName } : row)));
+    setMessage(maidenName ? `${person.name} is recorded as née ${maidenName.split(" ").pop()}.` : `Cleared the maiden name for ${person.name}.`);
   }
 
   return (
@@ -80,6 +96,22 @@ export default function AdminContributorList({ people }: { people: AdminPerson[]
           <div className="min-w-0 flex-1">
             <Link href={`/megillah/contributors/${person.slug}`} className="font-serif text-xl hover:text-brand">{person.name}</Link>
             <p className="font-sans text-sm text-muted-foreground">{person.count} articles</p>
+            <form
+              className="mt-2 flex flex-wrap items-center gap-2"
+              onSubmit={(event) => {
+                event.preventDefault();
+                const input = event.currentTarget.elements.namedItem("maiden") as HTMLInputElement | null;
+                void saveMaiden(person, input?.value ?? "");
+              }}
+            >
+              <label className="font-sans text-xs text-muted-foreground">
+                Maiden name
+                <input name="maiden" defaultValue={person.maidenName} placeholder="Jane Cohen" className="ml-2 h-9 rounded-md border border-input px-2 font-sans text-sm text-foreground" />
+              </label>
+              <button type="submit" className="h-9 rounded-md border border-border px-3 font-sans text-xs">
+                Add maiden name / merge byline
+              </button>
+            </form>
           </div>
           <label className="font-sans text-sm">
             Photo
@@ -95,7 +127,7 @@ export default function AdminContributorList({ people }: { people: AdminPerson[]
                   const blob = await squareJpeg(file);
                   const path = contributorPhotoPath(person.slug);
                   await uploadBytes(ref(storage, path), blob, { contentType: "image/jpeg" });
-                  await save(person.slug, person.name, person.bio, path);
+                  await save(person, path);
                   setRows((current) => current.map((row) => (row.slug === person.slug ? { ...row, photoPath: path } : row)));
                 })().catch((reason: unknown) => setMessage(reason instanceof Error ? reason.message : "Upload failed"));
               }}
@@ -108,7 +140,7 @@ export default function AdminContributorList({ people }: { people: AdminPerson[]
               onClick={() => {
                 void (async () => {
                   await deleteObject(ref(storage, person.photoPath)).catch(() => undefined);
-                  await save(person.slug, person.name, person.bio, "");
+                  await save(person, "");
                   setRows((current) => current.map((row) => (row.slug === person.slug ? { ...row, photoPath: "" } : row)));
                 })().catch((reason: unknown) => setMessage(reason instanceof Error ? reason.message : "Could not remove the photo."));
               }}

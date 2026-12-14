@@ -9,15 +9,12 @@ const FALLBACK = "No highlight for this issue.";
 export default function FeaturedIssue({ issue }: { issue: ArchiveIssue }) {
   const highlight = issue.blurb?.trim() ? issue.blurb.trim() : null;
   return (
-    <article className="megillah-card mt-8 p-5 sm:p-8">
+    <article className="megillah-card mt-8 p-5 sm:p-8" style={{ "--issue-accent": issue.accent } as React.CSSProperties}>
       <p className="eyebrow text-brand">Latest issue</p>
-      <div className="mt-5 flex flex-col items-start gap-6 sm:flex-row">
-        <IssueCover
-          megillah={issue}
-          priority
-          sizes="(max-width: 640px) 176px, 224px"
-          className="w-44 sm:w-56"
-        />
+      <div className="mt-5 flex min-w-0 flex-col items-start gap-6 sm:flex-row">
+        <div className="w-full min-w-0 max-w-[12.5rem] sm:w-56 sm:max-w-[14rem]">
+          <IssueCover megillah={issue} priority />
+        </div>
         <div className="min-w-0 flex-1">
           <p
             className={`font-serif text-base leading-relaxed sm:text-lg ${

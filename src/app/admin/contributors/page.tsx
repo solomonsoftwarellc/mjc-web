@@ -16,7 +16,7 @@ export default async function AdminContributorsPage() {
       <AdminNav current="/admin/contributors" />
       <h1 className="font-serif text-4xl">Contributors</h1>
       <p className="mt-2 font-sans text-sm text-muted-foreground">
-        Upload a square photo, remove it, or merge two bylines into one profile. Bios are edited on each public profile while you are signed in as an admin. Eddie Levian and Edmond Levian are already one profile.
+        Upload a square photo, remove it, merge two bylines, or record a maiden name. The profile keeps her current name. A full maiden name also becomes an alias, so both bylines open this profile. No maiden names are filled in until you add them.
       </p>
       <AdminContributorList
         people={people.map((person) => {
@@ -27,6 +27,7 @@ export default async function AdminContributorsPage() {
             count: person.count,
             photoPath: typeof profile?.photoPath === "string" ? profile.photoPath : "",
             bio: typeof profile?.bio === "string" ? profile.bio : "",
+            maidenName: typeof profile?.maidenName === "string" ? profile.maidenName : "",
           };
         })}
       />

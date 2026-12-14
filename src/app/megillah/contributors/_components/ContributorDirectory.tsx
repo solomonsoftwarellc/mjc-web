@@ -10,6 +10,7 @@ export type TopicChip = { slug: string; name: string; color: string };
 export type ContributorRow = {
   slug: string;
   name: string;
+  maidenName?: string;
   count: number;
   firstYear: number | null;
   lastYear: number | null;
@@ -29,7 +30,7 @@ export default function ContributorDirectory({ people }: { people: ContributorRo
     return [...found].sort();
   }, [people]);
   const shown = people.filter((person) => {
-    const name = person.name.toLowerCase();
+    const name = `${person.name} ${person.maidenName ?? ""}`.toLowerCase();
     if (query && !name.includes(query.trim().toLowerCase())) return false;
     if (letter && lastName(person.name)[0]?.toUpperCase() !== letter) return false;
     return true;
@@ -77,6 +78,9 @@ export default function ContributorDirectory({ people }: { people: ContributorRo
                     <Portrait name={person.name} photoPath={person.photoPath} className="h-14 w-14 shrink-0 text-lg" />
                     <span className="min-w-0">
                       <span className="block font-serif text-xl leading-tight">{person.name}</span>
+                      {person.maidenName && (
+                        <span className="mt-0.5 block font-sans text-xs text-muted-foreground">née {person.maidenName.split(" ").pop()}</span>
+                      )}
                       <span className="mt-1 block font-sans text-sm text-muted-foreground">
                         {person.count} {person.count === 1 ? "article" : "articles"} · {years}
                       </span>

@@ -40,9 +40,11 @@ export default function BookViewer({
   const [coarse, setCoarse] = useState(false);
   const [zoom, setZoom] = useState(ZOOM_DEFAULT);
   const [stageSize, setStageSize] = useState({ w: 0, h: 0 });
+  const [bar, setBar] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
+  const hideBar = useRef<number | null>(null);
 
   useEffect(() => {
     // A two-page spread only on a wide screen. Phones in landscape stay single-page.
@@ -66,9 +68,19 @@ export default function BookViewer({
   }, [page]);
 
   useEffect(() => {
-    const onFull = () => setFull(document.fullscreenElement === stageRef.current);
+    const onFull = () => {
+      const doc = document as Document & { webkitFullscreenElement?: Element | null };
+      const active = document.fullscreenElement ?? doc.webkitFullscreenElement ?? null;
+      const next = active === stageRef.current;
+      setFull(next);
+      if (!next) setBar(false);
+    };
     document.addEventListener("fullscreenchange", onFull);
-    return () => document.removeEventListener("fullscreenchange", onFull);
+    document.addEventListener("webkitfullscreenchange", onFull as EventListener);
+    return () => {
+      document.removeEventListener("fullscreenchange", onFull);
+      document.removeEventListener("webkitfullscreenchange", onFull as EventListener);
+    };
   }, []);
 
   useEffect(() => {
@@ -161,11 +173,28 @@ export default function BookViewer({
     return () => window.removeEventListener("keydown", onKey);
   }, [full, go, next, prev, pageCount]);
 
+  function showBar() {
+    setBar(true);
+    if (hideBar.current) window.clearTimeout(hideBar.current);
+  }
+
+  function scheduleHideBar() {
+    if (hideBar.current) window.clearTimeout(hideBar.current);
+    hideBar.current = window.setTimeout(() => setBar(false), 700);
+  }
+
   function toggleFull() {
-    const node = stageRef.current;
+    const node = stageRef.current as (HTMLElement & { webkitRequestFullscreen?: () => Promise<void> }) | null;
     if (!node) return;
-    if (document.fullscreenElement === node) void document.exitFullscreen();
-    else void node.requestFullscreen().catch(() => undefined);
+    const doc = document as Document & { webkitFullscreenElement?: Element | null; webkitExitFullscreen?: () => Promise<void> };
+    const active = document.fullscreenElement ?? doc.webkitFullscreenElement ?? null;
+    if (active === node) {
+      const exit = document.exitFullscreen?.bind(document) ?? doc.webkitExitFullscreen?.bind(document);
+      void exit?.();
+      return;
+    }
+    const request = node.requestFullscreen?.bind(node) ?? node.webkitRequestFullscreen?.bind(node);
+    void request?.()?.catch(() => undefined);
   }
 
   const label = shown.length === 2 ? `Pages ${shown[0]}–${shown[1]} of ${pageCount}` : `Page ${shown[0] ?? 1} of ${pageCount}`;
@@ -182,12 +211,17 @@ export default function BookViewer({
     <div
       id="reader"
       ref={stageRef}
-      className={full ? "flex h-[100dvh] max-h-[100dvh] flex-col overflow-hidden bg-[#0b1b33] text-white" : "mt-8"}
+      className={full ? "relative h-[100dvh] w-full overflow-hidden bg-[#0b1b33] text-white" : "mt-8"}
+      onMouseMove={(event) => {
+        if (!full || coarse) return;
+        const rect = event.currentTarget.getBoundingClientRect();
+        if (rect.bottom - event.clientY <= 120) showBar();
+      }}
     >
       <div
         ref={scrollerRef}
         data-stage
-        className={`megillah-stage relative mx-auto w-full ${full ? "h-full min-h-0 flex-1 overflow-auto bg-[#f4efe4]" : "flex items-center justify-center"}`}
+        className={`megillah-stage relative mx-auto w-full ${full ? "absolute inset-0 overflow-auto bg-[#f4efe4]" : "flex items-center justify-center"}`}
         style={full && zoom > 100 ? { touchAction: "pan-x pan-y" } : undefined}
         onTouchStart={(event) => {
           const t = event.changedTouches[0];
@@ -198,10 +232,17 @@ export default function BookViewer({
           const t = event.changedTouches[0];
           touch.current = null;
           if (!start || !t) return;
+          const target = event.target as HTMLElement | null;
+          if (target?.closest("button, input, form, a")) return;
+          const dx = t.clientX - start.x;
+          const dy = t.clientY - start.y;
+          if (full && Math.abs(dx) < 12 && Math.abs(dy) < 12) {
+            setBar((open) => !open);
+            return;
+          }
           // Past fit, the finger is panning the page. At fit or below, a sideways swipe turns it.
           if (zoom > 100) return;
-          const dx = t.clientX - start.x;
-          if (Math.abs(dx) < 40 || Math.abs(t.clientY - start.y) > 80) return;
+          if (Math.abs(dx) < 40 || Math.abs(dy) > 80) return;
           if (dx < 0) next();
           else prev();
         }}
@@ -246,7 +287,21 @@ export default function BookViewer({
           </div>
         )}
       </div>
-      <div className={`mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-2 font-sans text-sm ${full ? "mt-2 px-2 pb-2 text-white" : "mt-4"}`}>
+      <div
+        className={
+          full
+            ? `absolute inset-x-0 bottom-0 z-30 flex flex-nowrap items-center justify-center gap-1 overflow-x-auto bg-[#0b1b33]/80 px-2 py-2 font-sans text-sm text-white shadow-[0_-8px_24px_rgba(0,0,0,0.25)] backdrop-blur transition duration-200 ${
+                bar ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-full opacity-0"
+              }`
+            : "mx-auto mt-4 flex max-w-3xl flex-wrap items-center justify-center gap-2 font-sans text-sm"
+        }
+        onMouseEnter={() => {
+          if (full) showBar();
+        }}
+        onMouseLeave={() => {
+          if (full) scheduleHideBar();
+        }}
+      >
         <button type="button" className="h-11 rounded-md border border-current/20 px-4" onClick={prev} disabled={page <= 1}>
           Previous
         </button>
@@ -295,13 +350,11 @@ export default function BookViewer({
           </>
         )}
       </div>
-      <p className={`mt-2 text-center font-sans text-xs ${full ? "text-white/70" : "text-muted-foreground"}`}>
-        {coarse
-          ? "Swipe to turn the page."
-          : full
-            ? "Arrow keys turn the page. Plus and minus change the zoom."
-            : "Arrow keys turn the page. Press F for full screen."}
-      </p>
+      {!full && (
+        <p className="mt-2 text-center font-sans text-xs text-muted-foreground">
+          {coarse ? "Swipe to turn the page." : "Arrow keys turn the page. Press F for full screen."}
+        </p>
+      )}
     </div>
   );
 }

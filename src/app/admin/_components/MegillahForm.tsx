@@ -56,6 +56,7 @@ export default function MegillahForm({
   const [releaseDate, setReleaseDate] = useState("");
   const [thumbnail, setThumbnail] = useState<File | null>(null);
   const [pdf, setPdf] = useState<File | null>(null);
+  const [accentColor, setAccentColor] = useState("");
   const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
@@ -63,9 +64,11 @@ export default function MegillahForm({
       setIssue(megillahToEdit.issue.toString());
       const date = megillahToEdit.releaseDate;
       setReleaseDate(date ? new Date(date).toISOString().substring(0, 10) : "");
+      setAccentColor(megillahToEdit.accentColor ?? "");
     } else {
       setIssue("");
       setReleaseDate("");
+      setAccentColor("");
     }
     // The file pickers remount empty each time the form opens, so the chosen
     // files must reset with them - otherwise the previous issue's cover and
@@ -83,6 +86,7 @@ export default function MegillahForm({
       releaseDate: releaseDate
         ? new Date(`${releaseDate}T12:00:00.000Z`).toISOString()
         : null,
+      accentColor: /^#[0-9a-fA-F]{6}$/.test(accentColor) ? accentColor : accentColor.trim() ? accentColor.trim() : null,
     };
     setIsSaving(true);
     try {
@@ -129,6 +133,16 @@ export default function MegillahForm({
                 />
               </Field>
             </div>
+            <Field id="accentColor" label="Card accent" hint="Taken from the cover. Change it if the line color is wrong. Use a darkened shade on a bright cover.">
+              <Input
+                id="accentColor"
+                value={accentColor}
+                onChange={(e) => setAccentColor(e.target.value)}
+                className="h-11 text-base"
+                type="text"
+                placeholder="#0d224f"
+              />
+            </Field>
             <Field id="thumbnail" label="Cover image" hint={keepHint}>
               <Input
                 id="thumbnail"

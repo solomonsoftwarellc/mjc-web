@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { loadLiveAuthorAliases, loadLiveCatalog, loadLiveTopics } from "~/lib/megillah-live";
-import { contributorsFromCatalog } from "~/lib/megillah-contributors";
+import { contributorsFromCatalog, neeLabel, withRecordedNames } from "~/lib/megillah-contributors";
 import { formatIssueDate, pageImageUrl } from "~/lib/megillah-public";
 import { firestoreGet } from "~/lib/firestore-rest";
 import SiteShell from "~/components/SiteShell";
@@ -20,9 +20,10 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 export default async function ContributorPage({ params }: { params: Params }) {
   const [catalog, topics, merges] = await Promise.all([loadLiveCatalog(), loadLiveTopics(), loadLiveAuthorAliases()]);
-  const person = contributorsFromCatalog(catalog, merges).find((item) => item.slug === params.slug);
-  if (!person) notFound();
   const profile = await firestoreGet("contributors", params.slug).catch(() => null);
+  const maidenName = typeof profile?.data.maidenName === "string" ? profile.data.maidenName : "";
+  const person = withRecordedNames(contributorsFromCatalog(catalog, merges), merges, [{ slug: params.slug, maidenName }]).find((item) => item.slug === params.slug);
+  if (!person) notFound();
   const displayName = typeof profile?.data.displayName === "string" && profile.data.displayName ? profile.data.displayName : person.name;
   const bio = typeof profile?.data.bio === "string" ? profile.data.bio : "";
   const photoPath = typeof profile?.data.photoPath === "string" ? profile.data.photoPath : "";
@@ -49,6 +50,9 @@ export default async function ContributorPage({ params }: { params: Params }) {
           <Portrait name={displayName} photoPath={photoPath} className="h-24 w-24 text-3xl" />
           <div className="min-w-0 flex-1">
             <h1 className="font-serif text-4xl tracking-tight sm:text-5xl">{displayName}</h1>
+            {neeLabel(person.maidenName) && (
+              <p className="mt-1 font-sans text-sm text-muted-foreground">{neeLabel(person.maidenName)}</p>
+            )}
             {person.aliases.length > 0 && (
               <p className="mt-2 font-sans text-sm text-muted-foreground">Also signed {person.aliases.join(", ")}</p>
             )}

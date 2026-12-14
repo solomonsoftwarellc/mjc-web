@@ -454,7 +454,7 @@ export function isCleanByline(name: string) {
 
 function cleanByline(name: string) {
   if (!/^[A-Z][a-z'’.-]+(?:\s+[A-Z][a-z'’.-]+){1,2}$/.test(name)) return false;
-  if (/staff|committee|editor|megillah|board/i.test(name)) return false;
+  if (/staff|committee|editor|megillah|board|council|synagogue|organization/i.test(name)) return false;
   const words = name.toLowerCase().split(/\s+/);
   const common = new Set(
     "creating lasting impact very important special edition community values family career financial goals life market delivering housing young about after before during through under over into more most other such than then them these those what when where which while will would year years your our their this that with from".split(" "),

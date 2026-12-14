@@ -6,4 +6,6 @@ export type Megillah = {
   thumbnailPath: string | null;
   thumbnailPathOnFirebaseStorage: string | null;
   pdfPathOnFirebaseStorage?: string | null;
+  /** Line color taken from the cover. An admin can replace the precomputed value. */
+  accentColor?: string | null;
 };

@@ -15,15 +15,10 @@ export default function IssueCard({
 }) {
   const highlight = issue.blurb?.trim() ? issue.blurb.trim() : null;
   return (
-    <li className="megillah-card p-4 sm:p-5">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-5">
-        <Link href={`/megillah/${issue.issue}`} className="shrink-0">
-          <IssueCover
-            megillah={issue}
-            priority={priority}
-            sizes="(max-width: 640px) 128px, 192px"
-            className="w-32 sm:w-44"
-          />
+    <li className="megillah-card p-4 sm:p-5" style={{ "--issue-accent": issue.accent } as React.CSSProperties}>
+      <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-start sm:gap-5">
+        <Link href={`/megillah/${issue.issue}`} className="block w-full min-w-0 max-w-[10.5rem] sm:w-[11.5rem] sm:max-w-[11.5rem]">
+          <IssueCover megillah={issue} priority={priority} />
         </Link>
         <div className="min-w-0 flex-1">
           <Link href={`/megillah/${issue.issue}`} className="group block">

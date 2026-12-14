@@ -78,7 +78,7 @@ function ThrowbackPicture({ item }: { item: Shown }) {
         src={src}
         alt=""
         loading="lazy"
-        className="aspect-[3/4] h-56 w-full object-cover object-top sm:h-full"
+        className="block h-auto max-h-72 w-full max-w-full object-contain sm:max-w-[13rem]"
         onError={() => {
           if (item.coverUrl && src !== item.coverUrl) setSrc(item.coverUrl);
         }}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { blurbFor, loadBundledBlurbs, loadIssueIndex } from "~/lib/megillah-data";
-import { applyArticleEdit, tagText, type ArticleEdit } from "~/lib/megillah-text";
+import { loadLiveCatalog } from "~/lib/megillah-live";
 import { formatIssueDate, storageMediaUrl } from "~/lib/megillah-public";
 import { firestoreQuery } from "~/lib/firestore-rest";
 import { getLikeCounts, getMegillah } from "~/lib/megillahs";
@@ -59,13 +59,10 @@ export default async function IssuePage({
   const requested = Number(searchParams.page);
   const initialPage =
     Number.isInteger(requested) && requested > 0 ? requested : 1;
-  const [likes, edits, blurbs] = await Promise.all([
+  const [likes, blurbs, catalog] = await Promise.all([
     getLikeCounts(),
-    firestoreQuery({
-      collectionId: "megillahArticleEdits",
-      where: { field: "issue", value: issue },
-    }).catch(() => []),
     firestoreQuery({ collectionId: "megillahBlurbs" }).catch(() => []),
+    loadLiveCatalog(),
   ]);
   const overrides = new Map<number, string>();
   for (const row of blurbs) {
@@ -77,28 +74,18 @@ export default async function IssuePage({
     ? override ? override : null
     : blurbFor(issue, undefined) ?? bundled.get(issue) ?? null;
 
-  const editById = new Map(edits.map((edit) => [edit.id, edit.data]));
-  const articles = (index?.articles ?? []).map((article) => {
-    const raw = editById.get(article.id);
-    const edit: ArticleEdit | null = raw
-      ? {
-          title: typeof raw.title === "string" ? raw.title : undefined,
-          authors: stringList(raw.authors),
-          tags: stringList(raw.tags),
-          people: stringList(raw.people),
-        }
-      : null;
-    const merged = applyArticleEdit(article, edit);
-    return {
-      id: merged.id,
-      title: merged.title,
-      authors: merged.authors,
-      pageStart: merged.pageStart,
-      pageEnd: merged.pageEnd,
-      tags: tagText(merged.title, merged.text),
-      mentions: merged.mentions,
-    };
-  });
+  const articles = catalog
+    .filter((article) => article.issue === issue)
+    .sort((a, b) => a.page_start - b.page_start)
+    .map((article) => ({
+      id: article.article_id,
+      title: article.title,
+      authors: article.authors ? article.authors.split(/\s*(?:;|&)\s*/).map((name) => name.trim()).filter(Boolean) : [],
+      pageStart: article.page_start,
+      pageEnd: article.page_end,
+      tags: [] as string[],
+      mentions: [],
+    }));
 
   const release =
     megillah.releaseDate instanceof Date
@@ -123,8 +110,4 @@ export default async function IssuePage({
       />
     </SiteShell>
   );
-}
-
-function stringList(value: unknown) {
-  return Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : undefined;
 }

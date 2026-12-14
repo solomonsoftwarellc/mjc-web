@@ -1,5 +1,5 @@
 import { issueYear } from "./megillah-public";
-import { fold, isCleanByline, looseKey, slugify } from "./megillah-text";
+import { clipByline, fold, isCleanByline, looseKey, slugify } from "./megillah-text";
 
 export type AuthorMerge = { canonical: string; aliases: string[] };
 
@@ -15,8 +15,10 @@ export type ContributorArticle = {
 export type Contributor = {
   slug: string;
   name: string;
-  /** Other spellings folded into this profile. */
+  /** Other spellings folded into this profile, including a maiden-name byline. */
   aliases: string[];
+  /** Full maiden name when an editor has recorded one. Display uses the surname, as "née Cohen". */
+  maidenName?: string;
   count: number;
   firstYear: number | null;
   lastYear: number | null;
@@ -57,16 +59,23 @@ export function contributorsFromCatalog(
 ): Contributor[] {
   const rows: BylineRow[] = [];
   for (const article of articles) {
-    if (!article.authors || !isCleanByline(article.authors)) continue;
-    rows.push({
-      author: article.authors,
-      title: article.title,
-      issue: article.issue,
-      issueDate: article.date,
-      page: article.page_start,
-      snippet: article.summary,
-      topics: (article.topics ?? "").split(";").map((topic) => topic.trim()).filter(Boolean),
-    });
+    const names = (article.authors ?? "")
+      .split(/\s*(?:;|&|\band\b)\s*/i)
+      .map((name) => name.replace(/^(?:submitted|co-authored|written)\s+by\s+/i, "").trim())
+      .filter(Boolean);
+    for (const name of names) {
+      const clipped = clipByline(name) ?? name;
+      if (!isCleanByline(clipped)) continue;
+      rows.push({
+        author: clipped,
+        title: article.title,
+        issue: article.issue,
+        issueDate: article.date,
+        page: article.page_start,
+        snippet: article.summary,
+        topics: (article.topics ?? "").split(";").map((topic) => topic.trim()).filter(Boolean),
+      });
+    }
   }
   return groupBylines(rows, merges);
 }
@@ -118,6 +127,34 @@ export function contributorSlug(name: string) {
 export function lastName(name: string) {
   const parts = name.split(/\s+/);
   return parts[parts.length - 1] ?? name;
+}
+
+/** "Jane Cohen" is shown as "née Cohen". An empty value stays hidden. */
+export function neeLabel(maidenName: string | undefined | null): string | null {
+  const cleaned = (maidenName ?? "").replace(/\s+/g, " ").trim();
+  if (!cleaned) return null;
+  const surname = cleaned.split(" ").filter(Boolean).pop();
+  return surname ? `née ${surname}` : null;
+}
+
+/** Attach a recorded maiden name, and every alias that already points at this profile. */
+export function withRecordedNames(
+  people: Contributor[],
+  merges: AuthorMerge[] = [],
+  maidens: { slug: string; maidenName: string }[] = [],
+): Contributor[] {
+  const maidenBySlug = new Map(maidens.filter((row) => row.maidenName.trim()).map((row) => [row.slug, row.maidenName.trim()]));
+  return people.map((person) => {
+    const extra = merges
+      .filter((merge) => fold(merge.canonical) === fold(person.name))
+      .flatMap((merge) => merge.aliases);
+    const aliases = [...person.aliases];
+    for (const alias of extra) {
+      if (alias && alias !== person.name && !aliases.some((item) => fold(item) === fold(alias))) aliases.push(alias);
+    }
+    const maidenName = maidenBySlug.get(person.slug) ?? person.maidenName ?? "";
+    return maidenName ? { ...person, aliases, maidenName } : { ...person, aliases };
+  });
 }
 
 export function personKey(name: string): string | null {

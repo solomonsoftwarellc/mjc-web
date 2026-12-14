@@ -1,0 +1,644 @@
+{
+  "generatedAt": "2026-12-14T20:08:27.007Z",
+  "contributors": [
+    {
+      "name": "Daniel Agalar",
+      "slug": "agalar-daniel",
+      "count": 1,
+      "firstYear": 2002,
+      "lastYear": 2002,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Ephraim Aminoff",
+      "slug": "aminoff-efraim",
+      "count": 1,
+      "firstYear": 2026,
+      "lastYear": 2026,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Jonathan Aminoff",
+      "slug": "aminoff-jonathan",
+      "count": 1,
+      "firstYear": 1996,
+      "lastYear": 1996,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Feloria Asher",
+      "slug": "asher-feloria",
+      "count": 1,
+      "firstYear": 2000,
+      "lastYear": 2000,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Laleh Asher",
+      "slug": "asher-laleh",
+      "count": 1,
+      "firstYear": 2001,
+      "lastYear": 2001,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Maggie Banilevi",
+      "slug": "banilevi-maggie",
+      "count": 1,
+      "firstYear": 2025,
+      "lastYear": 2025,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Rama Bassalali",
+      "slug": "bassalali-rama",
+      "count": 1,
+      "firstYear": 2026,
+      "lastYear": 2026,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Ilan Bassali",
+      "slug": "bassali-ilan",
+      "count": 1,
+      "firstYear": 2026,
+      "lastYear": 2026,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Jeremy Bassali",
+      "slug": "bassali-jeremy",
+      "count": 1,
+      "firstYear": 2023,
+      "lastYear": 2023,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Yael Bassali",
+      "slug": "bassali-yael",
+      "count": 1,
+      "firstYear": 2026,
+      "lastYear": 2026,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Robert Bichoupan",
+      "slug": "bixupan-robert",
+      "count": 1,
+      "firstYear": 2003,
+      "lastYear": 2003,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Yosef Bitton",
+      "slug": "bitton-yosef",
+      "count": 3,
+      "firstYear": 2008,
+      "lastYear": 2023,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Anna Carmi",
+      "slug": "carmi-anna",
+      "count": 1,
+      "firstYear": 1998,
+      "lastYear": 1998,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Anna Carmili",
+      "slug": "carmili-anna",
+      "count": 1,
+      "firstYear": 1997,
+      "lastYear": 1997,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Herzl Cohanpour",
+      "slug": "cohanpur-herzl",
+      "count": 1,
+      "firstYear": 1991,
+      "lastYear": 1991,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Dina Coopersmith",
+      "slug": "cupersmith-dina",
+      "count": 1,
+      "firstYear": 2003,
+      "lastYear": 2003,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Robert Davoodzadeh",
+      "slug": "davudzadeh-robert",
+      "count": 1,
+      "firstYear": 2005,
+      "lastYear": 2005,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Nancy Dilamani",
+      "slug": "dilamani-nancy",
+      "count": 1,
+      "firstYear": 1992,
+      "lastYear": 1992,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Aiden Dilmanian",
+      "slug": "dilmanian-aiden",
+      "count": 1,
+      "firstYear": 2026,
+      "lastYear": 2026,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Behrouz Dilmanian",
+      "slug": "dilmanian-behruz",
+      "count": 2,
+      "firstYear": 1998,
+      "lastYear": 2009,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Jasmine Dilmanian",
+      "slug": "dilmanian-jasmine",
+      "count": 1,
+      "firstYear": 2010,
+      "lastYear": 2010,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Rehraus Dilmanian",
+      "slug": "dilmanian-rehraus",
+      "count": 1,
+      "firstYear": 1998,
+      "lastYear": 1998,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Nora Ebrani",
+      "slug": "ebrani-nora",
+      "count": 2,
+      "firstYear": 1998,
+      "lastYear": 2000,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "David Eshagh",
+      "slug": "eshag-david",
+      "count": 2,
+      "firstYear": 2000,
+      "lastYear": 2004,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Adam Etessami",
+      "slug": "etessami-adam",
+      "count": 3,
+      "firstYear": 2024,
+      "lastYear": 2026,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Isaac Etessami",
+      "slug": "etessami-isac",
+      "count": 1,
+      "firstYear": 1994,
+      "lastYear": 1994,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Jahanguir Etessami",
+      "slug": "etessami-jahanguir",
+      "count": 1,
+      "firstYear": 1994,
+      "lastYear": 1994,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Janet Etessami",
+      "slug": "etessami-janet",
+      "count": 2,
+      "firstYear": 1992,
+      "lastYear": 1996,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Mehran Etessami",
+      "slug": "etessami-mehran",
+      "count": 7,
+      "firstYear": 1994,
+      "lastYear": 2012,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Melissa Ghafarian",
+      "slug": "gafarian-melissa",
+      "count": 1,
+      "firstYear": 1996,
+      "lastYear": 1996,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Sammy Hajibai",
+      "slug": "hajibai-sammy",
+      "count": 1,
+      "firstYear": 2026,
+      "lastYear": 2026,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Rodney Hakim",
+      "slug": "hakim-rodney",
+      "count": 2,
+      "firstYear": 2008,
+      "lastYear": 2011,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Kevin Hakimi",
+      "slug": "hakimi-kevin",
+      "count": 1,
+      "firstYear": 2022,
+      "lastYear": 2022,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Todd Hakimi",
+      "slug": "hakimi-todd",
+      "count": 1,
+      "firstYear": 1999,
+      "lastYear": 1999,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Eric Hakimian",
+      "slug": "hakimian-eric",
+      "count": 3,
+      "firstYear": 1994,
+      "lastYear": 2000,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Itai Hakimian",
+      "slug": "hakimian-itai",
+      "count": 1,
+      "firstYear": 2026,
+      "lastYear": 2026,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Justin Hakimian",
+      "slug": "hakimian-justin",
+      "count": 1,
+      "firstYear": 1996,
+      "lastYear": 1996,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Leah Hakimian",
+      "slug": "hakimian-leah",
+      "count": 1,
+      "firstYear": 1999,
+      "lastYear": 1999,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Levid Hakimian",
+      "slug": "hakimian-levid",
+      "count": 1,
+      "firstYear": 1996,
+      "lastYear": 1996,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Michael Hakimian",
+      "slug": "hakimian-mixael",
+      "count": 1,
+      "firstYear": 2026,
+      "lastYear": 2026,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Nancy Hakimian",
+      "slug": "hakimian-nancy",
+      "count": 1,
+      "firstYear": 2006,
+      "lastYear": 2006,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Pari Hakimian",
+      "slug": "hakimian-pari",
+      "count": 1,
+      "firstYear": 2026,
+      "lastYear": 2026,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Pierce Hakimian",
+      "slug": "hakimian-pierce",
+      "count": 1,
+      "firstYear": 2023,
+      "lastYear": 2023,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Benny Hematian",
+      "slug": "hematian-benny",
+      "count": 2,
+      "firstYear": 1995,
+      "lastYear": 2000,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Nadav Hematian",
+      "slug": "hematian-nadav",
+      "count": 1,
+      "firstYear": 2023,
+      "lastYear": 2023,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Farshad Kalaty",
+      "slug": "kalaty-farshad",
+      "count": 1,
+      "firstYear": 2025,
+      "lastYear": 2025,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Kami Kalaty",
+      "slug": "kalaty-kami",
+      "count": 1,
+      "firstYear": 2011,
+      "lastYear": 2011,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Bahman Kamali",
+      "slug": "kamali-bahman",
+      "count": 1,
+      "firstYear": 1994,
+      "lastYear": 1994,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Berard Kaplan",
+      "slug": "kaplan-berard",
+      "count": 1,
+      "firstYear": 1999,
+      "lastYear": 1999,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Mansour Karimzadeh",
+      "slug": "karimzadeh-mansur",
+      "count": 3,
+      "firstYear": 2002,
+      "lastYear": 2004,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Mark Karimzadeh",
+      "slug": "karimzadeh-mark",
+      "count": 2,
+      "firstYear": 1994,
+      "lastYear": 2004,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Jessica Kashizadeh",
+      "slug": "kashizadeh-jessica",
+      "count": 1,
+      "firstYear": 2006,
+      "lastYear": 2006,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Hayyim Kassorla",
+      "slug": "kassorla-hayyim",
+      "count": 1,
+      "firstYear": 2001,
+      "lastYear": 2001,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Eddie Levian",
+      "slug": "levian-eddie",
+      "count": 2,
+      "firstYear": 2003,
+      "lastYear": 2022,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Nabila Levian",
+      "slug": "levian-nabila",
+      "count": 1,
+      "firstYear": 2004,
+      "lastYear": 2004,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Farshid Liviem",
+      "slug": "liviem-farshid",
+      "count": 1,
+      "firstYear": 1996,
+      "lastYear": 1996,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Ryan Liviem",
+      "slug": "liviem-ryan",
+      "count": 1,
+      "firstYear": 2023,
+      "lastYear": 2023,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Hanna Mordekhai",
+      "slug": "mordexai-hanna",
+      "count": 1,
+      "firstYear": 2026,
+      "lastYear": 2026,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Jacob Namdar",
+      "slug": "namdar-jacob",
+      "count": 1,
+      "firstYear": 2022,
+      "lastYear": 2022,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Ronit Namdar",
+      "slug": "namdar-ronit",
+      "count": 1,
+      "firstYear": 1994,
+      "lastYear": 1994,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Ania Nassimi",
+      "slug": "nassimi-ania",
+      "count": 1,
+      "firstYear": 2026,
+      "lastYear": 2026,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Edward Nassimi",
+      "slug": "nassimi-edward",
+      "count": 2,
+      "firstYear": 2001,
+      "lastYear": 2001,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Rodney Nassimian",
+      "slug": "nassimian-rodney",
+      "count": 1,
+      "firstYear": 2023,
+      "lastYear": 2023,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Gabriella Nassimiha",
+      "slug": "nassimiha-gabriella",
+      "count": 1,
+      "firstYear": 2025,
+      "lastYear": 2025,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Dana Rafinia",
+      "slug": "rafinia-dana",
+      "count": 1,
+      "firstYear": 1998,
+      "lastYear": 1998,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Esther Rahimi",
+      "slug": "rahimi-esther",
+      "count": 1,
+      "firstYear": 1998,
+      "lastYear": 1998,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Shahrouz Rahmanan",
+      "slug": "rahmanan-shahruz",
+      "count": 1,
+      "firstYear": 1995,
+      "lastYear": 1995,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Tiffany Rahmanan",
+      "slug": "rahmanan-tiffany",
+      "count": 1,
+      "firstYear": 1995,
+      "lastYear": 1995,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Natalie Rahmani",
+      "slug": "rahmani-natalie",
+      "count": 1,
+      "firstYear": 2005,
+      "lastYear": 2005,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Adam Sabzevari",
+      "slug": "sabzevari-adam",
+      "count": 1,
+      "firstYear": 2026,
+      "lastYear": 2026,
+      "aliases": [],
+      "maidenName": ""
+    },
+    {
+      "name": "Ilan Zabihi",
+      "slug": "zabihi-ilan",
+      "count": 1,
+      "firstYear": 2009,
+      "lastYear": 2009,
+      "aliases": [],
+      "maidenName": ""
+    }
+  ]
+}

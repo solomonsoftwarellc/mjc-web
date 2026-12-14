@@ -30,6 +30,25 @@ assert.equal(issue.issues[0]?.issue, 104);
 assert.equal(issue.people.length, 0);
 
 const topic = searchEntities(articles, { q: "Torah", merges, topics: [{ slug: "torah-holidays", name: "Torah & Holidays" }] });
-assert.ok(topic.topics.some((item) => item.name === "Torah & Religion" && item.kind === "section"));
+assert.ok(topic.topics.some((item) => item.name === "Torah & Holidays" && item.kind === "topic"));
+
+const humor = searchEntities(articles, { q: "Humor", merges });
+assert.ok(humor.topics.some((item) => item.name === "Humor" && item.kind === "section"));
+
+const maidenArticles = [
+  ...articles,
+  { title: "A letter home", authors: "Jane Cohen", issue: 40, date: "1992-01-01T05:00:00.000Z", page_start: 4, summary: "", topics: "", section: "feature-editorials" },
+  { title: "After the wedding", authors: "Jane Etessami", issue: 70, date: "2002-01-01T05:00:00.000Z", page_start: 6, summary: "", topics: "", section: "feature-editorials" },
+];
+const maidenMerges = [...merges, { canonical: "Jane Etessami", aliases: ["Jane Cohen"] }];
+const byMaiden = searchEntities(maidenArticles, {
+  q: "Jane Cohen",
+  merges: maidenMerges,
+  maidens: [{ slug: "etessami-jane", maidenName: "Jane Cohen" }],
+});
+assert.deepEqual(byMaiden.people.map((person) => person.name), ["Jane Etessami"]);
+assert.equal(byMaiden.people.some((person) => person.name === "Janet Etessami"), false);
+const byMarried = searchEntities(maidenArticles, { q: "Jane Etessami", merges: maidenMerges, maidens: [{ slug: "etessami-jane", maidenName: "Jane Cohen" }] });
+assert.deepEqual(byMarried.people.map((person) => person.name), ["Jane Etessami"]);
 
 console.log("megillah-sections tests passed");
