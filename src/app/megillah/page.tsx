@@ -28,12 +28,12 @@ export default async function MegillahPage() {
         title="Megillah"
         lede="The magazine of our community, in photographs and words."
       />
+      <SearchBox className="mt-6" />
       {latest ? (
         <FeaturedIssue issue={latest} />
       ) : (
         <p className="mt-16 text-muted-foreground">No issues yet.</p>
       )}
-      <SearchBox className="mt-10" />
       {recent.length > 0 && (
         <section aria-label="Recent issues" className="mt-10">
           <h2 className="megillah-rule font-serif text-3xl">Recent issues</h2>

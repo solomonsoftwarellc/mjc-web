@@ -9,6 +9,7 @@ import { Button } from "~/components/ui/button";
 import { pageImageUrl, formatIssueDate } from "~/lib/megillah-public";
 import type { LiveArticle } from "~/lib/megillah-live";
 import type { TopicDef } from "~/lib/megillah-catalog";
+import { SECTIONS } from "~/lib/megillah-sections";
 import { toCsv } from "~/lib/megillah-catalog";
 
 const PAGE_SIZE = 40;
@@ -208,6 +209,7 @@ function ArticleDrawer({
   const [pageStart, setPageStart] = useState(String(article.page_start));
   const [pageEnd, setPageEnd] = useState(String(article.page_end));
   const [chosen, setChosen] = useState(article.topics.split(";").filter(Boolean));
+  const [section, setSection] = useState(article.section || "community-news");
   return (
     <aside className="fixed inset-y-0 right-0 z-40 w-full max-w-md overflow-y-auto border-l bg-background p-6 shadow-xl">
       <div className="flex items-center justify-between">
@@ -247,6 +249,11 @@ function ArticleDrawer({
           ))}
         </div>
       </fieldset>
+      <label className="mt-3 block font-sans text-sm">Section
+        <select value={section} onChange={(event) => setSection(event.target.value)} className="mt-1 h-10 w-full rounded-md border px-2">
+          {SECTIONS.map((item) => <option key={item.slug} value={item.slug}>{item.name}</option>)}
+        </select>
+      </label>
       <label className="mt-3 block font-sans text-sm">Summary
         <textarea value={summary} onChange={(event) => setSummary(event.target.value)} rows={4} className="mt-1 w-full rounded-md border px-2 py-1" />
       </label>
@@ -263,6 +270,7 @@ function ArticleDrawer({
         authors,
         summary,
         topics: chosen.join(";"),
+        section,
         page_start: Number(pageStart) || article.page_start,
         page_end: Number(pageEnd) || article.page_end,
       })}>Save</Button>

@@ -17,7 +17,10 @@ export default async function TopicsPage() {
   const catalog = await loadLiveCatalog();
   return (
     <SiteShell archive>
-      <MegillahHeading title="Topics" lede="The archive, gathered by what the articles are about." />
+      <MegillahHeading title="Topics" lede="Finer subjects inside the magazine. The broader groups are on Sections." />
+      <p className="mt-4 font-sans text-sm">
+        <Link href="/megillah/sections" className="text-brand hover:underline">Browse the twelve sections</Link>
+      </p>
       <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {topics.map((topic) => {
           const rows = catalog.filter((article) => article.topics.split(";").includes(topic.slug) && article.confidence !== "low");

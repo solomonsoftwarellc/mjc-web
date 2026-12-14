@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ArchiveIssue } from "~/lib/megillah-archive";
-import HighlightList from "./HighlightList";
+import SectionList from "./SectionList";
 import LikeButton from "./LikeButton";
 import { IssueCover } from "./MegillahItem/MegillahItem";
 
@@ -35,7 +35,7 @@ export default function IssueCard({
               {highlight ?? FALLBACK}
             </p>
           </Link>
-          <HighlightList issue={issue.issue} entries={issue.highlights} compact />
+          <SectionList issue={issue.issue} sections={issue.sections} />
           <div className="mt-3">
             <LikeButton issue={issue.issue} initialCount={issue.likeCount} align="start" />
           </div>

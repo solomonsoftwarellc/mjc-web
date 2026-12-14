@@ -31,6 +31,7 @@ export function articleFromFields(id: string, data: Record<string, unknown>): Li
     authors: String(data.authors ?? ""),
     contributor_slugs: String(data.contributorSlugs ?? ""),
     topics: topics.join(";"),
+    section: typeof data.section === "string" && data.section ? data.section : "community-news",
     summary: String(data.summary ?? ""),
     confidence: asConfidence(data.confidence),
     reviewed: data.reviewed === true,
@@ -49,6 +50,7 @@ export function articleToFields(article: LiveArticle): Record<string, unknown> {
     authors: article.authors,
     contributorSlugs: article.contributor_slugs,
     topics: article.topics.split(";").filter(Boolean),
+    section: article.section || "community-news",
     summary: article.summary,
     confidence: article.confidence,
     reviewed: article.reviewed,
@@ -98,7 +100,7 @@ async function readTopics(): Promise<TopicDef[]> {
   return loadTopics();
 }
 
-export const loadLiveCatalog = unstable_cache(readArticles, ["megillah-articles-v1"], {
+export const loadLiveCatalog = unstable_cache(readArticles, ["megillah-articles-v2"], {
   revalidate: 60,
   tags: ["megillah-catalog"],
 });

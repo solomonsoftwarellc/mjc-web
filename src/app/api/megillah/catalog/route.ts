@@ -4,6 +4,7 @@ import { contributorSlug, personKey } from "~/lib/megillah-contributors";
 import { asErrorResponse, json, requireAdmin } from "~/lib/megillah-server";
 import { firestoreCommit, firestoreGet, firestoreSet } from "~/lib/firestore-rest";
 import { loadTopics } from "~/lib/megillah-data";
+import { isSectionSlug } from "~/lib/megillah-sections";
 import { articleFromFields, articleToFields, type LiveArticle } from "~/lib/megillah-live";
 
 export const dynamic = "force-dynamic";
@@ -13,6 +14,7 @@ function refresh() {
   revalidateTag("megillah-topics");
   revalidatePath("/megillah");
   revalidatePath("/megillah/topics");
+  revalidatePath("/megillah/sections");
   revalidatePath("/megillah/contributors");
   revalidatePath("/admin/articles");
 }
@@ -51,6 +53,7 @@ export async function POST(request: Request) {
           const topics = patch.topics.split(";").map((item) => item.trim()).filter((item) => allowed.has(item)).slice(0, 3);
           patch.topics = topics.join(";");
         }
+        if (patch.section && !isSectionSlug(patch.section)) patch.section = article.section;
         article = stamp(article, admin.email ?? "", patch);
       }
       if (body.addTopic && allowed.has(body.addTopic)) {

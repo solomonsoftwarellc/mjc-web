@@ -7,6 +7,7 @@ const LINKS = [
   { href: "/megillah", label: "Home" },
   { href: "/megillah/today", label: "Today in Megillah" },
   { href: "/megillah/issues", label: "All issues" },
+  { href: "/megillah/sections", label: "Sections" },
   { href: "/megillah/topics", label: "Topics" },
   { href: "/megillah/contributors", label: "Contributors" },
 ];

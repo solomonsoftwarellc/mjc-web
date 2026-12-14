@@ -1,0 +1,76 @@
+{
+  "sections": [
+    {
+      "slug": "editorials-opinion",
+      "name": "Editorials & Opinion",
+      "color": "#3f3a64",
+      "description": "Editorials, letters, and argued points of view."
+    },
+    {
+      "slug": "dating-marriage",
+      "name": "Dating & Marriage",
+      "color": "#8c3a4b",
+      "description": "Dating, shidduch, and marriage."
+    },
+    {
+      "slug": "family-parenting",
+      "name": "Family & Parenting",
+      "color": "#6b4c7a",
+      "description": "Parents, children, and life at home."
+    },
+    {
+      "slug": "torah-religion",
+      "name": "Torah & Religion",
+      "color": "#1d4e89",
+      "description": "Torah, holidays, the kanissa, and Jewish practice."
+    },
+    {
+      "slug": "education-youth",
+      "name": "Education & Youth",
+      "color": "#3d5a80",
+      "description": "School, college, Talmud Torah, and youth programs."
+    },
+    {
+      "slug": "personal-stories",
+      "name": "Personal Stories",
+      "color": "#1e4d6b",
+      "description": "Interviews and first-person accounts."
+    },
+    {
+      "slug": "engagements-simchas",
+      "name": "Engagements & Simchas",
+      "color": "#9a3412",
+      "description": "Engagements, weddings, births, and other simchas."
+    },
+    {
+      "slug": "organization-reports",
+      "name": "Organization & Committee Reports",
+      "color": "#0d224f",
+      "description": "Synagogue boards, the central board, and committee reports."
+    },
+    {
+      "slug": "community-news",
+      "name": "Community News & Events",
+      "color": "#355070",
+      "description": "News, events, and the rest of community life."
+    },
+    {
+      "slug": "history-heritage",
+      "name": "History & Heritage",
+      "color": "#7c4a2d",
+      "description": "Mashhad, Iran, and the story of this community."
+    },
+    {
+      "slug": "health-wellness",
+      "name": "Health & Wellness",
+      "color": "#0e7490",
+      "description": "Medicine, wellness, and caring for the body."
+    },
+    {
+      "slug": "photo-spreads",
+      "name": "Photo Spreads",
+      "color": "#8a5a00",
+      "description": "Photo pages and pictured events."
+    }
+  ]
+}

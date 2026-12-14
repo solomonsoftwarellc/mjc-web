@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ArchiveIssue } from "~/lib/megillah-archive";
 import LikeButton from "./LikeButton";
-import HighlightList from "./HighlightList";
+import SectionList from "./SectionList";
 import { IssueCover } from "./MegillahItem/MegillahItem";
 
 const FALLBACK = "No highlight for this issue.";
@@ -26,7 +26,7 @@ export default function FeaturedIssue({ issue }: { issue: ArchiveIssue }) {
           >
             {highlight ?? FALLBACK}
           </p>
-          <HighlightList issue={issue.issue} entries={issue.highlights} compact />
+          <SectionList issue={issue.issue} sections={issue.sections} />
           <div className="mt-5 flex flex-wrap items-center gap-4">
             <Link
               href={`/megillah/${issue.issue}`}

@@ -1,4 +1,5 @@
 import type { Article } from "./megillah-public";
+import { classifySection } from "./megillah-sections";
 import { acceptByline, classifyBlock, displayTitle, extractByline, fold, headingFromText, isCleanByline } from "./megillah-text";
 import { contributorSlug, personKey } from "./megillah-contributors";
 
@@ -21,6 +22,8 @@ export type CatalogArticle = {
   authors: string;
   contributor_slugs: string;
   topics: string;
+  /** One broad section. See SECTIONS in megillah-sections.ts. */
+  section: string;
   summary: string;
   confidence: Confidence;
 };
@@ -93,6 +96,7 @@ export function catalogRow(
     authors: author ?? "",
     contributor_slugs: slug,
     topics: judged.topics.join(";"),
+    section: classifySection({ title: article.title, topics: judged.topics.join(";"), summary: judged.summary }),
     summary: judged.summary,
     confidence: judged.confidence,
   };
@@ -109,6 +113,7 @@ export function toCsv(rows: CatalogArticle[]): string {
     "authors",
     "contributor_slugs",
     "topics",
+    "section",
     "summary",
     "confidence",
   ];
