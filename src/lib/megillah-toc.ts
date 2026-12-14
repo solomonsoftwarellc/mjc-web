@@ -24,9 +24,19 @@ export function highlightEntries(
 ): Highlight[] {
   const printed = parsePrintedContents(pages);
   const fromContents = printed.length >= 3 ? resolvePrinted(printed, pages) : [];
-  const chosen = (fromContents.length >= 2 ? fromContents : fallbackHeadings(articles))
-    .filter((entry) => keepHighlight(entry.title))
-    .slice(0, limit);
+  const fromToc = fromContents.filter((entry) => keepHighlight(entry.title));
+  const seen = new Set(fromToc.map((entry) => fold(entry.title)));
+  const filled = [...fromToc];
+  if (filled.length < 6) {
+    for (const entry of fallbackHeadings(articles)) {
+      const key = fold(entry.title);
+      if (seen.has(key) || filled.some((item) => item.page === entry.page)) continue;
+      seen.add(key);
+      filled.push(entry);
+      if (filled.length >= 6) break;
+    }
+  }
+  const chosen = (filled.length > 0 ? filled : fallbackHeadings(articles)).slice(0, limit);
   if (chosen.length < 1) return [];
   return chosen
     .map((entry) => {

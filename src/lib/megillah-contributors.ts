@@ -1,6 +1,8 @@
 import { issueYear } from "./megillah-public";
 import { fold, isCleanByline, looseKey, slugify } from "./megillah-text";
 
+export type AuthorMerge = { canonical: string; aliases: string[] };
+
 export type ContributorArticle = {
   title: string;
   issue: number;
@@ -28,8 +30,30 @@ export type BylineRow = ContributorArticle & { author: string };
  * and the surname both match. Different first names stay separate, even
  * when the surname is the same.
  */
+export function canonicalName(name: string, merges: AuthorMerge[] = []): string {
+  const folded = fold(name);
+  for (const merge of merges) {
+    if (fold(merge.canonical) === folded || merge.aliases.some((alias) => fold(alias) === folded)) return merge.canonical;
+  }
+  return name;
+}
+
+export function mergeAliasLists(file: AuthorMerge[], extra: { alias: string; canonical: string }[]): AuthorMerge[] {
+  const map = new Map<string, AuthorMerge>();
+  for (const item of file) map.set(fold(item.canonical), { canonical: item.canonical, aliases: [...item.aliases] });
+  for (const item of extra) {
+    if (!item.alias || !item.canonical || fold(item.alias) === fold(item.canonical)) continue;
+    const key = fold(item.canonical);
+    const existing = map.get(key) ?? { canonical: item.canonical, aliases: [] };
+    if (!existing.aliases.some((alias) => fold(alias) === fold(item.alias))) existing.aliases.push(item.alias);
+    map.set(key, existing);
+  }
+  return [...map.values()];
+}
+
 export function contributorsFromCatalog(
   articles: { authors: string; title: string; issue: number; date: string | null; page_start: number; summary: string; topics?: string }[],
+  merges: AuthorMerge[] = [],
 ): Contributor[] {
   const rows: BylineRow[] = [];
   for (const article of articles) {
@@ -44,14 +68,14 @@ export function contributorsFromCatalog(
       topics: (article.topics ?? "").split(";").map((topic) => topic.trim()).filter(Boolean),
     });
   }
-  return groupBylines(rows);
+  return groupBylines(rows, merges);
 }
 
-export function groupBylines(rows: BylineRow[]): Contributor[] {
+export function groupBylines(rows: BylineRow[], merges: AuthorMerge[] = []): Contributor[] {
   const groups = new Map<string, BylineRow[]>();
   for (const row of rows) {
     if (!isCleanByline(row.author)) continue;
-    const key = personKey(row.author);
+    const key = personKey(canonicalName(row.author, merges));
     if (!key) continue;
     const list = groups.get(key) ?? [];
     list.push(row);
@@ -62,7 +86,8 @@ export function groupBylines(rows: BylineRow[]): Contributor[] {
   const people = [...groups.values()].map((list) => {
     const counts = new Map<string, number>();
     for (const row of list) counts.set(row.author, (counts.get(row.author) ?? 0) + 1);
-    const name = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0] ?? list[0]!.author;
+    const frequent = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0] ?? list[0]!.author;
+    const name = merges.find((merge) => list.some((row) => fold(canonicalName(row.author, merges)) === fold(merge.canonical)))?.canonical ?? frequent;
     const aliases = [...counts.keys()].filter((alias) => alias !== name).sort();
     const articles = dedupeArticles(list).sort((a, b) => b.issue - a.issue || b.page - a.page);
     const years = articles.map((article) => issueYear(article.issueDate)).filter((year): year is number => year != null);

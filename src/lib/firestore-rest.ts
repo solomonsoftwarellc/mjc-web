@@ -126,8 +126,10 @@ export async function firestoreSet(
   id: string,
   data: Record<string, unknown>,
   idToken?: string,
+  mask?: string[],
 ) {
-  const url = withKey(`${BASE}/${collectionId}/${encodeURIComponent(id)}`, idToken);
+  const paths = (mask ?? []).map((field) => `updateMask.fieldPaths=${encodeURIComponent(field)}`).join("&");
+  const url = withKey(`${BASE}/${collectionId}/${encodeURIComponent(id)}${paths ? `?${paths}` : ""}`, idToken);
   const response = await fetch(url, {
     method: "PATCH",
     headers: authHeaders(idToken),
@@ -200,7 +202,7 @@ export async function firestoreQuery(options: {
 
 /** Up to 500 writes. Used to seed the article catalog. */
 export async function firestoreCommit(
-  writes: { collectionId: string; id: string; data: Record<string, unknown> }[],
+  writes: { collectionId: string; id: string; data: Record<string, unknown>; mask?: string[] }[],
   idToken?: string,
 ) {
   const url = withKey(`${BASE}:commit`, idToken);
@@ -213,6 +215,7 @@ export async function firestoreCommit(
           name: `projects/${PROJECT}/databases/(default)/documents/${write.collectionId}/${write.id}`,
           fields: encodeFields(write.data).fields,
         },
+        ...(write.mask ? { updateMask: { fieldPaths: write.mask } } : {}),
       })),
     }),
   });

@@ -4,7 +4,7 @@ import type { Article, BlurbRecord, EntityKind, IssueIndex, PersonRecord } from 
 import { collectPeople, popularPeople, type SearchPerson } from "./megillah-text";
 import type { Highlight } from "./megillah-toc";
 import type { CatalogArticle, TopicDef } from "./megillah-catalog";
-import type { Contributor } from "./megillah-contributors";
+import type { AuthorMerge, Contributor } from "./megillah-contributors";
 
 const INDEX_DIR = path.join(process.cwd(), "data", "megillah-index");
 const BLURB_FILE = path.join(process.cwd(), "data", "megillah-blurbs.json");
@@ -152,6 +152,13 @@ export function blurbFor(
   const record = loadBundledBlurbs().find((item) => item.issue === issue);
   const text = record?.blurb?.trim();
   return text ? text : null;
+}
+
+export function loadAuthorAliases(): AuthorMerge[] {
+  const file = path.join(process.cwd(), "data", "megillah-author-aliases.json");
+  if (!existsSync(file)) return [];
+  const parsed = JSON.parse(readFileSync(file, "utf8")) as { merges?: AuthorMerge[] };
+  return Array.isArray(parsed.merges) ? parsed.merges : [];
 }
 
 export function loadTopics(): TopicDef[] {

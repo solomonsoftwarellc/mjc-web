@@ -28,8 +28,10 @@ assert.equal(isReadableTitle("Memories of the Yom Kippur War"), true);
 assert.equal(isReadableTitle("vga MR OE eee. em"), false);
 assert.equal(isReadableTitle("ss EEE EEE"), false);
 assert.equal(isReadableTitle("The Housing Crisis:"), false);
-assert.equal(displayTitle("vga MR OE eee. em", 4, "Community Values"), "Community Values");
-assert.equal(displayTitle("Staff", 11), "Untitled article, p. 11");
+assert.equal(displayTitle("Page 4", 4, "Community Values"), "Community Values");
+assert.equal(displayTitle("vga MR OE eee. em", 4, "Community Values"), "vga MR OE eee. em");
+assert.equal(displayTitle("Staff", 11), "Staff");
+assert.equal(displayTitle("Page 11", 11), "Page 11");
 
 const articles = buildArticles({
   issue: 100,

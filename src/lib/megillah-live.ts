@@ -1,6 +1,7 @@
 import { unstable_cache } from "next/cache";
 import type { CatalogArticle, Confidence, TopicDef } from "./megillah-catalog";
-import { loadCatalog, loadTopics } from "./megillah-data";
+import { loadAuthorAliases, loadCatalog, loadTopics } from "./megillah-data";
+import { mergeAliasLists, type AuthorMerge } from "./megillah-contributors";
 import { firestoreQuery } from "./firestore-rest";
 
 export type LiveArticle = CatalogArticle & {
@@ -106,3 +107,14 @@ export const loadLiveTopics = unstable_cache(readTopics, ["megillah-topics-v1"],
   revalidate: 60,
   tags: ["megillah-topics"],
 });
+
+export async function loadLiveAuthorAliases(): Promise<AuthorMerge[]> {
+  const extra = await firestoreQuery({ collectionId: "authorAliases", limit: 200 }).catch(() => []);
+  return mergeAliasLists(
+    loadAuthorAliases(),
+    extra.map((row) => ({
+      alias: typeof row.data.alias === "string" ? row.data.alias : "",
+      canonical: typeof row.data.canonical === "string" ? row.data.canonical : "",
+    })),
+  );
+}

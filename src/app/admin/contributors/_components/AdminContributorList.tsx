@@ -15,7 +15,20 @@ export default function AdminContributorList({ people }: { people: AdminPerson[]
   const [user, setUser] = useState<User | null>(null);
   const [rows, setRows] = useState(people);
   const [message, setMessage] = useState<string | null>(null);
+  const [alias, setAlias] = useState(people[1]?.name ?? "");
+  const [canonical, setCanonical] = useState(people[0]?.name ?? "");
   useEffect(() => onAuthStateChanged(auth, setUser), []);
+
+  async function mergeBylines() {
+    if (!user) return;
+    setMessage(null);
+    const response = await fetch("/api/megillah/contributor", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${await user.getIdToken()}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "merge", alias, canonical }),
+    });
+    setMessage(response.ok ? `${alias} now opens the ${canonical} profile.` : "Could not merge those bylines.");
+  }
 
   async function save(slug: string, displayName: string, bio: string, photoPath: string) {
     if (!user) return;
@@ -28,6 +41,32 @@ export default function AdminContributorList({ people }: { people: AdminPerson[]
   }
 
   return (
+    <div>
+      <form
+        className="mt-6 flex flex-col gap-3 rounded-md border border-border p-4 sm:flex-row sm:items-end"
+        onSubmit={(event) => {
+          event.preventDefault();
+          void mergeBylines();
+        }}
+      >
+        <label className="font-sans text-sm">
+          Bylines to merge
+          <select value={alias} onChange={(event) => setAlias(event.target.value)} className="mt-1 block h-10 rounded-md border border-input px-2">
+            {rows.map((person) => (
+              <option key={person.slug} value={person.name}>{person.name}</option>
+            ))}
+          </select>
+        </label>
+        <label className="font-sans text-sm">
+          Keep this profile
+          <select value={canonical} onChange={(event) => setCanonical(event.target.value)} className="mt-1 block h-10 rounded-md border border-input px-2">
+            {rows.map((person) => (
+              <option key={`keep-${person.slug}`} value={person.name}>{person.name}</option>
+            ))}
+          </select>
+        </label>
+        <button type="submit" className="h-10 rounded-md bg-primary px-4 font-sans text-sm text-primary-foreground">Merge</button>
+      </form>
     <ul className="mt-6 space-y-4">
       {message && <li className="font-sans text-sm text-destructive">{message}</li>}
       {rows.map((person) => (
@@ -80,5 +119,6 @@ export default function AdminContributorList({ people }: { people: AdminPerson[]
         </li>
       ))}
     </ul>
+    </div>
   );
 }

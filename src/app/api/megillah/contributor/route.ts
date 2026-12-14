@@ -12,7 +12,28 @@ export async function POST(request: Request) {
       displayName?: string;
       bio?: string;
       photoPath?: string;
+      action?: string;
+      alias?: string;
+      canonical?: string;
     };
+    if (body.action === "merge") {
+      const alias = (body.alias ?? "").trim();
+      const canonical = (body.canonical ?? "").trim();
+      if (alias.length < 3 || canonical.length < 3 || alias.length > 80 || canonical.length > 80) {
+        return json({ error: "Enter both bylines." }, 400);
+      }
+      const { contributorSlug } = await import("~/lib/megillah-contributors");
+      await firestoreSet(
+        "authorAliases",
+        contributorSlug(alias),
+        { alias, canonical, updatedBy: admin.email ?? "", updatedAt: new Date().toISOString() },
+        admin.token,
+      );
+      revalidateTag("megillah-catalog");
+      revalidatePath("/megillah/contributors");
+      revalidatePath("/admin/contributors");
+      return json({ ok: true });
+    }
     const slug = (body.slug ?? "").trim();
     if (!slug || slug.includes("/") || slug.length > 80) return json({ error: "That profile is not valid." }, 400);
     const displayName = (body.displayName ?? "").trim();

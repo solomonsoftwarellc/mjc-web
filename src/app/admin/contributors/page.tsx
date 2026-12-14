@@ -1,13 +1,14 @@
 import AdminNav from "../_components/AdminNav";
 import AdminContributorList from "./_components/AdminContributorList";
-import { loadLiveCatalog } from "~/lib/megillah-live";
+import { loadLiveAuthorAliases, loadLiveCatalog } from "~/lib/megillah-live";
 import { contributorsFromCatalog } from "~/lib/megillah-contributors";
 import { firestoreQuery } from "~/lib/firestore-rest";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminContributorsPage() {
-  const people = contributorsFromCatalog(await loadLiveCatalog());
+  const [catalog, merges] = await Promise.all([loadLiveCatalog(), loadLiveAuthorAliases()]);
+  const people = contributorsFromCatalog(catalog, merges);
   const profiles = await firestoreQuery({ collectionId: "contributors", limit: 500 }).catch(() => []);
   const photos = new Map(profiles.map((row) => [row.id, row.data]));
   return (
@@ -15,7 +16,7 @@ export default async function AdminContributorsPage() {
       <AdminNav current="/admin/contributors" />
       <h1 className="font-serif text-4xl">Contributors</h1>
       <p className="mt-2 font-sans text-sm text-muted-foreground">
-        Upload a square photo or remove it. Bios are edited on each public profile while you are signed in as an admin.
+        Upload a square photo, remove it, or merge two bylines into one profile. Bios are edited on each public profile while you are signed in as an admin. Eddie Levian and Edmond Levian are already one profile.
       </p>
       <AdminContributorList
         people={people.map((person) => {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { loadLiveCatalog, loadLiveTopics } from "~/lib/megillah-live";
+import { loadLiveAuthorAliases, loadLiveCatalog, loadLiveTopics } from "~/lib/megillah-live";
 import { contributorsFromCatalog } from "~/lib/megillah-contributors";
 import { formatIssueDate, pageImageUrl } from "~/lib/megillah-public";
 import { firestoreGet } from "~/lib/firestore-rest";
@@ -14,13 +14,13 @@ export const revalidate = 60;
 type Params = { slug: string };
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
-  const person = contributorsFromCatalog(await loadLiveCatalog()).find((item) => item.slug === params.slug);
+  const person = contributorsFromCatalog(await loadLiveCatalog(), await loadLiveAuthorAliases()).find((item) => item.slug === params.slug);
   return { title: person?.name ?? "Contributor" };
 }
 
 export default async function ContributorPage({ params }: { params: Params }) {
-  const [catalog, topics] = await Promise.all([loadLiveCatalog(), loadLiveTopics()]);
-  const person = contributorsFromCatalog(catalog).find((item) => item.slug === params.slug);
+  const [catalog, topics, merges] = await Promise.all([loadLiveCatalog(), loadLiveTopics(), loadLiveAuthorAliases()]);
+  const person = contributorsFromCatalog(catalog, merges).find((item) => item.slug === params.slug);
   if (!person) notFound();
   const profile = await firestoreGet("contributors", params.slug).catch(() => null);
   const displayName = typeof profile?.data.displayName === "string" && profile.data.displayName ? profile.data.displayName : person.name;

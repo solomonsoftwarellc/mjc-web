@@ -1,5 +1,5 @@
 import type { Article } from "./megillah-public";
-import { classifyBlock, displayTitle, extractByline, fold, headingFromText, isCleanByline } from "./megillah-text";
+import { acceptByline, classifyBlock, displayTitle, extractByline, fold, headingFromText, isCleanByline } from "./megillah-text";
 import { contributorSlug, personKey } from "./megillah-contributors";
 
 export type TopicDef = {
@@ -77,8 +77,10 @@ export function classifyArticle(title: string, text: string): { topics: string[]
 export function catalogRow(
   article: Article,
   issueDate: string | null,
+  surnames?: ReadonlySet<string>,
 ): CatalogArticle {
-  const author = article.authors.find((name) => isCleanByline(name)) ?? extractByline(article.title, article.text);
+  const parsed = extractByline(article.title, article.text, surnames);
+  const author = parsed ?? article.authors.find((name) => isCleanByline(name) && acceptByline(name, true));
   const judged = classifyArticle(article.title, article.text);
   const slug = author && personReady(author) ? contributorSlug(author) : "";
   return {

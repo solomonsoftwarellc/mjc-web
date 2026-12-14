@@ -378,22 +378,74 @@ export function classifyBlock(title: string, text: string): BlockKind {
   return "article";
 }
 
+const NOT_A_NAME = new Set(
+  `loan modification discovery trip war zone health philosophy memory preferences vocabulary cosmetic cultures center centre platinum inspiration meeting mecting after real soy junior withheld fake editor anticancer redneck asymmetrical mashadi jewish megillah youth committee board report staff photos photo the and for from with this that name on in of to a an inspection village israel central approached perhaps assembly according different birthplace reputation shits legalizing documentation`.split(" "),
+);
+
+/** Words of a byline, stopping when the next token is a title rather than a name. */
+export function clipByline(raw: string, surnames?: ReadonlySet<string>): string | null {
+  const stripped = raw
+    .replace(/^(?:by|written by)[:\s]+/i, "")
+    .replace(/^(?:rabbi|mr|mrs|ms|dr|president)\.?\s+/i, "")
+    .replace(/[.,;:]+$/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  const kept: string[] = [];
+  for (const word of stripped.split(/\s+/)) {
+    const plain = word.toLowerCase().replace(/[.'’]/g, "");
+    if (!plain || NOT_A_NAME.has(plain) || plain.length < 3) break;
+    if (!/^[A-Z][a-z'’-]{2,}$/.test(word)) break;
+    if (kept.length === 2 && !surnames?.has(plain)) break;
+    kept.push(word);
+    if (kept.length === 3) break;
+  }
+  return kept.length >= 2 ? kept.join(" ") : null;
+}
+
+/**
+ * A byline from its own line. `fromBy` is a line that started with "By".
+ * Without that, the surname has to be one already seen on By-lines.
+ */
+export function acceptByline(name: string, fromBy: boolean, surnames?: ReadonlySet<string>): boolean {
+  if (!cleanByline(name)) return false;
+  const parts = name.split(/\s+/);
+  if (parts.some((part) => NOT_A_NAME.has(part.toLowerCase().replace(/[.'’]/g, "")))) return false;
+  if (fromBy) {
+    const last = parts[parts.length - 1]?.toLowerCase() ?? "";
+    if (surnames && surnames.size > 0 && !surnames.has(last) && /(?:tion|sion|ment|ing|ness|ville|place)$/i.test(last)) return false;
+    return true;
+  }
+  const last = parts[parts.length - 1]?.toLowerCase() ?? "";
+  return Boolean(surnames?.has(last));
+}
+
 /** A byline only when it is a clean personal name, not a staff credit. */
-export function extractByline(title: string, text: string): string | null {
-  const authored = extractAuthors(text)[0];
-  if (authored && cleanByline(authored)) return authored;
+export function extractByline(title: string, text: string, surnames?: ReadonlySet<string>): string | null {
   const lines = text
     .split(/\n/)
-    .map((line) => line.replace(/\s+/g, " ").trim())
-    .filter(Boolean);
+    .map((line) => line.replace(/\s{2,}.*$/, "").replace(/\s+/g, " ").trim())
+    .filter((line) => line.length >= 2);
+  for (const line of lines.slice(0, 16)) {
+    if (!/^(?:by|written by)\b/i.test(line)) continue;
+    const name = clipByline(line, surnames);
+    if (name && acceptByline(name, true, surnames)) return name;
+  }
   const titleFold = fold(title);
   const at = lines.findIndex((line) => {
     const folded = fold(line);
     return folded === titleFold || (titleFold.length >= 12 && folded.startsWith(titleFold.slice(0, 18)));
   });
-  const next = lines[at >= 0 ? at + 1 : 1] ?? "";
-  const stripped = next.replace(/^(?:by|written by)\s+/i, "").replace(/[.,]+$/g, "").trim();
-  return cleanByline(stripped) ? stripped : null;
+  const next = at >= 0 ? lines[at + 1] : undefined;
+  if (next) {
+    const name = clipByline(next, surnames);
+    if (name && acceptByline(name, false, surnames)) return name;
+  }
+  const authored = extractAuthors(text)[0];
+  if (authored) {
+    const name = clipByline(authored, surnames);
+    if (name && acceptByline(name, true, surnames)) return name;
+  }
+  return null;
 }
 
 export function isCleanByline(name: string) {
@@ -426,7 +478,7 @@ export function isReadableTitle(title: string) {
   if (short > words.length / 2) return false;
   const alpha = words.map((word) => word.replace(/[^A-Za-z']/g, "")).filter((word) => word.length >= 3);
   if (alpha.length === 0) return false;
-  if (alpha.some((word) => /(.)\1\1/i.test(word) || /[bcdfghjklmnpqrstvwxyz]{4,}/i.test(word))) return false;
+  if (alpha.some((word) => /(.)\1\1/i.test(word) || /[bcdfghjklmnpqrstvwxyz]{5,}/i.test(word))) return false;
   if (alpha.filter((word) => /[aeiouy]/i.test(word)).length < Math.ceil(alpha.length * 0.8)) return false;
   const letters = cleaned.replace(/[^A-Za-z]/g, "");
   const capitals = cleaned.replace(/[^A-Z]/g, "").length;
@@ -485,32 +537,15 @@ export function headingFromText(text: string): string | null {
   return goodTitle(finished) ? finished : null;
 }
 
-function sharesStem(title: string, heading: string) {
-  const a = fold(title).replace(/[^a-z0-9 ]/g, "").trim();
-  const b = fold(heading).replace(/[^a-z0-9 ]/g, "").trim();
-  if (a.length < 8 || b.length < 8) return false;
-  return b.startsWith(a.slice(0, Math.min(24, a.length))) || a.startsWith(b.slice(0, Math.min(18, b.length)));
-}
-
-function readableFragment(title: string) {
-  const cleaned = title.replace(/\s+/g, " ").trim();
-  if (cleaned.length < 8 || cleaned.length > 90 || /^[a-z]/.test(cleaned) || /[;|@=<>]/.test(cleaned)) return false;
-  const letters = cleaned.replace(/[^A-Za-z]/g, "");
-  if (letters.length < 8) return false;
-  const vowels = (letters.match(/[aeiouy]/gi) ?? []).length;
-  return vowels / letters.length >= 0.3;
-}
-
+/** Keep the stored title. A "Page N" title is replaced only by a heading that reads as one. */
 export function displayTitle(title: string, page: number, heading?: string | null, text?: string) {
   const cleaned = title.replace(/\s+/g, " ").trim();
-  if (goodTitle(cleaned)) return cleaned;
   const fromText = text ? headingFromText(text) : null;
-  const related = [heading, fromText].find((item) => item && goodTitle(item) && sharesStem(cleaned, item));
-  if (related) return related.trim();
-  if (readableFragment(cleaned)) return cleaned;
-  const fallback = [heading, fromText].find((item) => item && goodTitle(item));
-  if (fallback) return fallback.trim();
-  return `Untitled article, p. ${page}`;
+  const confident = [heading, fromText].find((item) => item && goodTitle(item));
+  if (/^page\s+\d+$/i.test(cleaned) && confident) return confident.trim();
+  if (cleaned) return cleaned;
+  if (confident) return confident.trim();
+  return `Page ${page}`;
 }
 
 export type SearchPerson = {

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { loadLiveCatalog, loadLiveTopics } from "~/lib/megillah-live";
+import { loadLiveAuthorAliases, loadLiveCatalog, loadLiveTopics } from "~/lib/megillah-live";
 import { contributorsFromCatalog } from "~/lib/megillah-contributors";
 import { firestoreQuery } from "~/lib/firestore-rest";
 import SiteShell from "~/components/SiteShell";
@@ -14,16 +14,17 @@ export const metadata: Metadata = {
 };
 
 export default async function ContributorsPage() {
-  const [catalog, topics, profiles] = await Promise.all([
+  const [catalog, topics, profiles, merges] = await Promise.all([
     loadLiveCatalog(),
     loadLiveTopics(),
     firestoreQuery({ collectionId: "contributors", limit: 200 }).catch(() => []),
+    loadLiveAuthorAliases(),
   ]);
   const topicBySlug = new Map(topics.map((topic) => [topic.slug, topic]));
   const photoBySlug = new Map(
     profiles.map((profile) => [profile.id, typeof profile.data.photoPath === "string" ? profile.data.photoPath : ""]),
   );
-  const people = contributorsFromCatalog(catalog).map((person) => {
+  const people = contributorsFromCatalog(catalog, merges).map((person) => {
     const counts = new Map<string, number>();
     for (const article of person.articles) {
       for (const slug of article.topics) counts.set(slug, (counts.get(slug) ?? 0) + 1);
@@ -45,7 +46,7 @@ export default async function ContributorsPage() {
   });
   return (
     <SiteShell archive>
-      <MegillahHeading title="Contributors" lede="People with a byline in the magazine. Spelling variants are combined only when the first name and surname both match." />
+      <MegillahHeading title="Contributors" lede="People with a byline in the magazine. The same person is combined when both names match, or when an editor has merged the spellings." />
       <ContributorDirectory people={people} />
     </SiteShell>
   );
