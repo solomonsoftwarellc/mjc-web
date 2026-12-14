@@ -33,10 +33,10 @@ export default async function MegillahPage() {
       ) : (
         <p className="mt-16 text-muted-foreground">No issues yet.</p>
       )}
-      <SearchBox className="mt-14" />
+      <SearchBox className="mt-10" />
       {recent.length > 0 && (
-        <section aria-label="Recent issues" className="mt-14">
-          <h2 className="font-serif text-3xl">Recent issues</h2>
+        <section aria-label="Recent issues" className="mt-10">
+          <h2 className="megillah-rule font-serif text-3xl">Recent issues</h2>
           <ul className="mt-6 space-y-4">
             {recent.map((issue) => (
               <IssueCard key={issue.id} issue={issue} />
@@ -44,7 +44,7 @@ export default async function MegillahPage() {
           </ul>
         </section>
       )}
-      <section className="mt-14 border border-border bg-card p-6 sm:flex sm:items-end sm:justify-between sm:gap-8 sm:p-8">
+      <section className="megillah-card mt-10 flex flex-col gap-4 p-6 sm:flex-row sm:items-end sm:justify-between sm:p-8">
         <div>
           <p className="eyebrow text-brand">Today in Megillah</p>
           <h2 className="mt-2 font-serif text-3xl">

@@ -141,9 +141,21 @@
 }
 
 .megillah-card {
-  border: 1px solid #d7deea;
+  border: 1px solid #d5deea;
+  border-left: 3px solid #0072b0;
   background: #fffdf8;
-  box-shadow: 0 16px 36px -24px rgba(13, 34, 79, 0.55);
+  box-shadow: 0 18px 40px -28px rgba(13, 34, 79, 0.65);
+}
+
+.megillah-rule {
+  display: inline-block;
+  border-bottom: 2px solid #0072b0;
+  padding-bottom: 0.2rem;
+  letter-spacing: -0.02em;
+}
+
+.megillah-band {
+  background: linear-gradient(180deg, rgba(13, 34, 79, 0.06), transparent 70%);
 }
 
 .megillah-stage {

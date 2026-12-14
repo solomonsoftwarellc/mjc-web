@@ -30,7 +30,7 @@ export default async function AllIssuesPage() {
               aria-label={label}
               className="scroll-mt-20 pt-12"
             >
-              <h2 className="font-serif text-4xl">{label}</h2>
+              <h2 className="megillah-rule font-serif text-4xl">{label}</h2>
               <ul className="mt-6 space-y-4">
                 {(groups.get(label) ?? []).map((issue, index) => (
                   <IssueCard key={issue.id} issue={issue} priority={index < 2 && label === labels[0]} />

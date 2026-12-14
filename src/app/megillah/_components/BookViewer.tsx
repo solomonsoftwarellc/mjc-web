@@ -28,6 +28,7 @@ export default function BookViewer({
   const [jump, setJump] = useState(String(initialPage > 0 ? initialPage : 1));
   const [leaf, setLeaf] = useState<null | { dir: "next" | "prev"; page: number }>(null);
   const [coarse, setCoarse] = useState(false);
+  const [zoom, setZoom] = useState(1);
   const stageRef = useRef<HTMLDivElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
 
@@ -57,7 +58,12 @@ export default function BookViewer({
     return () => document.removeEventListener("fullscreenchange", onFull);
   }, []);
 
+  useEffect(() => {
+    if (!full) setZoom(1);
+  }, [full]);
+
   const shown = viewFor(page, pageCount, single);
+  const desktopFull = full && !single;
 
   const go = useCallback(
     (next: number, dir: "next" | "prev") => {
@@ -144,7 +150,7 @@ export default function BookViewer({
       className={full ? "flex h-[100dvh] max-h-[100dvh] flex-col overflow-hidden bg-[#0b1b33] text-white" : "mt-8"}
     >
       <div
-        className={`megillah-stage relative mx-auto w-full items-center justify-center ${full ? "grid h-full min-h-0 flex-1 place-items-center bg-[#f4efe4]" : "flex"}`}
+        className={`megillah-stage relative mx-auto w-full items-center justify-center ${full ? "grid h-full min-h-0 flex-1 place-items-center bg-[#f4efe4]" : "flex"} ${desktopFull ? "overflow-auto" : ""}`}
         onTouchStart={(event) => {
           const t = event.changedTouches[0];
           if (t) touch.current = { x: t.clientX, y: t.clientY };
@@ -165,13 +171,18 @@ export default function BookViewer({
             issue={issue}
             page={shown[0] ?? 1}
             full={full}
+            desktop={desktopFull}
+            zoom={desktopFull ? zoom : 1}
             className={full ? "flex h-full w-full items-center justify-center" : "max-w-xl"}
           />
         )}
         {shown.length === 2 && (
-          <div className="flex w-full max-w-5xl items-center justify-center">
-            <PageFrame issue={issue} page={shown[0] ?? 1} full={full} className="w-1/2" />
-            <PageFrame issue={issue} page={shown[1] ?? 2} full={full} className="w-1/2" spine />
+          <div
+            className={`flex w-full items-center justify-center ${desktopFull ? "h-full max-h-full" : "max-w-5xl"}`}
+            style={desktopFull ? { transform: `scale(${zoom})` } : undefined}
+          >
+            <PageFrame issue={issue} page={shown[0] ?? 1} full={full} desktop={desktopFull} spread className={desktopFull ? "h-full w-1/2" : "w-1/2"} />
+            <PageFrame issue={issue} page={shown[1] ?? 2} full={full} desktop={desktopFull} spread className={desktopFull ? "h-full w-1/2" : "w-1/2"} spine />
           </div>
         )}
         {leaf && (
@@ -225,6 +236,19 @@ export default function BookViewer({
         <button type="button" className="h-11 rounded-md border border-current/20 px-4" onClick={toggleFull}>
           {full ? "Exit full screen" : "Full screen"}
         </button>
+        {desktopFull && (
+          <>
+            <button type="button" className="h-11 rounded-md border border-current/20 px-3" onClick={() => setZoom((value) => Math.max(0.75, Math.round((value - 0.25) * 100) / 100))} aria-label="Zoom out">
+              −
+            </button>
+            <button type="button" className="h-11 rounded-md border border-current/20 px-3" onClick={() => setZoom(1)} aria-label="Reset zoom">
+              {Math.round(zoom * 100)}%
+            </button>
+            <button type="button" className="h-11 rounded-md border border-current/20 px-3" onClick={() => setZoom((value) => Math.min(2, Math.round((value + 0.25) * 100) / 100))} aria-label="Zoom in">
+              +
+            </button>
+          </>
+        )}
       </div>
       <p className={`mt-2 text-center font-sans text-xs ${full ? "text-white/70" : "text-muted-foreground"}`}>
         {coarse ? "Swipe to turn the page." : "Arrow keys turn the page. Press F for full screen."}
@@ -239,12 +263,18 @@ function PageFrame({
   className = "",
   spine = false,
   full = false,
+  desktop = false,
+  spread = false,
+  zoom = 1,
 }: {
   issue: number;
   page: number;
   className?: string;
   spine?: boolean;
   full?: boolean;
+  desktop?: boolean;
+  spread?: boolean;
+  zoom?: number;
 }) {
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -268,8 +298,13 @@ function PageFrame({
           <img
             src={pageImageUrl(issue, page)}
             alt={`Issue ${issue}, page ${page}`}
+            style={desktop && !spread ? { transform: `scale(${zoom})` } : undefined}
             className={`relative mx-auto block object-contain ${
-              full ? "max-h-full max-w-full" : "h-auto max-h-[72vh] w-auto max-w-full"
+              desktop
+                ? "h-full max-h-full w-auto max-w-full"
+                : full
+                  ? "max-h-full max-w-full"
+                  : "h-auto max-h-[72vh] w-auto max-w-full"
             }`}
             draggable={false}
             onLoad={() => setLoaded(true)}

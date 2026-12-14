@@ -34,7 +34,7 @@ export default function Throwback({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="eyebrow text-brand">{fallback ? "From the archive" : "Today in Megillah history"}</p>
-          <h2 className="mt-2 font-serif text-4xl">
+          <h2 className="megillah-rule mt-2 font-serif text-4xl">
             {fallback ? "A throwback while this month is quiet" : "This month, in earlier years"}
           </h2>
         </div>

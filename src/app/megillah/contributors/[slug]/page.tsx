@@ -4,9 +4,10 @@ import { notFound } from "next/navigation";
 import { loadLiveCatalog } from "~/lib/megillah-live";
 import { contributorsFromCatalog } from "~/lib/megillah-contributors";
 import { formatIssueDate } from "~/lib/megillah-public";
+import { firestoreGet } from "~/lib/firestore-rest";
 import SiteShell from "~/components/SiteShell";
 import { MegillahHeading } from "../../_components/MegillahNav";
-import Initials from "../../_components/Initials";
+import ContributorEditor, { Portrait } from "../../_components/ContributorEditor";
 
 export const revalidate = 60;
 
@@ -20,16 +21,22 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function ContributorPage({ params }: { params: Params }) {
   const person = contributorsFromCatalog(await loadLiveCatalog()).find((item) => item.slug === params.slug);
   if (!person) notFound();
+  const profile = await firestoreGet("contributors", params.slug).catch(() => null);
+  const displayName = typeof profile?.data.displayName === "string" && profile.data.displayName ? profile.data.displayName : person.name;
+  const bio = typeof profile?.data.bio === "string" ? profile.data.bio : "";
+  const photoPath = typeof profile?.data.photoPath === "string" ? profile.data.photoPath : "";
   const years = person.firstYear && person.lastYear ? `${person.firstYear}–${person.lastYear}` : "Years not recorded";
   return (
     <SiteShell archive>
-      <MegillahHeading title={person.name} lede={`${person.count} articles · ${years}`} />
+      <MegillahHeading title={displayName} lede={`${person.count} articles · ${years}`} />
       <div className="mt-6 flex items-center gap-4">
-        <Initials name={person.name} className="h-16 w-16 text-xl" />
+        <Portrait name={displayName} photoPath={photoPath} />
         {person.aliases.length > 0 && (
           <p className="font-sans text-sm text-muted-foreground">Also signed {person.aliases.join(", ")}</p>
         )}
       </div>
+      {bio && <p className="mt-4 max-w-2xl font-serif text-lg italic text-foreground/90">{bio}</p>}
+      <ContributorEditor slug={person.slug} name={displayName} initialBio={bio} initialPhoto={photoPath} />
       <ul className="mt-8 space-y-4">
         {person.articles.map((article) => (
           <li key={`${article.issue}-${article.page}-${article.title}`} className="megillah-card p-4">

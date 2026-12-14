@@ -1,27 +1,34 @@
-import Link from "next/link";
 import AdminNav from "../_components/AdminNav";
+import AdminContributorList from "./_components/AdminContributorList";
 import { loadLiveCatalog } from "~/lib/megillah-live";
 import { contributorsFromCatalog } from "~/lib/megillah-contributors";
+import { firestoreQuery } from "~/lib/firestore-rest";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminContributorsPage() {
   const people = contributorsFromCatalog(await loadLiveCatalog());
+  const profiles = await firestoreQuery({ collectionId: "contributors", limit: 500 }).catch(() => []);
+  const photos = new Map(profiles.map((row) => [row.id, row.data]));
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
       <AdminNav current="/admin/contributors" />
       <h1 className="font-serif text-4xl">Contributors</h1>
       <p className="mt-2 font-sans text-sm text-muted-foreground">
-        Built from bylines on the live article catalog. Change an author on an article and the profile follows.
+        Upload a square photo or remove it. Bios are edited on each public profile while you are signed in as an admin.
       </p>
-      <ul className="mt-6 divide-y">
-        {people.map((person) => (
-          <li key={person.slug} className="flex items-center justify-between py-3 font-sans text-sm">
-            <Link href={`/megillah/contributors/${person.slug}`} className="font-serif text-xl hover:text-brand">{person.name}</Link>
-            <span className="text-muted-foreground">{person.count} articles</span>
-          </li>
-        ))}
-      </ul>
+      <AdminContributorList
+        people={people.map((person) => {
+          const profile = photos.get(person.slug);
+          return {
+            slug: person.slug,
+            name: person.name,
+            count: person.count,
+            photoPath: typeof profile?.photoPath === "string" ? profile.photoPath : "",
+            bio: typeof profile?.bio === "string" ? profile.bio : "",
+          };
+        })}
+      />
     </div>
   );
 }

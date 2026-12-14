@@ -14,7 +14,7 @@ const LINKS = [
 export default function MegillahNav() {
   const path = usePathname();
   return (
-    <nav aria-label="Megillah sections" className="mt-5 flex flex-wrap gap-2">
+      <nav aria-label="Megillah sections" className="mt-5 flex flex-wrap gap-2 border-y border-[#e4dccb] py-3">
       {LINKS.map((link) => {
         const active =
           link.href === "/megillah"
