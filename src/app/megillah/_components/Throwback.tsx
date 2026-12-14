@@ -8,10 +8,12 @@ export default function Throwback({
   items,
   fallback,
   socialText,
+  page = false,
 }: {
   items: ThrowbackItem[];
   fallback: boolean;
   socialText: string;
+  page?: boolean;
 }) {
   const [copied, setCopied] = useState(false);
   if (items.length === 0) return null;
@@ -26,7 +28,7 @@ export default function Throwback({
   }
 
   return (
-    <section aria-label="Today in Megillah history" className="mt-20 border-t border-border pt-10">
+    <section aria-label="Today in Megillah history" className={page ? "mt-10" : "mt-20 border-t border-border pt-10"}>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="eyebrow text-brand">{fallback ? "From the archive" : "Today in Megillah history"}</p>

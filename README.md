@@ -86,7 +86,7 @@ Wedding galleries stay publicly readable and writable in the rules file, because
 
 ## New-issue email list
 
-The form on `/megillah` stores `{ email, name, createdAt }` in `megillahSubscribers`, using the lowercase email as the document id. Duplicates are reported as already signed up. A hidden field drops simple bots. Nothing is sent yet.
+The public page no longer collects addresses. Existing `{ email, name, createdAt }` records stay in `megillahSubscribers`, using the lowercase email as the document id. Nothing is sent.
 
 Export from **Comments** in the admin, or:
 

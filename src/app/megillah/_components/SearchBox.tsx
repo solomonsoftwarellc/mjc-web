@@ -36,7 +36,7 @@ function mergeGroups(current: Group[], next: Group[]) {
   return merged;
 }
 
-export default function SearchBox() {
+export default function SearchBox({ className = "" }: { className?: string }) {
   const [q, setQ] = useState("");
   const [tag, setTag] = useState("all");
   const [decade, setDecade] = useState("all");
@@ -98,16 +98,23 @@ export default function SearchBox() {
   const resultCount = groups?.reduce((sum, group) => sum + group.items.length, 0) ?? 0;
 
   return (
-    <section aria-label="Search the archive" className="mx-auto mt-10 max-w-2xl text-left">
-      <label htmlFor="megillah-search" className="eyebrow text-muted-foreground">
-        Search the archive
+    <section aria-label="Search past issues" className={`text-left ${className}`}>
+      <h2 id="megillah-search-heading" className="font-serif text-3xl sm:text-4xl">
+        Search past issues
+      </h2>
+      <p className="mt-3 max-w-2xl font-sans text-base leading-relaxed text-muted-foreground">
+        Names, places, and phrases from the archive.
+      </p>
+      <label htmlFor="megillah-search" className="sr-only">
+        Search past issues
       </label>
       <input
         id="megillah-search"
         value={q}
         onChange={(event) => setQ(event.target.value)}
         placeholder="A family name, place, or phrase"
-        className="mt-2 h-12 w-full rounded-md border border-input bg-background px-4 font-sans text-base shadow-sm outline-none ring-brand focus:ring-2"
+        aria-labelledby="megillah-search-heading"
+        className="mt-6 h-14 w-full rounded-md border border-input bg-background px-4 font-sans text-lg shadow-sm outline-none ring-brand focus:ring-2"
         autoComplete="off"
       />
       {q.trim().length < 2 && popular.length > 0 && (

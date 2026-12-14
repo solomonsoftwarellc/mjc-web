@@ -7,10 +7,12 @@ export default function LikeButton({
   issue,
   initialCount,
   prominent = false,
+  align = "center",
 }: {
   issue: number;
   initialCount: number;
   prominent?: boolean;
+  align?: "center" | "start";
 }) {
   const { likedIssues, runWithAccount, toggleLike, session } = useMegillah();
   const [count, setCount] = useState(initialCount);
@@ -40,7 +42,7 @@ export default function LikeButton({
   }
 
   return (
-    <div className={prominent ? "" : "mt-2 text-center"}>
+    <div className={prominent ? "" : `mt-2 ${align === "start" ? "text-left" : "text-center"}`}>
       <button
         type="button"
         onClick={press}

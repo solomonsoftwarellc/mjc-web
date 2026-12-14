@@ -16,6 +16,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    {
+      url: `${siteUrl}/megillah/today`,
+      changeFrequency: "daily",
+      priority: 0.7,
+    },
+    {
+      url: `${siteUrl}/megillah/issues`,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
     ...issues
       .filter((issue) => Number.isFinite(issue.issue))
       .map((issue) => ({
