@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { SUBJECT_TAGS, type Mention } from "~/lib/megillah-public";
@@ -48,10 +48,6 @@ export default function IssueExperience({
   const visibleArticles = articles.filter((article) => article.title.trim().length > 0);
   const { session, authFetch } = useMegillah();
   const [pageNote, setPageNote] = useState(initialPage);
-
-  useEffect(() => {
-    if (initialPage > 1) document.getElementById("reader")?.scrollIntoView({ block: "start" });
-  }, [initialPage]);
 
   return (
     <article>
@@ -111,8 +107,10 @@ export default function IssueExperience({
                     className="text-left font-serif text-2xl hover:text-brand"
                     onClick={() => {
                       setPageNote(article.pageStart);
+                      const url = new URL(window.location.href);
+                      url.searchParams.set("page", String(article.pageStart));
+                      window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
                       window.dispatchEvent(new CustomEvent("megillah-goto", { detail: article.pageStart }));
-                      document.getElementById("reader")?.scrollIntoView({ behavior: "smooth", block: "start" });
                     }}
                   >
                     {article.title}

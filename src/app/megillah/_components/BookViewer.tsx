@@ -12,6 +12,57 @@ function clampZoom(percent: number) {
   return Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, percent));
 }
 
+function stickyHeaderOffset() {
+  let offset = 0;
+  for (const node of document.querySelectorAll("header, nav")) {
+    const style = window.getComputedStyle(node);
+    if (style.position !== "sticky" && style.position !== "fixed") continue;
+    const rect = node.getBoundingClientRect();
+    if (rect.top <= 1 && rect.bottom > offset) offset = rect.bottom;
+  }
+  return offset;
+}
+
+function waitForImages(root: HTMLElement) {
+  const images = [...root.querySelectorAll("img")];
+  return Promise.all(
+    images.map(
+      (img) =>
+        new Promise<void>((resolve) => {
+          if (img.complete) {
+            resolve();
+            return;
+          }
+          const done = () => resolve();
+          img.addEventListener("load", done, { once: true });
+          img.addEventListener("error", done, { once: true });
+        }),
+    ),
+  );
+}
+
+/** Put the page image in the vertical middle, or flush under the header when it is taller than the screen. */
+async function centerStage(stage: HTMLElement, token: { current: number }, id: number) {
+  await waitForImages(stage);
+  await new Promise<void>((resolve) => {
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+  });
+  if (token.current !== id || document.fullscreenElement) return;
+  let rect = stage.getBoundingClientRect();
+  if (rect.height < 40) {
+    await new Promise((resolve) => window.setTimeout(resolve, 60));
+    if (token.current !== id || document.fullscreenElement) return;
+    rect = stage.getBoundingClientRect();
+  }
+  const header = stickyHeaderOffset();
+  const available = window.innerHeight - header;
+  const top =
+    rect.height + 8 >= available
+      ? window.scrollY + rect.top - header
+      : window.scrollY + rect.top - header - (available - rect.height) / 2;
+  window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
+}
+
 function viewFor(anchor: number, count: number, single: boolean) {
   const page = Math.min(count, Math.max(1, anchor));
   if (count < 1) return [];
@@ -45,6 +96,8 @@ export default function BookViewer({
   const scrollerRef = useRef<HTMLDivElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const hideBar = useRef<number | null>(null);
+  const centerToken = useRef(0);
+  const shouldCenter = useRef(false);
 
   useEffect(() => {
     // A two-page spread only on a wide screen. Phones in landscape stay single-page.
@@ -66,6 +119,25 @@ export default function BookViewer({
     window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
     setJump(String(page));
   }, [page]);
+
+  useEffect(() => {
+    const target = Math.min(Math.max(initialPage > 0 ? initialPage : 1, 1), Math.max(pageCount, 1));
+    if (new URLSearchParams(window.location.search).has("page")) shouldCenter.current = true;
+    setPage((current) => (current === target ? current : target));
+  }, [initialPage, issue, pageCount]);
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).has("page")) shouldCenter.current = true;
+  }, [single]);
+
+  useEffect(() => {
+    if (!shouldCenter.current) return;
+    shouldCenter.current = false;
+    const stage = scrollerRef.current;
+    if (!stage) return;
+    const id = ++centerToken.current;
+    void centerStage(stage, centerToken, id);
+  }, [page, single]);
 
   useEffect(() => {
     const onFull = () => {
@@ -140,11 +212,20 @@ export default function BookViewer({
     function onGoto(event: Event) {
       const nextPage = Number((event as CustomEvent<number>).detail);
       if (!Number.isFinite(nextPage)) return;
-      go(nextPage, nextPage > page ? "next" : "prev");
+      const target = Math.min(pageCount, Math.max(1, nextPage));
+      if (target === page) {
+        const stage = scrollerRef.current;
+        if (!stage) return;
+        const id = ++centerToken.current;
+        void centerStage(stage, centerToken, id);
+        return;
+      }
+      shouldCenter.current = true;
+      go(target, target > page ? "next" : "prev");
     }
     window.addEventListener("megillah-goto", onGoto);
     return () => window.removeEventListener("megillah-goto", onGoto);
-  }, [go, page]);
+  }, [go, page, pageCount]);
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
