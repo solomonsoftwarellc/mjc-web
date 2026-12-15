@@ -37,17 +37,6 @@ service cloud.firestore {
         && exists(/databases/$(database)/documents/blockedUsers/$(request.auth.uid));
     }
 
-    function username() {
-      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.username;
-    }
-
-    function hasUsername() {
-      return signedIn()
-        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
-        && username() is string
-        && username().size() >= 3;
-    }
-
     function bucket(ms) {
       return int(ms / 30000);
     }
@@ -109,10 +98,12 @@ service cloud.firestore {
 
     match /megillahComments/{id} {
       allow read: if true;
-      allow create: if hasUsername()
+      allow create: if signedIn()
         && !isBlocked()
         && request.resource.data.uid == request.auth.uid
-        && request.resource.data.username == username()
+        && request.resource.data.username is string
+        && request.resource.data.username.size() > 0
+        && request.resource.data.username.size() <= 80
         && request.resource.data.issue is int
         && request.resource.data.issue > 0
         && request.resource.data.issue < 10000
@@ -132,7 +123,7 @@ service cloud.firestore {
 
     match /megillahLikes/{id} {
       allow read: if true;
-      allow create: if hasUsername()
+      allow create: if signedIn()
         && !isBlocked()
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.issue is int

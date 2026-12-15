@@ -11,6 +11,8 @@ export type VerifiedUser = {
   uid: string;
   email: string | null;
   emailVerified: boolean;
+  /** Firebase `name` claim, the Google/account display name when the provider set one. */
+  name: string | null;
 };
 
 export async function verifyIdToken(token: string): Promise<VerifiedUser> {
@@ -21,10 +23,12 @@ export async function verifyIdToken(token: string): Promise<VerifiedUser> {
   const uid = typeof payload.sub === "string" ? payload.sub : "";
   if (!uid) throw new Error("Token is missing a user id.");
   const email = typeof payload.email === "string" ? payload.email : null;
+  const name = typeof payload.name === "string" ? payload.name : null;
   return {
     uid,
     email,
     emailVerified: payload.email_verified === true,
+    name,
   };
 }
 

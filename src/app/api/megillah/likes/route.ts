@@ -38,10 +38,6 @@ export async function POST(request: Request) {
     if (await isBlocked(user.uid, user.token)) {
       return json({ error: "This account can’t like issues." }, 403);
     }
-    const profile = await firestoreGet("users", user.uid, user.token);
-    if (!profile?.data.username) {
-      return json({ error: "Choose a username before liking." }, 400);
-    }
     const id = `${issue}_${user.uid}`;
     const existing = await firestoreGet("megillahLikes", id, user.token);
     if (existing) {

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { maidenRecords } from "~/lib/megillah-data";
 import { loadLiveAuthorAliases, loadLiveCatalog, loadLiveTopics } from "~/lib/megillah-live";
-import { contributorsFromCatalog, neeLabel, withRecordedNames, yearsActiveLabel } from "~/lib/megillah-contributors";
+import { contributorsFromCatalog, displayNameForSlug, neeLabel, withRecordedNames, yearsActiveLabel } from "~/lib/megillah-contributors";
 import { formatIssueDate, pageImageUrl } from "~/lib/megillah-public";
 import { firestoreGet } from "~/lib/firestore-rest";
 import SiteShell from "~/components/SiteShell";
@@ -27,7 +27,8 @@ export default async function ContributorPage({ params }: { params: Params }) {
   ]).find((row) => row.slug === params.slug)?.maidenName ?? "";
   const person = withRecordedNames(contributorsFromCatalog(catalog, merges), merges, [{ slug: params.slug, maidenName }]).find((item) => item.slug === params.slug);
   if (!person) notFound();
-  const displayName = typeof profile?.data.displayName === "string" && profile.data.displayName ? profile.data.displayName : person.name;
+  const storedName = typeof profile?.data.displayName === "string" && profile.data.displayName ? profile.data.displayName : person.name;
+  const displayName = displayNameForSlug(person.slug, storedName);
   const bio = typeof profile?.data.bio === "string" ? profile.data.bio : "";
   const photoPath = typeof profile?.data.photoPath === "string" ? profile.data.photoPath : "";
   const years = yearsActiveLabel(person.firstYear, person.lastYear);

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { publicAccountName } from "~/lib/account-name";
 import { Button } from "~/components/ui/button";
 import { useMegillah } from "./MegillahProviders";
 
@@ -72,9 +73,11 @@ export default function Comments({ issue }: { issue: number }) {
           Sign in to comment
         </button>
       )}
-      {user && session?.username && (
+      {user && (
         <form onSubmit={(event) => void post(event)} className="mt-6 grid gap-3 font-sans">
-          <p className="text-sm text-muted-foreground">Posting as {session.username}</p>
+          <p className="text-sm text-muted-foreground">
+            Posting as {publicAccountName({ displayName: user.displayName, email: user.email })}
+          </p>
           <label className="sr-only" htmlFor={`comment-${issue}`}>
             Comment
           </label>
@@ -91,13 +94,10 @@ export default function Comments({ issue }: { issue: number }) {
             <input value={company} onChange={(event) => setCompany(event.target.value)} tabIndex={-1} autoComplete="off" />
           </label>
           {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-          <Button type="submit" disabled={busy || session.blocked} className="h-11 w-fit">
-            {session.blocked ? "Comments are turned off for this account" : busy ? "Posting…" : "Post comment"}
+          <Button type="submit" disabled={busy || !session || session.blocked} className="h-11 w-fit">
+            {session?.blocked ? "Comments are turned off for this account" : busy ? "Posting…" : "Post comment"}
           </Button>
         </form>
-      )}
-      {user && !session?.username && (
-        <p className="mt-4 text-sm text-muted-foreground">Choose a username to comment.</p>
       )}
       <ul className="mt-8 divide-y divide-border">
         {comments.length === 0 && <li className="py-6 text-muted-foreground">Be the first to comment.</li>}

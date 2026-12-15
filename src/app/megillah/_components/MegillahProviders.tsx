@@ -32,7 +32,6 @@ import {
 import { Input } from "~/components/ui/input";
 
 type Session = {
-  username: string | null;
   isAdmin: boolean;
   blocked: boolean;
 };
@@ -91,7 +90,6 @@ export default function MegillahProviders({ children }: { children: React.ReactN
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
   const [authOpen, setAuthOpen] = useState(false);
-  const [usernameOpen, setUsernameOpen] = useState(false);
   const [likedIssues, setLikedIssues] = useState<Set<number>>(new Set());
   const pending = useRef<(() => void) | null>(null);
 
@@ -103,12 +101,11 @@ export default function MegillahProviders({ children }: { children: React.ReactN
     }
     const response = await authorized(nextUser, "/api/megillah/session");
     if (!response.ok) {
-      setSession({ username: null, isAdmin: false, blocked: false });
+      setSession({ isAdmin: false, blocked: false });
       return;
     }
     const body = (await response.json()) as Session;
     setSession(body);
-    if (!body.username) setUsernameOpen(true);
     const likes = await authorized(nextUser, "/api/megillah/likes");
     if (likes.ok) {
       const data = (await likes.json()) as { issues?: number[] };
@@ -126,7 +123,7 @@ export default function MegillahProviders({ children }: { children: React.ReactN
   }, [refreshSession]);
 
   useEffect(() => {
-    if (!user || !session?.username || !pending.current) return;
+    if (!user || !session || session.blocked || !pending.current) return;
     const action = pending.current;
     pending.current = null;
     action();
@@ -148,9 +145,8 @@ export default function MegillahProviders({ children }: { children: React.ReactN
         openAuth();
         return;
       }
-      if (!session?.username) {
+      if (!session) {
         pending.current = action;
-        setUsernameOpen(true);
         return;
       }
       if (session.blocked) return;
@@ -196,28 +192,6 @@ export default function MegillahProviders({ children }: { children: React.ReactN
         open={authOpen}
         onOpenChange={setAuthOpen}
         onSignedIn={() => setAuthOpen(false)}
-      />
-      <UsernameDialog
-        open={usernameOpen && Boolean(user) && !session?.username}
-        onOpenChange={setUsernameOpen}
-        onSaved={(username) => {
-          setSession((current) => ({
-            username,
-            isAdmin: current?.isAdmin ?? false,
-            blocked: current?.blocked ?? false,
-          }));
-          setUsernameOpen(false);
-        }}
-        save={async (username) => {
-          if (!user) return "Sign in first.";
-          const response = await authorized(user, "/api/megillah/profile", {
-            method: "POST",
-            body: JSON.stringify({ username }),
-          });
-          const body = (await response.json()) as { username?: string; error?: string };
-          if (!response.ok) return body.error ?? "Could not save that username.";
-          return null;
-        }}
       />
     </MegillahContext.Provider>
   );
@@ -293,7 +267,7 @@ function AuthDialog({
           <DialogTitle className="font-serif text-2xl font-normal">Sign in to Megillah</DialogTitle>
         </DialogHeader>
         <p className="text-sm text-muted-foreground">
-          Reading is open to everyone. Sign in to comment, like an issue, and pick a public username.
+          Reading is open to everyone. Sign in to comment.
         </p>
         <Button type="button" variant="outline" className="h-11 w-full" onClick={() => void google()} disabled={busy}>
           Continue with Google
@@ -345,68 +319,6 @@ function AuthDialog({
           )}
           <Button type="submit" className="h-11" disabled={busy}>
             {busy ? "Working…" : mode === "link" ? "Email me a link" : mode === "create" ? "Create account" : "Sign in"}
-          </Button>
-        </form>
-      </DialogContent>
-    </Dialog>
-  );
-}
-
-function UsernameDialog({
-  open,
-  onOpenChange,
-  onSaved,
-  save,
-}: {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  onSaved: (username: string) => void;
-  save: (username: string) => Promise<string | null>;
-}) {
-  const [username, setUsername] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-
-  async function submit(event: React.FormEvent) {
-    event.preventDefault();
-    setBusy(true);
-    setError(null);
-    const message = await save(username.trim());
-    setBusy(false);
-    if (message) {
-      setError(message);
-      return;
-    }
-    onSaved(username.trim());
-  }
-
-  return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="font-sans">
-        <DialogHeader>
-          <DialogTitle className="font-serif text-2xl font-normal">Choose a username</DialogTitle>
-        </DialogHeader>
-        <p className="text-sm text-muted-foreground">
-          This is the name shown on your comments. 3–20 letters, numbers, or underscores. It stays unique.
-        </p>
-        <form onSubmit={(event) => void submit(event)} className="grid gap-3">
-          <Input
-            required
-            minLength={3}
-            maxLength={20}
-            pattern="[A-Za-z0-9_]{3,20}"
-            value={username}
-            onChange={(event) => setUsername(event.target.value)}
-            placeholder="username"
-            className="h-11"
-          />
-          {error && (
-            <p role="alert" className="text-sm text-destructive">
-              {error}
-            </p>
-          )}
-          <Button type="submit" className="h-11" disabled={busy}>
-            {busy ? "Saving…" : "Save username"}
           </Button>
         </form>
       </DialogContent>
