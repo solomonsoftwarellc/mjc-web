@@ -31,7 +31,6 @@ export default function IssueExperience({
   thumbnailUrl,
   pdfUrl,
   blurb,
-  likeCount,
   imagesReady,
   pageCount,
   initialPage,
