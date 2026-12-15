@@ -87,7 +87,6 @@ export default function SearchBox({ initialQuery = "", className = "" }: { initi
             {result.people.map((person) => (
               <li key={person.slug} className="megillah-card p-4">
                 <Link href={`/megillah/contributors/${person.slug}`} className="font-serif text-xl hover:text-brand">{person.name}</Link>
-                {person.aliases.length > 0 && <p className="font-sans text-sm text-muted-foreground">Also signed {person.aliases.join(", ")}</p>}
                 <p className="font-sans text-sm text-muted-foreground">{person.count} {person.count === 1 ? "article" : "articles"}</p>
                 <ul className="mt-2 space-y-1">
                   {person.articles.map((article) => (

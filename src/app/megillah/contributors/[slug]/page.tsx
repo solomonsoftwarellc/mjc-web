@@ -57,9 +57,6 @@ export default async function ContributorPage({ params }: { params: Params }) {
             {neeLabel(person.maidenName) && (
               <p className="mt-1 font-sans text-sm text-muted-foreground">{neeLabel(person.maidenName)}</p>
             )}
-            {person.aliases.length > 0 && (
-              <p className="mt-2 font-sans text-sm text-muted-foreground">Also signed {person.aliases.join(", ")}</p>
-            )}
             <dl className="mt-4 flex flex-wrap gap-6">
               <div>
                 <dt className="eyebrow text-[10px] text-muted-foreground">Articles</dt>
