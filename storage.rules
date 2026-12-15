@@ -1,0 +1,41 @@
+rules_version = '2';
+// Deploy with: firebase deploy --only storage
+// Public read matches the site today. Writes stay with the admin list.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function email() {
+      return signedIn() && request.auth.token.email is string
+        ? request.auth.token.email.lower()
+        : "";
+    }
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && email() in [
+          "adam@mashadiyouth.org",
+          "adam.etessami@gmail.com"
+        ];
+    }
+    match /contributors/{slug}/{file} {
+      allow read: if true;
+      allow write: if isAdmin()
+        && request.resource.size < 2 * 1024 * 1024
+        && request.resource.contentType.matches("image/.*");
+    }
+    match /thumbnails/{file} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /pdfs/{file} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /megillah-pages/{issue}/{file} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}

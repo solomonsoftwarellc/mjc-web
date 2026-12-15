@@ -1,0 +1,34 @@
+{
+  "sections": [
+    {
+      "slug": "feature-editorials",
+      "name": "Featured Articles",
+      "color": "#0d224f",
+      "description": "Essays, editorials, interviews, Torah, and personal stories."
+    },
+    {
+      "slug": "community-updates",
+      "name": "Community Updates",
+      "color": "#7a3048",
+      "description": "Reports, announcements, simchas, and community news."
+    },
+    {
+      "slug": "israel-news",
+      "name": "Israel News",
+      "color": "#0072b0",
+      "description": "Israel, Zionism, antisemitism, war, hostages, and Israeli politics."
+    },
+    {
+      "slug": "photos",
+      "name": "Photos",
+      "color": "#1f6b4a",
+      "description": "Photo spreads and pictured events."
+    },
+    {
+      "slug": "humor",
+      "name": "Humor",
+      "color": "#8a5a12",
+      "description": "Columns, letters, and pieces written to be funny."
+    }
+  ]
+}

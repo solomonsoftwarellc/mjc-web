@@ -1,0 +1,21 @@
+[
+  { "slug": "israel", "name": "Israel", "color": "#0072b0", "description": "Life in Israel, trips, and news from there." },
+  { "slug": "zionism", "name": "Zionism", "color": "#0d224f", "description": "Zionist ideas, Israel’s story, and why it matters here." },
+  { "slug": "torah-holidays", "name": "Torah & Holidays", "color": "#1d4e89", "description": "Torah, holidays, and the Jewish calendar." },
+  { "slug": "kanissa", "name": "Kanissa", "color": "#245c4a", "description": "Synagogue life, minyan, and the kanissa." },
+  { "slug": "myc", "name": "MYC", "color": "#0b6e4f", "description": "The Mashadi Youth Committee, its boards, and its programs." },
+  { "slug": "mashadi-magic", "name": "Mashadi Magic", "color": "#8a5a00", "description": "The community basketball club and its seasons." },
+  { "slug": "youth-education", "name": "Youth & Education", "color": "#3d5a80", "description": "School, college, Talmud Torah, and raising the next generation." },
+  { "slug": "parenting", "name": "Parenting", "color": "#6b4c7a", "description": "Raising children and family life at home." },
+  { "slug": "dating", "name": "Dating", "color": "#8c3a4b", "description": "Dating, shidduch, and finding a partner." },
+  { "slug": "simchas", "name": "Simchas & Celebrations", "color": "#9a3412", "description": "Engagements, weddings, births, and other simchas." },
+  { "slug": "history-heritage", "name": "History & Heritage", "color": "#7c4a2d", "description": "Mashhad, Iran, and the story of this community." },
+  { "slug": "community-news", "name": "Community News", "color": "#355070", "description": "Reports and news from boards, committees, and community life." },
+  { "slug": "interviews", "name": "Interviews & Profiles", "color": "#1e4d6b", "description": "Conversations with, and portraits of, people in the community." },
+  { "slug": "opinion", "name": "Opinion", "color": "#3f3a64", "description": "Editorials and argued points of view." },
+  { "slug": "chesed", "name": "Chesed & Charity", "color": "#0f6b5c", "description": "Tzedakah, funds, and looking after one another." },
+  { "slug": "health", "name": "Health & Wellness", "color": "#0e7490", "description": "Medicine, wellness, and caring for the body." },
+  { "slug": "food", "name": "Food & Recipes", "color": "#9a6b2f", "description": "Recipes, kitchens, and what the community eats." },
+  { "slug": "business", "name": "Business & Careers", "color": "#3f4c3a", "description": "Work, money, and making a living." },
+  { "slug": "women", "name": "Women", "color": "#7a3e5c", "description": "Women in the community, and the things they are building." }
+]

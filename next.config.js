@@ -7,6 +7,30 @@ await import("./src/env.js");
 /** @type {import("next").NextConfig} */
 const config = {
   poweredByHeader: false,
+  async redirects() {
+    return [
+      {
+        source: "/megillah/topics",
+        destination: "/megillah/sections",
+        permanent: true,
+      },
+      {
+        source: "/megillah/topics/:path*",
+        destination: "/megillah/sections",
+        permanent: true,
+      },
+      {
+        source: "/megillah/contributors/hakimian-ella",
+        destination: "/megillah/contributors/aziz-ella",
+        permanent: true,
+      },
+      {
+        source: "/megillah/contributors/kashi-pamela",
+        destination: "/megillah/contributors/kashanian-pamela",
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     return [
       {

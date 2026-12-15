@@ -10,7 +10,10 @@
     "build": "next build",
     "dev": "next dev",
     "lint": "next lint",
-    "start": "next start"
+    "start": "next start",
+    "ingest": "tsx scripts/ingest-megillah.ts",
+    "blurbs:sync": "node scripts/sync-blurbs.mjs",
+    "export:subscribers": "node scripts/export-megillah-subscribers.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.0.5",
@@ -20,11 +23,13 @@
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.0",
     "firebase": "^11.1.0",
+    "jose": "^6.3.1",
     "next": "^14.0.4",
     "react": "18.2.0",
     "react-dom": "18.2.0",
     "tailwind-merge": "^2.2.1",
     "tailwindcss-animate": "^1.0.7",
+    "tsx": "^4.23.15",
     "tus-js-client": "^4.3.1",
     "zod": "^3.22.4"
   },
