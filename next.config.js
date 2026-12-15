@@ -31,7 +31,12 @@ const config = {
       },
       {
         source: "/megillah/contributors/nassimiha-gabriella",
-        destination: "/megillah/contributors/ismailinow-gabriella",
+        destination: "/megillah/contributors/ismaili-gabriella",
+        permanent: true,
+      },
+      {
+        source: "/megillah/contributors/ismailinow-gabriella",
+        destination: "/megillah/contributors/ismaili-gabriella",
         permanent: true,
       },
       {

@@ -103,14 +103,14 @@ assert.deepEqual(byKashanian.people.map((person) => person.name), ["Pamela Kasha
 assert.equal(contributorsFromCatalog([{ title: "Shavuot", authors: "God. In Pesach", issue: 10, date: "1984-06-01T04:00:00.000Z", page_start: 5, summary: "", topics: "" }]).length, 0);
 
 const renamedMerges = [
-  { canonical: "Gabriella Ismailinow", aliases: ["Gabriella Nassimiha"] },
+  { canonical: "Gabriella Ismaili", aliases: ["Gabriella Nassimiha", "Gabriella Ismailinow"] },
   { canonical: "Karen Koren", aliases: ["Karen Karmely"] },
   { canonical: "Kayla Gorjian", aliases: ["Kayla Hakimian"] },
   { canonical: "Anna Carmili", aliases: ["Anna Carmi"] },
   { canonical: "Charlotte Kamali", aliases: ["Charlotte Dilmanian"] },
 ];
 const renamedArticles = [
-  { title: "Exercise", authors: "Gabriella Ismailinow", issue: 105, date: "2025-02-01T05:00:00.000Z", page_start: 28, summary: "", topics: "", section: "feature-editorials" },
+  { title: "Exercise", authors: "Gabriella Ismaili", issue: 105, date: "2025-02-01T05:00:00.000Z", page_start: 28, summary: "", topics: "", section: "feature-editorials" },
   { title: "Fashion", authors: "Karen Koren & Sarah Hakimian", issue: 64, date: "1999-04-01T05:00:00.000Z", page_start: 15, summary: "", topics: "", section: "feature-editorials" },
   { title: "Picky", authors: "Karen Koren", issue: 104, date: "2024-04-01T04:00:00.000Z", page_start: 54, summary: "", topics: "", section: "feature-editorials" },
   { title: "Year-end", authors: "Kayla Gorjian", issue: 103, date: "2023-10-01T04:00:00.000Z", page_start: 24, summary: "", topics: "", section: "community-updates" },
@@ -123,7 +123,7 @@ assert.deepEqual(renamed.map((person) => person.name), [
   "Anna Carmili",
   "Kayla Gorjian",
   "Sarah Hakimian",
-  "Gabriella Ismailinow",
+  "Gabriella Ismaili",
   "Charlotte Kamali",
   "Karen Koren",
 ]);
@@ -131,8 +131,11 @@ assert.equal(renamed.find((person) => person.name === "Karen Koren")?.count, 2);
 assert.equal(renamed.find((person) => person.name === "Anna Carmili")?.count, 2);
 assert.equal(renamed.find((person) => person.slug === "carmi-anna"), undefined);
 assert.equal(neeLabel("Dilmanian"), "née Dilmanian");
-const byOld = searchEntities(renamedArticles, { q: "Gabriella Nassimiha", merges: renamedMerges, maidens: [{ slug: "ismailinow-gabriella", maidenName: "Nassimiha" }] });
-assert.deepEqual(byOld.people.map((person) => person.name), ["Gabriella Ismailinow"]);
+const byGabriellaMaiden = searchEntities(renamedArticles, { q: "Gabriella Nassimiha", merges: renamedMerges, maidens: [{ slug: "ismaili-gabriella", maidenName: "Nassimiha" }] });
+assert.deepEqual(byGabriellaMaiden.people.map((person) => person.name), ["Gabriella Ismaili"]);
+assert.equal(byGabriellaMaiden.people[0]?.slug, "ismaili-gabriella");
+const byMisspelling = searchEntities(renamedArticles, { q: "Gabriella Ismailinow", merges: renamedMerges, maidens: [{ slug: "ismaili-gabriella", maidenName: "Nassimiha" }] });
+assert.deepEqual(byMisspelling.people.map((person) => person.name), ["Gabriella Ismaili"]);
 const bylines = articleAuthors("Karen Koren & Sarah Hakimian & Blanche Zabihi", "koren-karen;hakimian-sarah;zabihi-blanxe");
 assert.equal(bylines?.[0]?.name, "Karen Koren");
 assert.equal(bylines?.[0]?.slug, "koren-karen");
