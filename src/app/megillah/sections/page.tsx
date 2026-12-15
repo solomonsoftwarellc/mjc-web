@@ -9,7 +9,7 @@ import { MegillahHeading } from "../_components/MegillahNav";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Megillah sections",
+  title: "By Section",
   description: "Five categories cover the magazine: features, community news, Israel, photos, and humor.",
 };
 
@@ -18,7 +18,7 @@ export default async function SectionsPage() {
   return (
     <SiteShell archive>
       <MegillahHeading
-        title="Sections"
+        title="By Section"
         lede="Five categories cover the magazine. Open one to filter by decade or issue, and to read each article from its page."
       />
       <ul className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">

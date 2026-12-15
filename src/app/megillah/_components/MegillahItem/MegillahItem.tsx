@@ -14,18 +14,20 @@ const FALLBACK_BLURB = "No highlight for this issue.";
 export function IssueCover({
   megillah,
   className = "w-full",
+  hideCaption = false,
 }: {
   megillah: Megillah & { thumbnailUrl?: string | null };
   priority?: boolean;
   sizes?: string;
   className?: string;
+  /** Hide the "Issue N" and date caption under the cover (issue cards show them in the corner box instead). */
+  hideCaption?: boolean;
 }) {
   const date = megillah.releaseDate ? new Date(megillah.releaseDate) : null;
   const formattedDate = date
     ? date.toLocaleDateString("en-US", {
         year: "numeric",
-        month: "short",
-        day: "numeric",
+        month: "long",
         timeZone: "UTC",
       })
     : "No date recorded";
@@ -51,10 +53,14 @@ export function IssueCover({
           </div>
         )}
       </div>
+      {!hideCaption && (
+        <>
       <p className="mt-2 break-words text-center text-sm leading-tight sm:text-base">Issue {megillah.issue}</p>
-      <p className="mt-1 break-words text-center text-[10px] font-semibold uppercase tracking-wide text-muted-foreground sm:text-[11px]">
+      <p className="mt-1 break-words text-center text-[10px] font-semibold tracking-wide text-muted-foreground sm:text-[11px]">
         {formattedDate}
       </p>
+        </>
+      )}
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { isSpreadScan } from "~/lib/megillah-spread-scans";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { blurbFor, loadBundledBlurbs, loadIssueIndex } from "~/lib/megillah-data";
@@ -7,6 +8,8 @@ import { firestoreQuery } from "~/lib/firestore-rest";
 import { getLikeCounts, getMegillah } from "~/lib/megillahs";
 import SiteShell from "~/components/SiteShell";
 import IssueExperience from "../_components/IssueExperience";
+import { sectionsForIssue } from "~/lib/megillah-sections";
+import { accentFor, issueCardStyle } from "~/lib/megillah-accent";
 
 export const dynamic = "force-dynamic";
 
@@ -106,7 +109,11 @@ export default async function IssuePage({
         imagesReady={Boolean(index?.images)}
         pageCount={index?.pageCount ?? 0}
         initialPage={initialPage}
+        spreadScan={isSpreadScan(megillah.issue)}
         articles={articles}
+        sections={sectionsForIssue(catalog.filter((article) => article.issue === issue))}
+        cardStyle={issueCardStyle(accentFor(megillah.issue, megillah.accentColor)) as React.CSSProperties}
+        coverDate={release ? release.toISOString() : null}
       />
     </SiteShell>
   );

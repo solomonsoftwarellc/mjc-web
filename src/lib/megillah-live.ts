@@ -3,6 +3,7 @@ import type { CatalogArticle, Confidence, TopicDef } from "./megillah-catalog";
 import { loadAuthorAliases, loadCatalog, loadTopics } from "./megillah-data";
 import { mergeAliasLists, type AuthorMerge } from "./megillah-contributors";
 import { firestoreQuery } from "./firestore-rest";
+import { applyTitleFixes } from "./megillah-title-fixes";
 
 export type LiveArticle = CatalogArticle & {
   reviewed: boolean;
@@ -70,16 +71,21 @@ async function readArticles(): Promise<LiveArticle[]> {
       if (typeof topic.data.mergedInto === "string") merged.set(topic.id, topic.data.mergedInto);
     }
     if (rows.length > 0) {
-      return rows.map((row) => {
+      const live = rows.map((row) => {
         const article = articleFromFields(row.id, row.data);
         const topics = [...new Set(article.topics.split(";").filter(Boolean).map((slug) => merged.get(slug) ?? slug))];
         return { ...article, topics: topics.join(";") };
       });
+      return applyTitleFixes(live, toLive);
     }
   } catch {
     // The seed file is the backup when Firestore is empty or unreachable.
   }
-  return loadCatalog().map((article) => ({ ...article, reviewed: false, editedBy: "", editedAt: "" }));
+  return applyTitleFixes(loadCatalog().map(toLive), toLive);
+}
+
+function toLive(article: CatalogArticle): LiveArticle {
+  return { ...article, reviewed: false, editedBy: "", editedAt: "" };
 }
 
 async function readTopics(): Promise<TopicDef[]> {
@@ -100,7 +106,7 @@ async function readTopics(): Promise<TopicDef[]> {
   return loadTopics();
 }
 
-export const loadLiveCatalog = unstable_cache(readArticles, ["megillah-articles-v2"], {
+export const loadLiveCatalog = unstable_cache(readArticles, ["megillah-articles-v3"], {
   revalidate: 60,
   tags: ["megillah-catalog"],
 });

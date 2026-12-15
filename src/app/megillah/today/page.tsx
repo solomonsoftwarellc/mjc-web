@@ -8,7 +8,7 @@ import Throwback from "../_components/Throwback";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Today in Megillah",
+  title: "This Month in Megillah",
   description: "Pieces from this month in earlier years of Megillah.",
 };
 
@@ -23,7 +23,7 @@ export default async function TodayPage() {
   return (
     <SiteShell archive>
       <MegillahHeading
-        title="Today in Megillah"
+        title="This Month in Megillah"
         lede="Pieces from this month in earlier years of the magazine."
       />
       <Throwback
@@ -33,7 +33,7 @@ export default async function TodayPage() {
         page
       />
       {throwback.items.length === 0 && (
-        <p className="mt-10 text-muted-foreground">Nothing is picked for today yet.</p>
+        <p className="mt-10 text-muted-foreground">Nothing is picked for this month yet.</p>
       )}
     </SiteShell>
   );

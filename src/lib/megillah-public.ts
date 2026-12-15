@@ -111,8 +111,7 @@ export function formatIssueDate(value: Date | string | null | undefined): string
   const date = value instanceof Date ? value : new Date(value);
   if (Number.isNaN(date.getTime())) return "No date recorded";
   return date.toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
+    month: "long",
     year: "numeric",
     timeZone: "UTC",
   });
@@ -137,6 +136,27 @@ export function decadeLabel(value: Date | string | null | undefined): string {
   const year = issueYear(value);
   if (year == null) return "Undated";
   return `${Math.floor(year / 10) * 10}s`;
+}
+
+/**
+ * Decade for every issue. An issue with no release date takes the decade of the nearest
+ * lower-numbered dated issue (or the next higher one if none), so undated issues sit in
+ * issue-number order between their dated neighbors instead of in a separate bucket.
+ */
+export function decadesByIssue(rows: { issue: number; date: Date | string | null | undefined }[]): Map<number, string> {
+  const sorted = [...rows].sort((a, b) => a.issue - b.issue);
+  const own = sorted.map((row) => {
+    const label = decadeLabel(row.date);
+    return label === "Undated" ? null : label;
+  });
+  const result = new Map<number, string>();
+  sorted.forEach((row, index) => {
+    let label = own[index] ?? null;
+    for (let i = index - 1; label == null && i >= 0; i -= 1) label = own[i] ?? null;
+    for (let i = index + 1; label == null && i < sorted.length; i += 1) label = own[i] ?? null;
+    result.set(row.issue, label ?? "Undated");
+  });
+  return result;
 }
 
 export function decadeSlug(label: string) {

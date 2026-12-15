@@ -1,0 +1,2186 @@
+{
+  "fix": [
+    {
+      "id": "67-p2-synagogue-s-application-process-would-have-learn",
+      "from": "Synagogue’s application process would have learned about ‘Nationally, Iranian immigrants are considered one of the most",
+      "title": "What We Did to Great Neck... And What Great Neck Did to Us",
+      "authors": "Mehran Etessami",
+      "contributor_slugs": "etessami-mehran",
+      "section": "feature-editorials"
+    },
+    {
+      "id": "67-p5-working-with-the-bat-mitzvah-girls-on-sunday-dec",
+      "from": "Working with the Bat Mitzvah girls On Sunday, December 5%, all kids in — -. © get i We",
+      "title": "Community Bat Mitzvah 1999",
+      "authors": "",
+      "contributor_slugs": "",
+      "section": "community-updates"
+    },
+    {
+      "id": "67-p6-addressing-this-issue-both-groups-also",
+      "from": "addressing this issue. Both groups also",
+      "title": "Youth Committee Report",
+      "authors": "Benny Hematian",
+      "contributor_slugs": "hematian-benny",
+      "section": "community-updates"
+    },
+    {
+      "id": "67-p7-upcoming-events-aa",
+      "from": "Upcoming Events aa é",
+      "title": "Upcoming Events",
+      "authors": "",
+      "contributor_slugs": "",
+      "section": "community-updates"
+    },
+    {
+      "id": "67-p8-s-h-a-n-s-dinner-y-ra-es-2",
+      "from": "S.H.A.N.S. Dinner % y ra es 2",
+      "title": "S.H.A.N.S. Dinner",
+      "authors": "",
+      "contributor_slugs": "",
+      "section": "community-updates"
+    },
+    {
+      "id": "67-p9-different-flavors-of-success-stock-market-invest",
+      "from": "Different Flavors of Success: Stock Market Investment Lecture",
+      "title": "Different Flavors of Success: Community Achievers in Israel",
+      "authors": "",
+      "contributor_slugs": "",
+      "section": "feature-editorials"
+    },
+    {
+      "id": "67-p13-alcohol-tobacco-parenting-today-teenagers-and-dr",
+      "from": "Alcohol, Tobacco, Parenting Today Teenagers and Drugs",
+      "title": "Alcohol, Tobacco, & Drug Awareness",
+      "authors": "Nora Ebrani",
+      "contributor_slugs": "ebrani-nora",
+      "section": "feature-editorials"
+    },
+    {
+      "id": "67-p14-if-torah-study-had-always-been-linked-into-a-sin",
+      "from": "if Torah study had always been linked into a single ritual",
+      "title": "Ancient Judaic Worship",
+      "authors": "Eric Hakimian",
+      "contributor_slugs": "hakimian-eric",
+      "section": "feature-editorials"
+    },
+    {
+      "id": "18-p6-ton-a-mother-s-letter-from-israel",
+      "from": "ton A MOTHER'S LETTER FROM ISRAEL",
+      "title": "A Mother's Letter From Israel"
+    },
+    {
+      "id": "19-p7-gathering-will-take-place-on-the-first-day-of-ii",
+      "from": "gathering will take place on the First day of Ii",
+      "title": "Youth Committee Report"
+    },
+    {
+      "id": "28-p3-h-committee-report",
+      "from": "H COMMITTEE REPORT",
+      "title": "Youth Committee Report"
+    },
+    {
+      "id": "29-p13-financial-report-ay-ala-or-bye-e-4",
+      "from": "FINANCIAL REPORT Ay \"ala Or Bye e 4",
+      "title": "Financial Report"
+    },
+    {
+      "id": "33-p23-wigs-xe-fake-letters-to-the-fake-editor",
+      "from": "Wigs xe FAKE LETTERS TO THE FAKE EDITOR",
+      "title": "Fake Letters to the Fake Editor",
+      "authors": "",
+      "contributor_slugs": ""
+    },
+    {
+      "id": "37-p2-editorial-guilt-and-fear",
+      "from": "EDITORIAL: GUILT AND FEAR -",
+      "title": "Editorial: Guilt and Fear"
+    },
+    {
+      "id": "37-p4-youth-committee-report-aa",
+      "from": "YOUTH COMMITTEE REPORT “ aa",
+      "title": "Youth Committee Report",
+      "authors": "Bernard Livi",
+      "contributor_slugs": "livi-bernard"
+    },
+    {
+      "id": "38-p3-youth-committee-report",
+      "from": "YOUTH COMMITTEE REPORT :",
+      "title": "Youth Committee Report",
+      "authors": "Bernard Livi",
+      "contributor_slugs": "livi-bernard"
+    },
+    {
+      "id": "38-p5-bylaws-elections-and-the-central-board-bylaws-we",
+      "from": "BYLAWS, ELECTIONS, AND THE CENTRAL BOARD bylaws were being completed, the issue of transferring Talmud Torah budget) are provided by Share Tova.",
+      "title": "Bylaws, Elections, and the Central Board"
+    },
+    {
+      "id": "40-p4-youth-committee-report-security-meeting",
+      "from": "YOUTH COMMITTEE REPORT ; Security Meeting:",
+      "title": "Youth Committee Report",
+      "authors": "Mehran Etessami",
+      "contributor_slugs": "etessami-mehran"
+    },
+    {
+      "id": "44-p6-talmud-torah-of-long-island-and-not-paid-enough-",
+      "from": "Talmud Torah of Long Island and not paid enough attention to this 7 The Talmud Torah Committee asks —a .",
+      "title": "Talmud Torah Report",
+      "authors": "Haroun Kohanim",
+      "contributor_slugs": "kohanim-harun"
+    },
+    {
+      "id": "44-p7-p-o-box-249-in-the-chapter-entitled-encouraging-",
+      "from": "P. O. Box 249 In the chapter entitled Encouraging thoughts with us, if they choose to. * We should always try to instill plenty",
+      "title": "Promoting Autonomy in Children",
+      "authors": "Ruth Kamali & Liza Mordechai & Rivka N. Dilamani",
+      "contributor_slugs": "kamali-ruth;mordexai-liza;dilamani-rivka"
+    },
+    {
+      "id": "44-p12-this-community-fortunately-ge-at-ie-y",
+      "from": "this community. Fortunately, ge aT ie y",
+      "title": "Facing Truths",
+      "authors": "Honey Ebrani",
+      "contributor_slugs": "ebrani-honey"
+    },
+    {
+      "id": "45-p14-supreme-court-nominee-in-memory-of-a",
+      "from": "Supreme Court Nominee In Memory of a",
+      "title": "Supreme Court Nominee Judge Breyer Shares Jewish Concerns",
+      "authors": "Mark Karimzadeh",
+      "contributor_slugs": "karimzadeh-mark"
+    },
+    {
+      "id": "45-p15-parenthood-safety-tips-g",
+      "from": "Parenthood Safety Tips G",
+      "title": "Ask Dr. Tsvi Ingber"
+    },
+    {
+      "id": "45-p16-together-where-they-found-them-and-to",
+      "from": "together. Where they found them, and to",
+      "title": "All I Really Need to Know I Learned in Kindergarten",
+      "authors": "Mitra Sabzevari",
+      "contributor_slugs": "sabzevari-mitra"
+    },
+    {
+      "id": "46-p5-these-classes-started-on-monday-i-tee-on-august-",
+      "from": "\"These classes started on Monday i tee . ‘On August 2, two buses full of",
+      "title": "Youth Committee Report",
+      "authors": "Mehran Etessami",
+      "contributor_slugs": "etessami-mehran"
+    },
+    {
+      "id": "46-p9-infertility-could-have-many-should-travel-throug",
+      "from": "Infertility could have many should travel through the fallopian can be hormonal, anatomical, social or quality such as t",
+      "title": "Infertility",
+      "authors": "Eskandar J. Simhaee",
+      "contributor_slugs": "simhai-eskandar"
+    },
+    {
+      "id": "46-p13-sat-s-they-re-for-the-boys-parking-rules-in-effe",
+      "from": "SAT's: They're For The Boys! Parking Rules in Effect, Unfortunately!",
+      "title": "SAT's: They're for the Boys!",
+      "authors": "Eric Hakimian",
+      "contributor_slugs": "hakimian-eric"
+    },
+    {
+      "id": "47-p8-the-diary-of-anne-frank-fifty-years-later-in-ams",
+      "from": "The Diary of Anne Frank, Fifty Years Later In Amsterdam today, the Anne Frank House at",
+      "title": "The Diary of Anne Frank, Fifty Years Later",
+      "authors": "Mehran Etessami",
+      "contributor_slugs": "etessami-mehran"
+    },
+    {
+      "id": "47-p11-chile-s-readiness-other-emergency-phone-numbers-",
+      "from": "chile’s readiness. other emergency phone numbers. Numbers",
+      "title": "A Parent's Guide to Kids Who Are Home Alone",
+      "authors": "Gina Aharonoff",
+      "contributor_slugs": "aharonoff-gina"
+    },
+    {
+      "id": "47-p16-the-mashadi-jewish-community-h-k",
+      "from": "The Mashadi Jewish Community h k",
+      "title": "The Mashadi Jewish Community",
+      "authors": "Dennis Hakim & Natascha Nassimi",
+      "contributor_slugs": "hakim-dennis;nassimi-natasxa"
+    },
+    {
+      "id": "48-p10-prostate-problems-hon-ss",
+      "from": "Prostate Problems: “Hon Ss",
+      "title": "Prostate Problems",
+      "authors": "Gina B. Aharonoff",
+      "contributor_slugs": "aharonoff-gina"
+    },
+    {
+      "id": "48-p11-facts-about-alcohol-and-health-health-care-refor",
+      "from": "Facts About Alcohol and Health Health Care Reform:",
+      "title": "Facts About Alcohol and Health",
+      "authors": "Daniel Benilevi",
+      "contributor_slugs": "benilevi-daniel"
+    },
+    {
+      "id": "48-p13-at-that-time",
+      "from": "at that time",
+      "title": "Is It All the Girls' Fault?"
+    },
+    {
+      "id": "48-p14-benefits-of-americanization",
+      "from": "Benefits of Americanization - é",
+      "title": "Benefits of Americanization",
+      "authors": "Shahrzad Hakimian",
+      "contributor_slugs": "hakimian-shahrzad"
+    },
+    {
+      "id": "49-p4-rn-youth-committee-report",
+      "from": "rN Youth Committee Report :",
+      "title": "Youth Committee Report"
+    },
+    {
+      "id": "49-p7-comfortable-we-should-travel-to-israel-and-send-",
+      "from": "comfortable. We should travel to Israel and send our children",
+      "title": "A Father's Message",
+      "authors": "Heshmat Bassali",
+      "contributor_slugs": "bassali-heshmat"
+    },
+    {
+      "id": "49-p9-this-speech-was-of-great-interest-10-us-all-as-w",
+      "from": "THis speech was of great interest 10 us all as we sat there arguments that night and what kind of impression would be left",
+      "title": "Peace at Home",
+      "authors": "Honey Ebrani",
+      "contributor_slugs": "ebrani-honey"
+    },
+    {
+      "id": "49-p11-mashadis-of-new-york-unite",
+      "from": "Mashadis of New York, Unite! _",
+      "title": "Mashadis of New York, Unite!",
+      "authors": "Shahrouz Rahmanan",
+      "contributor_slugs": "rahmanan-shahruz"
+    },
+    {
+      "id": "50-p2-brother-brother-pe-by-behrouz-dilmanian",
+      "from": "Brother! Brother! PE By: Behrouz Dilmanian",
+      "title": "Brother! Brother!",
+      "authors": "Behrouz Dilmanian",
+      "contributor_slugs": "dilmanian-behruz"
+    },
+    {
+      "id": "50-p7-report-on-the-scholarship-program-academic-year-",
+      "from": "Report on the Scholarship Program ACADEMIC YEAR 1900.91: ie ashe",
+      "title": "Report on the Scholarship Program"
+    },
+    {
+      "id": "50-p8-t-especially-in-women",
+      "from": "t especially in women,",
+      "title": "Obesity, What Is It?",
+      "authors": "Illya K. Maher",
+      "contributor_slugs": "maher-illya"
+    },
+    {
+      "id": "51-p3-community-institutions-nd-committees-am-wi-4-con",
+      "from": "Community institutions nd committees, am wi 4 Contributing Editors:",
+      "title": "Central Board Report",
+      "authors": "Edward Nassimi",
+      "contributor_slugs": "nassimi-edward"
+    },
+    {
+      "id": "51-p4-youth-c-z-talmud-torah-studies-of-long-island-re",
+      "from": "Youth C z Talmud Torah Studies of Long Island Report",
+      "title": "Youth Committee Report",
+      "authors": "Daniel Benilevi",
+      "contributor_slugs": "benilevi-daniel"
+    },
+    {
+      "id": "51-p8-world-health-organization-reports-on-new",
+      "from": "World Health Organization reports on new, ®",
+      "title": "World Health Organization Reports on New, Re-emerging Infectious Diseases Threatening World Health",
+      "authors": "Gina B. Aharonoff",
+      "contributor_slugs": "aharonoff-gina"
+    },
+    {
+      "id": "51-p13-realizing-a-dream-services-and-public-transporta",
+      "from": "Realizing a Dream services and public transportation, Fight in a democracy. Even people with unpopular beliefs",
+      "title": "Realizing a Dream",
+      "authors": "Payam Hakimian",
+      "contributor_slugs": "hakimian-payam"
+    },
+    {
+      "id": "52-p2-dear-customer-ay-how-would-you-rate-the-performa",
+      "from": "Dear customer, ay < ‘ How would you rate the performance of Mashadi parents in which are common themes of discussion in many American",
+      "title": "Do You Know Where Your Children Are?",
+      "authors": "Mehran Etessami",
+      "contributor_slugs": "etessami-mehran"
+    },
+    {
+      "id": "52-p10-marijuana-a-poor-choice-sr-mm",
+      "from": "Marijuana: A Poor Choice sr mm",
+      "title": "Marijuana: A Poor Choice",
+      "authors": "Melissa Ghafarian",
+      "contributor_slugs": "gafarian-melissa"
+    },
+    {
+      "id": "52-p6-are-higher-in-the-general-israeli-population-and",
+      "from": "are higher in the general Israeli population and much higher in",
+      "title": "The Absorption of Ethiopian Immigrants in Israel: The Present Situation and Future Objectives"
+    },
+    {
+      "id": "52-p14-lbs-glimpses-7-1e",
+      "from": "LBS Glimpses. 7 1e&",
+      "title": "Israel, Our Only Homeland"
+    },
+    {
+      "id": "53-p4-place-on-sunday-may-12-at-the-ip-4",
+      "from": "place on Sunday, May 12 at the ip 4)",
+      "title": "Youth Committee Report",
+      "authors": "Daniel Benilevi",
+      "contributor_slugs": "benilevi-daniel"
+    },
+    {
+      "id": "53-p11-a-story-from-chechnya-oe",
+      "from": "A story from Chechnya oe",
+      "title": "A Story from Chechnya",
+      "authors": "Bernard Kimberg",
+      "contributor_slugs": "kimberg-bernard"
+    },
+    {
+      "id": "53-p16-back-in-iran-created-for-me-and-those-t-saw-on-t",
+      "from": "Back in Iran ‘created for me and those T saw on the television screen. I Our parents always tried to raise us under the same influences by",
+      "title": "Back in Iran"
+    },
+    {
+      "id": "54-p2-f-is-it-time-to-adjust-our-ways",
+      "from": "F Is It Time To Adjust Our Ways?",
+      "title": "Is It Time to Adjust Our Ways?",
+      "authors": "Nancy Hakimian",
+      "contributor_slugs": "hakimian-nancy"
+    },
+    {
+      "id": "54-p13-fe-famous-scientist-of-all-time-have-concerned-h",
+      "from": "Fe) famous scientist of all time have concerned himself with the in 18 years, So at the age of 55, without adding another penny",
+      "title": "Rule of 72",
+      "authors": "Payam Hakimi",
+      "contributor_slugs": "hakimi-payam"
+    },
+    {
+      "id": "54-p14-and-sweetness-predictable",
+      "from": "and sweetness. predictable",
+      "title": "What Your Handwriting Says About You",
+      "authors": "Leon Ebrani",
+      "contributor_slugs": "ebrani-leon"
+    },
+    {
+      "id": "54-p15-d-more-open-about-our-individual-dating-pressure",
+      "from": "D ‘more open about our individual dating pressure. Granted, sometimes parents are right depends",
+      "title": "The Results Are In..."
+    },
+    {
+      "id": "55-p2-political-opinions-are-so-important-to-them-that",
+      "from": "Political opinions are so important to them that they become a",
+      "title": "Jerusalem: A Lesson in Tolerance",
+      "authors": "Farrokh Dilmanian",
+      "contributor_slugs": "dilmanian-farrox"
+    },
+    {
+      "id": "55-p3-for-quite-some-time-the-central-the-full-partici",
+      "from": "For quite some time, the Central the full participation of Shaare Tova in a comprehensive “Feasibility Study” for ‘Seat alphabetical olen",
+      "title": "Central Board Report",
+      "authors": "Edward Nassimi",
+      "contributor_slugs": "nassimi-edward"
+    },
+    {
+      "id": "55-p15-in-recent-years-the-state-of-israel-has-witnesse",
+      "from": "In recent years, the State of Israel has witnessed an amazing ‘Various American universities grant college credit for earned in school and dorm life Being away from my parents made me realize how much they",
+      "title": "Spend a Year in Israel and Earn College Credit",
+      "authors": "Bernard Livi",
+      "contributor_slugs": "livi-bernard"
+    },
+    {
+      "id": "56-p2-sd-by-debbie-hakimian",
+      "from": "sd By: Debbie Hakimian",
+      "title": "Racism in the Melting Pot",
+      "authors": "Debbie Hakimian",
+      "contributor_slugs": "hakimian-debbie"
+    },
+    {
+      "id": "56-p7-a-wy-my",
+      "from": "A ‘ : Wy My",
+      "title": "Two Journeys",
+      "authors": "Heshmat Bassali",
+      "contributor_slugs": "bassali-heshmat"
+    },
+    {
+      "id": "56-p9-which-in-turn-was-enclosed-by-the",
+      "from": "which, in turn, was enclosed by the /",
+      "title": "David's Time Tunnel, Part I"
+    },
+    {
+      "id": "56-p11-for-our-community-there-has-always-been-one-cent",
+      "from": "For our community, there has always been one central events, activities, and so on, serve the wider community best if have crossed my mind about the functions this center could services, it is crucial for the Central Board to. somehow",
+      "title": "A New Community Center for All",
+      "authors": "Mark Karimzadeh",
+      "contributor_slugs": "karimzadeh-mark"
+    },
+    {
+      "id": "57-p12-the-door-to-her-house-opened-david-s-mouth-also-",
+      "from": "the door to her house opened, David's mouth also opened in",
+      "title": "David's Time Tunnel, Part II"
+    },
+    {
+      "id": "57-p13-guilty-dietary-habits-health-mosquito-bites-take",
+      "from": "Guilty” Dietary Habits \"Health — Mosquito Bites Take an Active Role in",
+      "title": "\"Guilty\" Dietary Habits",
+      "authors": "Sepideh Hakimi",
+      "contributor_slugs": "hakimi-sepideh"
+    },
+    {
+      "id": "57-p14-have-you-ever-thought-about-investing-if-not-you",
+      "from": "Have you ever thought about investing? If not, you should. There is no way you can time the market so don’t wait for a stock f a",
+      "title": "Take a Walk on Wall Street",
+      "authors": "Payam Hakimi",
+      "contributor_slugs": "hakimi-payam"
+    },
+    {
+      "id": "57-p17-we-retraced-the-steps-of-the-march-of-death-the-",
+      "from": "We retraced the steps of the \"March of Death,\" the actual lifted to heaven the life of over two million Jews. 3 £ Stokes",
+      "title": "Our Visit to Auschwitz-Birkenau",
+      "authors": "David Roubini",
+      "contributor_slugs": "rubini-david"
+    },
+    {
+      "id": "59-p7-collected-by-elena-hajibai-lora-michael-hakimian",
+      "from": "Collected by: Elena Hajibai Lora & Michael Hakimian (London) We believe that there is nothing like",
+      "title": "Mazal Tov",
+      "authors": "Elena Hajibai",
+      "contributor_slugs": "hajibai-elena"
+    },
+    {
+      "id": "59-p14-women-have-a-unique-position-in-q-secondary-to-t",
+      "from": "Women have a unique position in Q secondary to the wife’s, whose r . .",
+      "title": "Setting Things Straight: A Fresh Look at the Role of Women in Our World"
+    },
+    {
+      "id": "60-p11-a-4-4-regular-armies-of-egypt-jordan-syria-leban",
+      "from": "A 4 4 regular armies of Egypt, Jordan, Syria, Lebanon and Iraq invaded the country, permanent peace, but were also constantly violated. In contradiction to the UN ;",
+      "title": "Half a Century of Independence"
+    },
+    {
+      "id": "60-p13-addressing-regional-concerns-pp-my-4",
+      "from": "addressing regional concerns. Pp My 4",
+      "title": "A Look at Israel's Population Growth"
+    },
+    {
+      "id": "60-p14-importance-several-hundred-additional-sites-in-t",
+      "from": "importance. several hundred additional sites in the planning stage",
+      "title": "Israel, the Fifty Years to Come",
+      "authors": "Manouchehr Omidvar",
+      "contributor_slugs": "omidvar-manuxehr"
+    },
+    {
+      "id": "60-p20-it-is-believed-that-discipline-is-cultural-what-",
+      "from": "It is believed that discipline is cultural. What one Be = S -9.@ culture uses as means of discipline, other cultures might",
+      "title": "The Do's and Don'ts of Discipline",
+      "authors": "Nora Ebrani",
+      "contributor_slugs": "ebrani-nora"
+    },
+    {
+      "id": "61-p3-oe-is-published-quarterly-by",
+      "from": "oe is published quarterly by:",
+      "title": "Central Board Report",
+      "authors": "Edward Nassimi",
+      "contributor_slugs": "nassimi-edward"
+    },
+    {
+      "id": "61-p4-the-myc-thanks-herbert-livi",
+      "from": "The MYC thanks Herbert Livi,",
+      "title": "Youth Committee Report",
+      "authors": "Simon Nassimi",
+      "contributor_slugs": "nassimi-simon"
+    },
+    {
+      "id": "62-p7-uproar-among-our-community-members-for-a-variety",
+      "from": "uproar among our community members, for a variety of reasons. In",
+      "title": "Where Are We Headed?",
+      "authors": "Behrouz Dilmanian",
+      "contributor_slugs": "dilmanian-behruz"
+    },
+    {
+      "id": "62-p12-israel-tour-1998-z-st-1p",
+      "from": "Israel Tour 1998 z st 1p",
+      "title": "The Best of the MYC Israel Tour 1998",
+      "authors": "Kami Kalaty",
+      "contributor_slugs": "kalaty-kami"
+    },
+    {
+      "id": "62-p14-our-thank-you-letter-y",
+      "from": "Our \"Thank You\" Letter y",
+      "title": "Our \"Thank You\" Letter"
+    },
+    {
+      "id": "63-p6-a-israel-tour-registration",
+      "from": "a Israel Tour Registration",
+      "title": "Israel Tour Registration"
+    },
+    {
+      "id": "63-p8-this-event-was-attended-by-more-than-4-state-ass",
+      "from": "This event was attended by more than : 4 State Assembly, which specifically stated that it “is worthy a \\",
+      "title": "Annual Dinner of the Sefardic Hebrew Academy of the North Shore",
+      "authors": "Robert Livi",
+      "contributor_slugs": "livi-robert"
+    },
+    {
+      "id": "64-p6-culture-club-goes-broadway-4-5a",
+      "from": "' Culture Club Goes Broadway 4 5a *",
+      "title": "Culture Club Goes Broadway"
+    },
+    {
+      "id": "64-p11-this-amazing-upward-movement-has-resulted-in-out",
+      "from": "This amazing ‘upward movement has resulted in. out nature will have to be made on the sensitive issues in order to ‘magazine for January 99, which I read with great interest. I specifically refers to Jews who were converted by force.",
+      "title": "Preservation of Unity in Our Community",
+      "authors": "Robert Davoodzadeh",
+      "contributor_slugs": "davudzadeh-robert"
+    },
+    {
+      "id": "64-p15-a-great-experience-for-us-the-show-might-be-over",
+      "from": "A Great Experience for Us The Show Might Be Over,",
+      "title": "A Great Experience for Us",
+      "authors": "Karen Karmely & Sarah Hakimian & Blanche Zabihi",
+      "contributor_slugs": "karmely-karen;hakimian-sarah;zabihi-blanxe"
+    },
+    {
+      "id": "65-p4-youth-committee-report-salute-to-israel-f-a-cage",
+      "from": "Youth Committee Report Salute to Israel f a cage rears",
+      "title": "Youth Committee Report",
+      "authors": "Benny Hematian",
+      "contributor_slugs": "hematian-benny"
+    },
+    {
+      "id": "66-p4-an-interim-findings-that-indicated-that-they-may",
+      "from": "an interim findings that indicated! that they may reject the 7",
+      "title": "Youth Committee Report",
+      "authors": "Benny Hematian",
+      "contributor_slugs": "hematian-benny"
+    },
+    {
+      "id": "66-p7-committee-of-public-affairs-update",
+      "from": "Committee of Public Affairs Update :",
+      "title": "Committee of Public Affairs Update",
+      "authors": "Alfred Dilamani",
+      "contributor_slugs": "dilamani-alfred"
+    },
+    {
+      "id": "66-p10-f-gamblers-anonymous-patterned-on-the-12-steps-a",
+      "from": "F Gamblers Anonymous, patterned on the 12 steps and group",
+      "title": "Compulsive Gambling: Overlooked Addiction",
+      "authors": "Jane E. Brody",
+      "contributor_slugs": "brody-jane"
+    },
+    {
+      "id": "66-p13-community-directory-my-brother-s-condition-incom",
+      "from": "Community Directory My Brother's Condition income. Otherwise, as you said, you can go bankrupt! Secondly, it",
+      "title": "An Open Letter to the Producers of the Mashadi Community Directory"
+    },
+    {
+      "id": "66-p15-the-middle-of-the-dessert-to-sleep",
+      "from": "the middle of the dessert to sleep",
+      "title": "My Israel: From Jerusalem to Military",
+      "authors": "Danya Hakimian",
+      "contributor_slugs": "hakimian-danya"
+    },
+    {
+      "id": "68-p2-af-1-the-shores-of-florida-the-small-boat-cultur",
+      "from": "“af 1 the shores of Florida, the small boat culture will America give to Elian? Will life. We give our children the illusion of",
+      "title": "The Death of Elian's Mother",
+      "authors": "Behrouz Dilmanian",
+      "contributor_slugs": "dilmanian-behruz"
+    },
+    {
+      "id": "68-p4-youth-issues-in-the-community",
+      "from": "Youth Issues In the Community :",
+      "title": "Youth Issues in the Community"
+    },
+    {
+      "id": "68-p6-s2-washington-es-faunas",
+      "from": "S2@ Washington = es faunas",
+      "title": "Community Youth in Washington"
+    },
+    {
+      "id": "68-p8-modern-technology-many-of-us-who-have-tended-shi",
+      "from": "Modern Technology Many of us who have tended Shim willing, in the near fate, ‘They also",
+      "title": "Israel's Contributions to Modern Technology",
+      "authors": "Eric Hakimian",
+      "contributor_slugs": "hakimian-eric"
+    },
+    {
+      "id": "68-p11-con-the-dignity-of-the-person-aye",
+      "from": "con the dignity of the person. aye",
+      "title": "On Hierarchies and Needs",
+      "authors": "Laleh Asher",
+      "contributor_slugs": "zar-laleh"
+    },
+    {
+      "id": "68-p12-is-nature-r-as-well-the-evil-forces-of-dictators",
+      "from": "is nature r as well), the evil forces of dictators",
+      "title": "No-Rooz",
+      "authors": "Tina Namdar",
+      "contributor_slugs": "livian-tina"
+    },
+    {
+      "id": "72-p15-that-claim-to-provide-these-same-benefits-supple",
+      "from": "that claim to provide these same benefits supplements",
+      "title": "Beyond Basic Nutrition: Phytochemicals and Functional Foods",
+      "authors": "Dana Rafinia",
+      "contributor_slugs": "bassali-dana"
+    },
+    {
+      "id": "72-p16-estate-tax-planning-money-matters",
+      "from": "Estate Tax Planning: Money Matters _",
+      "title": "Estate Tax Planning: The Green Card Holder's Drawback",
+      "authors": "David Eshagh Pour",
+      "contributor_slugs": "pur-david"
+    },
+    {
+      "id": "72-p17-appetizers-were-absolutely-delectable-with-super",
+      "from": "appetizers: were absolutely delectable with superb flavor aid",
+      "title": "What to Eat? Where to Eat."
+    },
+    {
+      "id": "72-p23-mashadi-image-jewish-image-is-far-greater-there-",
+      "from": "Mashadi Image Jewish image is far greater. There's I don't think too highly of the Mashadi We should communicate, make more",
+      "title": "Mashadi Image"
+    },
+    {
+      "id": "74-p2-415-yo-ap-by-behrouz-dilmanian",
+      "from": "“415 yo: ap By: Behrouz Dilmanian",
+      "title": "Painful Moments, Proud Hours",
+      "authors": "Behrouz Dilmanian",
+      "contributor_slugs": "dilmanian-behruz"
+    },
+    {
+      "id": "74-p5-realest-was-served-as-four-deejay-spin",
+      "from": "realest was served, as four deejay spin",
+      "title": "Youth Committee Report",
+      "authors": "Arun Bassalali",
+      "contributor_slugs": "bassalali-arun"
+    },
+    {
+      "id": "74-p8-collected-by-elena-hajibai-rs-peas-3",
+      "from": "Collected by: Elena Hajibai rs Peas 3)",
+      "title": "Mazal Tov",
+      "authors": "Elena Hajibai",
+      "contributor_slugs": "hajibai-elena"
+    },
+    {
+      "id": "74-p19-even-though-the-food-was-plentiful-the-fun-part-",
+      "from": "Even though the food was plentiful, the fun part was taking part in these the morning, The resident DJ Giovanni them throughout the trip. ‘wanted to join him, and took everyone to people who had helped organize the tip at",
+      "title": "Mashadi Cousins Meet on Cruise",
+      "authors": "Shmuel Ben David",
+      "contributor_slugs": "david-shmuel"
+    },
+    {
+      "id": "74-p20-playing-titanic-the-vessel-s-bow-at-night-a-a-my",
+      "from": "Playing Titanic: the vessel's bow at night a = + a \\ my",
+      "title": "Top 10 Most Memorable Cruise Moments"
+    },
+    {
+      "id": "74-p23-life-other-people-s-oe-a-man-and-his-life-appreh",
+      "from": "LIFE other people's oe = A MAN AND HIS LIFE APPREHENSION hearts in such away that could have never occurred alone. ‘A man in his life has no time to have ‘Stuck on an island,",
+      "title": "Poetry Passage"
+    },
+    {
+      "id": "74-p24-how-can-everything-be-for-the-best-while-my-teet",
+      "from": "How can everything be for the best? While my teeth were chattering. Moths gathered in a fluttering throng one night The flame up on a pedestal, it flickers high or low,",
+      "title": "It's for the Best",
+      "authors": "Nabila Levian",
+      "contributor_slugs": "levian-nabila"
+    },
+    {
+      "id": "75-p7-temple-israel-to-celebrate-their-religious-joyce",
+      "from": "Temple Israel to celebrate their religious Joyce Ebrant Sarah Neck Ss",
+      "title": "Sisterhood Report",
+      "authors": "Anna Carmili",
+      "contributor_slugs": "carmili-anna"
+    },
+    {
+      "id": "76-p4-would-look-good-at-the-same-time-clothes-with-li",
+      "from": "would look good at the same time; clothes with light",
+      "title": "Dayeinu: A Lesson in Life, A Lesson in Freedom",
+      "authors": "Rabbi Hayyim Kassorla",
+      "contributor_slugs": "kassorla-hayyim"
+    },
+    {
+      "id": "76-p7-and-was-established-twelve-years-ago-in-a",
+      "from": "and was established twelve years ago in a",
+      "title": "Rabbi Eliyahu Ben-Haim: Biography"
+    },
+    {
+      "id": "76-p8-in-all-his-endeavors-i",
+      "from": "in all his endeavors. i",
+      "title": "Shira Chadasha Groundbreaking Ceremony",
+      "authors": "Lily Namdar",
+      "contributor_slugs": "namdar-lily"
+    },
+    {
+      "id": "76-p12-covering-a-span-of-topics-that-range-from-the-in",
+      "from": "Covering a span of topics that range from the influence of Iranian to dealing with change? Everyone goes mice and two humans who live in a maze",
+      "title": "Esther's Children: A Portrait of Iranian Jews"
+    },
+    {
+      "id": "76-p15-your-child-s-transition-year-from-seller-to-prov",
+      "from": "Your child's transition year from Seller to provide a list to the Purchaser, before the Purchaser Moreover, should the Seller disclose any material defects to",
+      "title": "Parents & Kids: Building a Healthy Relationship",
+      "authors": "Laleh Asher",
+      "contributor_slugs": "zar-laleh"
+    },
+    {
+      "id": "76-p18-a-submitted-by-laleh-asher",
+      "from": "a Submitted by: Laleh Asher",
+      "title": "Brainteasers",
+      "authors": "Laleh Asher",
+      "contributor_slugs": "zar-laleh"
+    },
+    {
+      "id": "77-p5-sunday-may-19-at-the-mashadi-jewish-programs-and",
+      "from": "Sunday, May 19 at the Mashadi Jewish programs and events for children and Jewish people today. Her moving speech, ‘American Israel Public Affairs ‘ss",
+      "title": "Youth Committee Report",
+      "authors": "Hooman Yaghoutiel",
+      "contributor_slugs": "yagutiel-human"
+    },
+    {
+      "id": "77-p11-alcohol-abuse-and-alcoholism-cut-system-taking-d",
+      "from": "Alcohol abuse and alcoholism cut system), taking doctor prescribed ‘means putting a dollar value on land and buildings to serve as the varies by town, For example, in Kings Point it was 17.29 for the",
+      "title": "Why Alcoholism Is Addictive",
+      "authors": "Daniel Agalar",
+      "contributor_slugs": "agalar-daniel"
+    },
+    {
+      "id": "77-p12-having-child-with-a-disability-adds-a-hand-paren",
+      "from": "Having child with a disability adds a hand, parents would like to ensure that their Donor. Creating st during. the Donor's",
+      "title": "Estate Tax Planning: Trusts for Disabled Persons",
+      "authors": "David Eshagh Pour",
+      "contributor_slugs": "pur-david"
+    },
+    {
+      "id": "77-p19-we-asked-our-talmud-torah-students-what-they-wer",
+      "from": "We asked our Talmud Torah students what they were thinking and how they felt in regards to Israel. 7 ‘ 3 44 7",
+      "title": "What They Were Thinking"
+    },
+    {
+      "id": "78-p6-births-al-york-being-one-of-the-centers-of-arts-",
+      "from": "Births: al ! York being one of the centers of arts and music in the world, and",
+      "title": "Mazal Tov",
+      "authors": "Elena Hajibai & Sandy Mordekhai",
+      "contributor_slugs": "hajibai-elena;mordexai-sandy"
+    },
+    {
+      "id": "78-p12-confidence-comes-from-experiencing-success-and-h",
+      "from": "Confidence comes from experiencing success and having that success acknowledged by the people who are most important in a",
+      "title": "Getting to the Root of the Problem",
+      "authors": "Vivian Cohen & Lynne Bursky-Tammam",
+      "contributor_slugs": "cohen-vivian;bursky-tammam-lynne"
+    },
+    {
+      "id": "79-p8-the-senior-club-program-of-events-was-recently-m",
+      "from": "The Senior Club program of events was recently moved to. with joy and dancing. We would like to take this opportunity to ‘a > ay 4 * g",
+      "title": "Senior Citizen Club Report",
+      "authors": "Linda Kamali",
+      "contributor_slugs": "kamali-linda"
+    },
+    {
+      "id": "79-p9-it-s-healthy-to-vote-community-a",
+      "from": "It’s Healthy To Vote! Community a =",
+      "title": "It's Healthy to Vote!"
+    },
+    {
+      "id": "79-p16-one-first-grade-child-came-home-and-told-her-mom",
+      "from": "One first grade child came home and told her mom that her grandparents, and not her teachers. In elementary school, the",
+      "title": "Into the Light: Getting to the Root of the Problem: Social Rejection",
+      "authors": "Vivian Cohen & Lynne Bursky-Tammam",
+      "contributor_slugs": "cohen-vivian;bursky-tammam-lynne"
+    },
+    {
+      "id": "79-p17-watch-f-from-an-early-age-chloe-manifested-herse",
+      "from": "WATCH f From an early age, Chloe manifested herself “A ME Se 4an a as a beautiful, caring and compassionate * dye 2 ai",
+      "title": "In Memory of Chloe Cohen",
+      "authors": "Rabbi Ya'aqob Menashe",
+      "contributor_slugs": "menashe-ya-aqob"
+    },
+    {
+      "id": "80-p2-if-there-were-a-few-watchful-eyes-and-some-liste",
+      "from": "If there were a few watchful eyes and some listening Does this deter other leaders from shamelessly",
+      "title": "If the World Would Learn...",
+      "authors": "Behrooz Dilmanian",
+      "contributor_slugs": "dilmanian-behruz"
+    },
+    {
+      "id": "80-p4-a-detailed-description-of-the-current-stats-of-t",
+      "from": "\"A detailed description of the current stats of the project is and installing gold leaves on the stone work leering and Magen recommendations",
+      "title": "Central Board Report",
+      "authors": "Mansour Karimzadeh",
+      "contributor_slugs": "karimzadeh-mansur"
+    },
+    {
+      "id": "80-p11-eva-rebecca-daughter-of-mandy-toni-namdar-german",
+      "from": "Eva Rebecca, daughter of Mandy & Toni Namdar (Germany) ie ‘ / g",
+      "title": "Mazal Tov",
+      "authors": "Elena Hajibai",
+      "contributor_slugs": "hajibai-elena"
+    },
+    {
+      "id": "80-p15-we-in-israel-have-become-colonel-ramon-took-grea",
+      "from": "We in Israel have become Colonel Ramon took great delight in",
+      "title": "Ilan Ramon: Shattered Dreams",
+      "authors": "Dina Coopersmith",
+      "contributor_slugs": "cupersmith-dina"
+    },
+    {
+      "id": "80-p19-shine-in-america-resort-in-atlantic-city-nj-has-",
+      "from": "Shine in America Resort in Atlantic City, NJ has added kosher food to ts mew 4",
+      "title": "Israel's Musical Stars Shine in America",
+      "authors": "Mark Karimzadeh",
+      "contributor_slugs": "karimzadeh-mark"
+    },
+    {
+      "id": "82-p4-during-pesach-jews-are-strictly-forbidden-to-eat",
+      "from": "During Pesach Jews are strictly forbidden to eat any does not need other people's approval to make him feel ‘The building permit was received in the month of March and _ finding Rabbi Yosef Bitton",
+      "title": "Chametz: A Lesson in Humility",
+      "authors": "Rabbi Yosef Bitton",
+      "contributor_slugs": "bitton-yosef"
+    },
+    {
+      "id": "82-p5-mashadi-jewish-center-wry-emt-se-oe-woe",
+      "from": "Mashadi Jewish Center wry emt se oe woe",
+      "title": "Mashadi Jewish Center–Shaare Shalom Synagogue Report",
+      "authors": "Yossi Namdar",
+      "contributor_slugs": "namdar-yossi"
+    },
+    {
+      "id": "82-p7-my-israel-zionism-subcommittee",
+      "from": "my ISRAEL & ZIONISM SUBCOMMITTEE,",
+      "title": "Youth Committee Report",
+      "authors": "Elliot S. Nassim",
+      "contributor_slugs": "nassim-elliot"
+    },
+    {
+      "id": "82-p13-and-young-adults-about-drugs-and-alcohol",
+      "from": "and Young Adults about Drugs and Alcohol",
+      "title": "Straight Talk: A Guide to Talking to Children and Young Adults About Drugs and Alcohol",
+      "authors": "Candice Jamshidoff",
+      "contributor_slugs": "jamshidoff-candice"
+    },
+    {
+      "id": "82-p14-the-thinking-jewish-the-present-work-or-relation",
+      "from": "THE THINKING JEWISH The Present work or relationships. The book has a lot of inspirational",
+      "title": "Book Review: The Thinking Jewish Teenager's Guide to Life"
+    },
+    {
+      "id": "82-p15-long-island-hebrew-academy-t-for-your-hi",
+      "from": "LONG ISLAND HEBREW ACADEMY T for Your Hi",
+      "title": "Estate Tax Planning: Transfer Your Home"
+    },
+    {
+      "id": "82-p18-i-school-because-of-our-hidden-identity",
+      "from": "i school because of our hidden identity",
+      "title": "My Baba Farokh Hakim's Life",
+      "authors": "Steven Dilamani",
+      "contributor_slugs": "dilamani-steven"
+    },
+    {
+      "id": "82-p21-what-to-eat-where-to-eat-os-a-wy-4",
+      "from": "What to Eat? WHERE to Eat? ‘ os a wy ' 4",
+      "title": "What to Eat? Where to Eat?",
+      "authors": "Allen Hakimian & Dana Bassali & Afshin Bassali",
+      "contributor_slugs": "hakimian-allen;bassali-dana;bassali-afshin"
+    },
+    {
+      "id": "82-p23-y-everyday-the-only-difference-is-whether-we-sto",
+      "from": "Y everyday; the only difference is whether we stop long",
+      "title": "What Ever Happened to Art?",
+      "authors": "Elana Hazghia",
+      "contributor_slugs": "hazgia-elana"
+    },
+    {
+      "id": "82-p24-the-english-l",
+      "from": "The English L",
+      "title": "The English Language",
+      "authors": "Mark Karimzadeh",
+      "contributor_slugs": "karimzadeh-mark"
+    },
+    {
+      "id": "83-p4-enters-it-has-achieved-a-great-deal-of-popularit",
+      "from": "enters It has achieved a great deal of popularity among",
+      "title": "Central Board Report",
+      "authors": "Robert Davoodzadeh",
+      "contributor_slugs": "davudzadeh-robert"
+    },
+    {
+      "id": "83-p5-very-impressed-by-our-community-s-overwhelming-a",
+      "from": "very impressed by our community's overwhelming approval in a referendum",
+      "title": "Mashadi Jewish Center–Shaare Shalom Synagogue Report",
+      "authors": "David Kordvani",
+      "contributor_slugs": "kordvani-david"
+    },
+    {
+      "id": "83-p15-the-breasts-malignant-tumors-are-cancer-risk",
+      "from": "The Breasts Malignant tumors are cancer: risk. \\",
+      "title": "Breast Cancer"
+    },
+    {
+      "id": "85-p4-the-past-year-first-year-of-the-current-central-",
+      "from": "The past year (first year of the current Central Board) has Central board take this task very seriously, and have been z our youth. As such he has led various efforts including Singles",
+      "title": "Central Board Report",
+      "authors": "Mansour Karimzadeh & Farshad Kalaty & Eddie LeVian",
+      "contributor_slugs": "karimzadeh-mansur;kalaty-farshad;levian-eddie"
+    },
+    {
+      "id": "85-p5-mashadi-j-wi-h-e-t-booklet-regarding-the-history",
+      "from": "Mashadi J wi h e t Booklet” regarding the history of the Mashadi Jews was salesmen, can help our community members. ‘The Board's",
+      "title": "Mashadi Jewish Center–Shaare Shalom Synagogue Report",
+      "authors": "David Kordvani",
+      "contributor_slugs": "kordvani-david"
+    },
+    {
+      "id": "85-p7-list-of-graduates-2005-report-pp-masters-high-sc",
+      "from": "LisT OF GRADUATES — 2005 Report pP Masters High School Jessica Livi shoe Amanda Aziz Peter",
+      "title": "Higher Education Report",
+      "authors": "Farrokh Dilmanian",
+      "contributor_slugs": "dilmanian-farrox"
+    },
+    {
+      "id": "85-p8-y-4-held-in-the-mashadi-jewish-center-of-great-n",
+      "from": "\" \\Y ‘4 held in the Mashadi Jewish Center of Great Neck (Shaare",
+      "title": "Community News",
+      "authors": "Farrokh Dilmanian",
+      "contributor_slugs": "dilmanian-farrox"
+    },
+    {
+      "id": "85-p17-the-united-states-army-s-public-affairs-from-feb",
+      "from": "The United States Army's Public Affairs from February 2005 through October d The second very important principle of parenting we discussed ‘When you are ready to try to discipline the right way, without",
+      "title": "Mashadi Jew Receives Bronze Star Medal for Service in Iraq"
+    },
+    {
+      "id": "85-p23-but-we-are-also-part-of-a-bigger-picture-by-nabi",
+      "from": "But we are also part of a bigger picture. By: Nabila Levian By: Jessica Kashizadeh",
+      "title": "\"We Are from Mashad\"",
+      "authors": "Jessica Kashizadeh",
+      "contributor_slugs": "kashizadeh-jessica"
+    },
+    {
+      "id": "1-p4-congregation-shaare-tova-s-youth-committee-is-pr",
+      "from": "Congregation Shaare Tova's Youth Committee is proud with the help of",
+      "title": "English Translation",
+      "authors": "",
+      "contributor_slugs": ""
+    },
+    {
+      "id": "6-p6-communities-throughout-the-world-in-order-2-his-",
+      "from": "Communities throughout the world in order 2. His office will be oj",
+      "title": "Editorial"
+    },
+    {
+      "id": "17-p7-with-the-lighting-of-chanukah-candles-we-the-fol",
+      "from": "With the lighting of Chanukah candles, we The following issues were discussed in recent revive the memory of the past. We wonder at the meetings of the SHAARE TOVA COMMITTEE.",
+      "title": "Editorial"
+    },
+    {
+      "id": "20-p9-past-generations-have-left-us-a-brilliant-number",
+      "from": "Past generations have left us a brilliant number of People. The Board extends its thanks legacy of pride and glory and have laid to the Youth Committee and the Exhibition",
+      "title": "Editorial",
+      "authors": "",
+      "contributor_slugs": ""
+    },
+    {
+      "id": "25-p2-with-the-completion-of-the-second-term-of-the-yo",
+      "from": "With the completion of the second term of the Youth Committee's activities, and the start of the third term, it may be appropriate at this time to evaluate the results of",
+      "title": "Editorial",
+      "authors": "",
+      "contributor_slugs": ""
+    },
+    {
+      "id": "25-p4-during-the-meeting-the-following-future-programs",
+      "from": "During the meeting the following future programs and classes were discussed: On Sunday, December 13th, 1987, prior to Chanukah, a contingent of the youth",
+      "title": "Sisterhood News"
+    },
+    {
+      "id": "25-p5-shaare-tova-youth-committee-requests-everyone-s-",
+      "from": "Shaare Tova Youth Committee requests everyone's assistance in keeping the",
+      "title": "Youth Committee Report (Continued)"
+    },
+    {
+      "id": "25-p6-the-ceremony-proceeded-as-follows-welcome-by-mrs",
+      "from": "The ceremony proceeded as follows: welcome by Mrs. Sheila Rahmanan, who of holding such a ceremony was introduced two years ago by Mr. Levid Ebrani, and this",
+      "title": "The 1987 Graduation Ceremony for High School and College Graduates"
+    },
+    {
+      "id": "25-p8-in-reading-the-only-copy-of-this-copy-1-received",
+      "from": "In reading the only copy of this copy, 1 received many comments and criticism which enabled me to further edit and revise the early edition. In 1957 I decided against",
+      "title": "The History of Mashadi Jews",
+      "authors": "Yaghoub Dilmanian",
+      "contributor_slugs": "dilmanian-yagub"
+    },
+    {
+      "id": "25-p9-the-following-test-does-not-measure-your-intelli",
+      "from": "The following test does not measure your intelligence, your mathematical skills nor",
+      "title": "Creativity Test",
+      "authors": "Larry Levian",
+      "contributor_slugs": "levian-larry"
+    },
+    {
+      "id": "27-p4-sunday-between-10-00-12-00-at-the-share-tova-tov",
+      "from": "Sunday between 10:00-12:00 at the Share Tova — Tova Library. After the s",
+      "title": "Talmud-Tora Committee Announcements"
+    },
+    {
+      "id": "28-p4-pesach-holiday-the-next-term-of-these-classes-in",
+      "from": "Pesach holiday. The next term of these classes, in Dilmanian, The Evening's guest speaker was Mr. follow the lead of this generous family, and make",
+      "title": "Israel Awareness Program"
+    },
+    {
+      "id": "28-p5-i-originally-had-intended-to-name-this-book-the-",
+      "from": "I originally had intended to name this book \"The faithful members of our community recovered some land each.",
+      "title": "The History of Mashadi Jews, Part III",
+      "authors": "Yaghoub Dilmanian",
+      "contributor_slugs": "dilmanian-yagub"
+    },
+    {
+      "id": "28-p6-the-human-mind-is-probably-the-greatest-mystery-",
+      "from": "The human mind is probably the greatest mystery Thomas Edison, who probably had more creative Having come to this new land, we, the Mashadis, skin in an effort to seal the punctured holes. This",
+      "title": "Intelligence: Who Qualifies as a Genius",
+      "authors": "Shahram Aziz",
+      "contributor_slugs": "aziz-shahram"
+    },
+    {
+      "id": "28-p8-prevent-the-guests-from-switching-them-2-don-t-b",
+      "from": "Prevent the guests from switching them. 2- Don't be afraid to be firm with me. T prefer confuses me and makes me lose faith in you.",
+      "title": "Fake Letters to the Fake Editor"
+    },
+    {
+      "id": "30-p6-new-york-this-accident-took-the-life-of-one-of-t",
+      "from": "New York. This accident took the life of one of the the Sunday afternoon following this tragic event, to",
+      "title": "In Memoriam"
+    },
+    {
+      "id": "32-p4-first-prize-which-was-two-round-trip-tickets-to-",
+      "from": "first prize which was two round trip tickets to Israel",
+      "title": "Hatzoloh Volunteer Ambulance Service"
+    },
+    {
+      "id": "32-p6-dear-mrs-a-a-you-must-be-joking-you-can-t-mr-g-c",
+      "from": "Dear Mrs. A.A: You must be joking! You can't Mr. G.C. writes: Apparently, the term of the 12",
+      "title": "Fake Letters to the Fake Editor (Hakim Bashi)",
+      "authors": "",
+      "contributor_slugs": ""
+    },
+    {
+      "id": "33-p19-an-educator-s-view-a",
+      "from": "An Educator's View a",
+      "title": "An Educator's View",
+      "authors": "Leah Hakimian",
+      "contributor_slugs": "hakimian-leah"
+    },
+    {
+      "id": "33-p22-i-can-not-ask-you-not-to-drink-or-not-to-serve-v",
+      "from": "I can not ask you not to drink or not to serve > voting was not unanimous, meaning that close to good example for them. The day after New Year's",
+      "title": "A Friendly Note",
+      "authors": "Ramin Ebrani",
+      "contributor_slugs": "ebrani-ramin"
+    },
+    {
+      "id": "34-p21-returned-carrying-what-looked-to-jessica-like-a-",
+      "from": "returned carrying what looked to Jessica like a big ks Be",
+      "title": "The Family Tree",
+      "authors": "Eva Dilmanian",
+      "contributor_slugs": "dilmanian-eva"
+    },
+    {
+      "id": "35-p8-our-problem-is-that-there-is-not-enough-seats-th",
+      "from": "Our problem is that there is not enough seats that to cable TV. Cable TV will add lots of new",
+      "title": "Fake Letters to the Fake Editor (Hakim Bashi)"
+    },
+    {
+      "id": "35-p12-halloween-when-the-same-things-happen-a-safe-i-h",
+      "from": "Halloween, when the same things happen. A safe I have written this as a proud 8t",
+      "title": "Look at All Sides!"
+    },
+    {
+      "id": "36-p3-over-300-young-boys-and-girls-under-16-years-of-",
+      "from": "Over 300 young boys and girls, under 16 years of Fitness classes for young ladies are continuing on a On December 24th of last year, about 10 young significance to Jewish history, as well as popular",
+      "title": "Mashadi Sisterhood's Report",
+      "authors": "Janet Etessami",
+      "contributor_slugs": "etessami-janet"
+    },
+    {
+      "id": "36-p6-mashadi-heritage-exhibit-in-london-congratulatio",
+      "from": "Mashadi Heritage Exhibit in London Congratulations To A Friend Over the course of many years, our community has older women, the uterus is somewhat dysfunctional",
+      "title": "Community News"
+    },
+    {
+      "id": "36-p9-the-first-international-only-a-beginning-but-no-",
+      "from": "THE FIRST INTERNATIONAL ‘only a beginning, but no one could deny that it was a",
+      "title": "The First International Mashadi Art Exhibition",
+      "authors": "Larry Levian",
+      "contributor_slugs": "levian-larry"
+    },
+    {
+      "id": "36-p11-spark-within-them-which-forces-them-10-carry-on-",
+      "from": "spark within them, which forces them 10 carry on a rs",
+      "title": "In Reply: Warn, Not Scorn",
+      "authors": "Hajir Dilmanian",
+      "contributor_slugs": "dilmanian-hajir"
+    },
+    {
+      "id": "38-p9-while-there-are-many-milestones-and-proud-moment",
+      "from": "While there are many milestones and proud moments child. Illness or depression could be the cause. *",
+      "title": "Parenthood: What the Experts Say About Discipline",
+      "authors": "Nancy Dilamani",
+      "contributor_slugs": "dilamani-nancy"
+    },
+    {
+      "id": "38-p8-ceremonies-and-dr-roland-nassim-gave-the-keynote",
+      "from": "Ceremonies and Dr. Roland Nassim gave the keynote The Higher Education Committee takes this On the one hand, I love being in New York for rises when an older person in his family is called to",
+      "title": "Higher Education Committee Report",
+      "authors": "Farrokh Dilmanian",
+      "contributor_slugs": "dilmanian-farrox"
+    },
+    {
+      "id": "38-p14-while-many-a-mashadi-will-raise-an-eyebrow-at-re",
+      "from": "While many a Mashadi will raise an eyebrow at religious law and the need for financial security. ordain the human institution of marriage? the married couple with commitments,",
+      "title": "Why an Ebb of Espousals?",
+      "authors": "Hooman Dilmanian",
+      "contributor_slugs": "dilmanian-human"
+    },
+    {
+      "id": "38-p16-we-started-our-trip-in-jerusalem-and-ended-it-be",
+      "from": "We started our trip in Jerusalem, and ended it beach for 18 days. They were the ones who revealed",
+      "title": "So What Did You Do This Summer?",
+      "authors": "Andy Kalatizadeh",
+      "contributor_slugs": "kalatizadeh-andy"
+    },
+    {
+      "id": "39-p6-when-i-was-younger-i-remember-listening-to-my-o-",
+      "from": "When I was younger, I remember listening to my , ‘— “o Homework: If it's important to you, it'll be return for their effort, It doesn't have to be money",
+      "title": "A Tribute to Mashadi Women",
+      "authors": "Honey Ebrani",
+      "contributor_slugs": "ebrani-honey"
+    },
+    {
+      "id": "39-p11-does-religion-make-the-world-better-does-it-by-h",
+      "from": "\"Does religion make the world better? Does it By: Hooman Dilmanian NV) Pl",
+      "title": "Sky Fits Heaven, So Ride It",
+      "authors": "Hooman Dilmanian",
+      "contributor_slugs": "dilmanian-human"
+    },
+    {
+      "id": "40-p2-one-of-the-greatest-misfortunes-that-can-strike-",
+      "from": "One of the greatest misfortunes that can strike a leadership. For years, many people noticed this gap",
+      "title": "Editorial: The Lesson of Somalia"
+    },
+    {
+      "id": "40-p9-why-some-kids-become-bullies-a-a-display-such-an",
+      "from": "Why some kids become bullies? A, a / = display such an intense interest in the importance of",
+      "title": "Parenthood: Our Children's Self-Esteem",
+      "authors": "Nancy Dilamani",
+      "contributor_slugs": "dilamani-nancy"
+    },
+    {
+      "id": "40-p10-we-are-nearing-the-21st-century-and-1-don-t-t-ha",
+      "from": "We are nearing the 21st Century, and 1 don't T have recently noticed several inappropriate understand how our community is still plagued by so automobiles parked in front of our synagogue on",
+      "title": "Fake Letters (and Real Letters) to the Fake Editor",
+      "authors": "",
+      "contributor_slugs": ""
+    },
+    {
+      "id": "41-p3-since-obtaining-the-amended-zoning-approval-for-",
+      "from": "Since obtaining the amended zoning approval for The Construction Committee anticipates that the By: Janet Etessami",
+      "title": "Report of the Synagogue Construction Committee",
+      "authors": "Edward Nassimi",
+      "contributor_slugs": "nassimi-edward"
+    },
+    {
+      "id": "41-p4-the-summer-vacation-for-the-queens-and-x-p",
+      "from": "The Summer vacation for the Queens and x p =",
+      "title": "Talmud Torah Report",
+      "authors": "Haroun Kohanim",
+      "contributor_slugs": "kohanim-harun"
+    },
+    {
+      "id": "41-p6-relocate-to-a-decision-was-made-by-myc-members",
+      "from": "relocate to, A decision was made by MYC members",
+      "title": "Recent Decisions",
+      "authors": "",
+      "contributor_slugs": ""
+    },
+    {
+      "id": "43-p9-have-brains-will-travel-with-the-nov-29th-1947-p",
+      "from": "\"HAVE BRAINS, WILL TRAVEL\" with the Nov. 29th, 1947 plan adopted by UN General October 61973 - IDF is finally convinced of the end of Lebanon Operation. During 1984 more than",
+      "title": "Have Brains, Will Travel",
+      "authors": "Michael Mardkha",
+      "contributor_slugs": "mardxa-mixael"
+    },
+    {
+      "id": "43-p10-psychological-illness-similar-to-depression-what",
+      "from": "Psychological illness, similar to depression. What Of acceptance and method of getting attention among Hoist",
+      "title": "Youth Gambling",
+      "authors": "Nancy Hakimian",
+      "contributor_slugs": "hakimian-nancy"
+    },
+    {
+      "id": "44-p3-tova-account-w",
+      "from": "Tova account w",
+      "title": "Shaare Tova Report"
+    },
+    {
+      "id": "45-p18-reading-through-the-newspapers-recently-as-i-alw",
+      "from": "Reading through the newspapers recently, as I always will be seen as just that and not as something that must be : : ‘",
+      "title": "Prevent Alcohol Abuse by Our Youth",
+      "authors": "Mark Karimzadeh",
+      "contributor_slugs": "karimzadeh-mark"
+    },
+    {
+      "id": "46-p8-n-s-h-a-for-this-purpose-due-to-the-siouni-socio",
+      "from": "N.S.H.A. for this purpose. Due to the —Siouni. sociologist Dr. William H",
+      "title": "Concerned Mashadi Parents (CMPA) Report",
+      "authors": "Isaac Etessami",
+      "contributor_slugs": "etessami-isac"
+    },
+    {
+      "id": "46-p14-choose-the-subjects-that-most-fascinate-you-and-",
+      "from": "Choose the subjects that most fascinate you and “stalk” them Now train yourself to look at everything through your 7 4 o alias — 2 - bong",
+      "title": "How to Take Better Photos Outdoors",
+      "authors": "Leon Ebrani",
+      "contributor_slugs": "ebrani-leon"
+    },
+    {
+      "id": "47-p2-aside-from-the-logic-and-depth-of-the-statement-",
+      "from": "Aside from the logic and depth of the statement, this is a synagogues to scenes of personal or group rivalries. Mixing",
+      "title": "Editorial: The Other Dimension",
+      "authors": "Behrouz Dilmanian",
+      "contributor_slugs": "dilmanian-behruz"
+    },
+    {
+      "id": "47-p12-wouldn-t-hurt-to-invite-mom-and-dad-along-with-y",
+      "from": "wouldn't hurt to invite mom and dad along with you",
+      "title": "America, Get Up & Work Out",
+      "authors": "Rozita Basalely",
+      "contributor_slugs": "basalely-rozita"
+    },
+    {
+      "id": "49-p3-megillah-is-published-by-some-sensitive-points-w",
+      "from": "“Megillah is published by some sensitive points where the position of the Central Board",
+      "title": "Central Board Report",
+      "authors": "Fred Hakim & Bahram Kamali",
+      "contributor_slugs": "hakim-fred;kamali-bahram"
+    },
+    {
+      "id": "51-p6-knesset-in-israel-in-his-speech-he-process-shoul",
+      "from": "Knesset in Israel. In his speech he process should ta",
+      "title": "Dinner to Honor Mashadi Couple"
+    },
+    {
+      "id": "53-p6-is-to-never-stop-questioning-standard",
+      "from": "is to never stop questioning standard",
+      "title": "Student Elected Honorary Alumna at NYU"
+    },
+    {
+      "id": "53-p15-the-year-is-1978-i-m-a-confused-nine-year-old-in",
+      "from": "The year is 1978. I'm a confused nine year old in Teheran. used to climb on top of my roof with my neighbors every “No, thank you. I don't want any.” you're going to have to do better than that.\" The “I don't even",
+      "title": "Think Mashad!: What Happened to My Iran?",
+      "authors": "David Payam Dilmanian",
+      "contributor_slugs": "dilmanian-david"
+    },
+    {
+      "id": "53-p18-iranian-jews-dispersed-throughout-the-world-she-",
+      "from": "Iranian Jews dispersed throughout the world. She packed her slurped on it until she finished her meal. j aD) Re: . 7 13",
+      "title": "Think Mashad!: Visit With the Past",
+      "authors": "Natascha Nassimi",
+      "contributor_slugs": "nassimi-natasxa"
+    },
+    {
+      "id": "54-p12-in-the-beginning-they-were-children-er-rome-re-a",
+      "from": "In the beginning they were children, ER. rome re ag",
+      "title": "Boys to Men",
+      "authors": "Debbie Hakimian",
+      "contributor_slugs": "hakimian-debbie"
+    },
+    {
+      "id": "54-p23-sales-of-calendar-584-00-38-pe-tad-taxes-on-sala",
+      "from": "Sales of Calendar 584.00 38 pe tad ‘Taxes on Salaries and Liability Insurance 10,532.11 Liability 5",
+      "title": "Financial Report"
+    },
+    {
+      "id": "56-p12-san-francisco-no-doubt-this-is-a-beautiful-city-",
+      "from": "San Francisco. No doubt, this is a beautiful city. The Golden was that the Central Board of the Mashadi Community g",
+      "title": "A Center for All: Wider Horizons",
+      "authors": "Bazmeh Davoudian",
+      "contributor_slugs": "davudian-bazmeh"
+    },
+    {
+      "id": "58-p7-delivered-a-farewell-speech-he-mentioned",
+      "from": "delivered a farewell speech. He mentioned",
+      "title": "Israel '97"
+    },
+    {
+      "id": "58-p13-i-wish-to-be-placed-in-a-seat-next-to-someone-so",
+      "from": "I wish to be placed in a seat next to someone so we can discuss the following topics during the service: ‘At the end of a wedding this summer, we were singing the about? Today, especially in the United States, hardly anyone",
+      "title": "Megillah Cares: Fake Questionnaire for a Real Problem"
+    },
+    {
+      "id": "59-p6-new-community-organization-founded-role-models-o",
+      "from": "New Community Organization Founded: Role Models on the Cover: = (HIP) « Dd» G3 eM dow",
+      "title": "New Community Organization Founded: \"Naemon\""
+    },
+    {
+      "id": "60-p4-bar-mitzvah-1997-t-it-a-gee-rae",
+      "from": "Bar Mitzvah 1997 t it a gee ” Rae",
+      "title": "Sisterhood Report",
+      "authors": "Anna Carmili",
+      "contributor_slugs": "carmili-anna"
+    },
+    {
+      "id": "60-p25-simultaneously-all-supporting-concepts-and-ideas",
+      "from": "simultaneously, all supporting concepts and ideas of future",
+      "title": "Modern Orthodox Education for the Mashadi Community: A Historic Perspective",
+      "authors": "Rabbi Michael Reichel",
+      "contributor_slugs": "reixel-mixael"
+    },
+    {
+      "id": "61-p2-united-states-our-young-people-do-not-ourselves-",
+      "from": "United States, our young people do not ourselves from wisdom, education, books, respected than honor and honesty. They",
+      "title": "Editorial: Road to Nowhere: The Vanishing of Mashadi Ethics",
+      "authors": "Behrouz Dilmanian",
+      "contributor_slugs": "dilmanian-behruz"
+    },
+    {
+      "id": "61-p6-center-of-brooklyn-with-its-president-award-for-",
+      "from": "Center of Brooklyn with its President Award for Distinguished ® al ‘about 30 daily sessions. served on the Midwest and national Jewish organizations in St. Louis came",
+      "title": "Dr. Youness Chafiian to Be Honored by Kingsbrook Jewish Medical Center"
+    },
+    {
+      "id": "62-p5-on-july-20-the-culture-club-saw-a-bi-me-le",
+      "from": "On July 20, the Culture Club saw \"A bi me le .",
+      "title": "Jewish Film Festival"
+    },
+    {
+      "id": "68-p5-night-lecture-series-in-february-with-i-committe",
+      "from": "Night Lecture Series in February with \" i Committee's community — magazine, Fe his",
+      "title": "Monday Night Lecture Series"
+    },
+    {
+      "id": "68-p13-already-the-bells-were-ringing-of-these-sounds-s",
+      "from": "Already, the bells were ringing of these sounds. So, what same time as they meet with family and community members, ‘i",
+      "title": "The Bells Are Ringing!",
+      "authors": "Feloria Asher",
+      "contributor_slugs": "asher-feloria"
+    },
+    {
+      "id": "68-p14-cut-make-money-on-your-initial-investment-with-s",
+      "from": "Cut: _make money on your initial investment, with stocks but rather, an upward climb in spirituality and moral pass judgement and gage that others are less by what ‘These choices are informed by opposing viewpoints,",
+      "title": "Right, Wrong, and Stock Analysis"
+    },
+    {
+      "id": "68-p16-knowing-my-right-from-wrong-stand-up-for-what-is",
+      "from": "Knowing My Right From Wrong Stand Up for What is",
+      "title": "Knowing My Right From Wrong"
+    },
+    {
+      "id": "69-p12-insert-the-remaining-numbers-from-1-25-so-that-e",
+      "from": "Insert the remaining numbers from 1-25 so that each £ “ we 4 ” <",
+      "title": "Puzzles"
+    },
+    {
+      "id": "69-p21-first-we-made-a-public-outcry-for-participation-",
+      "from": "First we made a public outcry for participation. Anybody out there? Nobody heard. After a little a ne",
+      "title": "Megillah Questionnaire: Did I Hear Grown-Up?"
+    },
+    {
+      "id": "72-p8-israel-tour-2001-at-516-829-1751-or-benny-hemati",
+      "from": "Israel Tour 2001 at (516) 829-1751 or Benny Hematian at . 2 ~",
+      "title": "Israel Tour 2001"
+    },
+    {
+      "id": "72-p18-describe-some-of-the-positive-characteristics-of",
+      "from": "Describe some of the positive characteristics of the person you living, particularly for grandparents, but not for parents.”",
+      "title": "Literary Highlights: The Book of Jewish Values by Rabbi Joseph Telushkin",
+      "authors": "Laleh Asher",
+      "contributor_slugs": "zar-laleh"
+    },
+    {
+      "id": "74-p17-your-rank-what-was-your-role-8-see-match",
+      "from": "your rank? What was your role? (8) SEE (© MATCH",
+      "title": "Mr. Yossi Koren"
+    },
+    {
+      "id": "77-p14-independence-and-autonomy-that-no-concrete-sense",
+      "from": "independence and autonomy, that no concrete sense Divine Intervention",
+      "title": "Divine Intervention"
+    },
+    {
+      "id": "77-p22-bonds-it-took-only-a-few-short-decades-for-the-b",
+      "from": "Bonds, it took only a few short decades for the build and strengthen the nation's economy and infrastructure.",
+      "title": "State of Israel Bonds: Development Corporation for Israel"
+    },
+    {
+      "id": "78-p7-america-s-relationship-with-israel-and-is-believ",
+      "from": "America's relationship with Israel and is believed to be one of the from Pizza Professor in Queens while DJ Justin nixed the music soldiers on Sunday, November 10\", from 12:00 p.m, to 7:00 p.m. Community members of any age that would like to participate,",
+      "title": "Israel & Zionism Subcommittee",
+      "authors": "",
+      "contributor_slugs": ""
+    },
+    {
+      "id": "78-p18-clearly-the-situation-the-two-year-terrorist-war",
+      "from": "Clearly, the situation — the two year terrorist war being politics, with many Jews becoming innocent victims when",
+      "title": "Viewpoints: To Go or Not to Go, Is That a Question?",
+      "authors": "Mickey Karimzadeh",
+      "contributor_slugs": "karimzadeh-mickey"
+    },
+    {
+      "id": "82-p19-in-the-fall-of-2003-the-mashadi-youth-committee-",
+      "from": "In the fall of 2003, The Mashadi Youth Committee held a poetry contest thanks to the wonderful",
+      "title": "Poetry Contest"
+    },
+    {
+      "id": "26-p6-a-re-upheaval-and-religious-persecution-and-woul",
+      "from": "A “Re : upheaval and religious persecution, and would send thousands fleeing to a new land? And",
+      "title": "You Can Go to College Too!",
+      "authors": "Larry Levian",
+      "contributor_slugs": "levian-larry"
+    },
+    {
+      "id": "27-p5-f-is-committee-update-reported-by-farrokh-dilman",
+      "from": "F is Committee update reported by Farrokh Dilmanian",
+      "title": "Higher Education Committee Update",
+      "authors": "Farrokh Dilmanian",
+      "contributor_slugs": "dilmanian-farrox"
+    },
+    {
+      "id": "27-p7-ales-attractiveness-of-their-children",
+      "from": "ales ATTRACTIVENESS OF THEIR CHILDREN",
+      "title": "Role of Parents in the Attractiveness of Their Children",
+      "authors": "Farrokh Dilmanian",
+      "contributor_slugs": "dilmanian-farrox"
+    },
+    {
+      "id": "30-p3-minutes-of-a-special-mashadi-youth-committee-mee",
+      "from": "MINUTES OF A SPECIAL MASHADI YOUTH COMMITTEE MEETING EXHIBITION course, all proceeds from such an auction will go",
+      "title": "Minutes of a Special Mashadi Youth Committee Meeting"
+    },
+    {
+      "id": "35-p2-ak-ge-55-0-fa-the-silent-majority",
+      "from": "ak ge 55 0 fa THE \"SILENT MAJORITY,\"",
+      "title": "The \"Silent Majority\""
+    },
+    {
+      "id": "36-p17-agra-supplemental-security-income-stead",
+      "from": "agra SUPPLEMENTAL SECURITY INCOME Stead",
+      "title": "Supplemental Security Income"
+    },
+    {
+      "id": "37-p5-the-annual-salute-to-israel-parade-was-held-on-o",
+      "from": "The annual Salute to Israel Parade was held on . On Thursday May 7th, MYC held a Dinner &",
+      "title": "Salute to Israel Parade"
+    },
+    {
+      "id": "41-p9-diet-health-facts-benefits-to-this-vitamin-why-n",
+      "from": "DIET & HEALTH FACTS benefits to this vitamin. Why not increase your e",
+      "title": "Diet & Health Facts",
+      "authors": "Jane Brody",
+      "contributor_slugs": "brody-jane"
+    },
+    {
+      "id": "54-p16-g-under-the-influence-whose-life-is-it-anyway",
+      "from": "G Under the Influence Whose Life Is It Anyway?",
+      "title": "Under the Influence: Whose Life Is It Anyway?"
+    },
+    {
+      "id": "59-p12-h-vet-3-ta-3-there-are-many-shades-of-gray",
+      "from": "H vet = 3 TA #3: THERE ARE MANY SHADES OF GRAY",
+      "title": "There Are Many Shades of Gray"
+    },
+    {
+      "id": "62-p25-mn-financial-report-of-the-united-mashadi-jewish",
+      "from": "mn Financial Report of the United Mashadi Jewish Community of America",
+      "title": "Financial Report of the United Mashadi Jewish Community of America"
+    },
+    {
+      "id": "66-p20-er-i-culture-club-subcommittee-ate-gigs",
+      "from": "er i ‘Culture Club Subcommittee: ATE GIGS",
+      "title": "Culture Club Subcommittee"
+    },
+    {
+      "id": "69-p18-literary-highlights-7-the-conference-of-the-bird",
+      "from": "Literary Highlights 7 The Conference of the Birds @ (! By: Laleh Asher D",
+      "title": "Literary Highlights: The Conference of the Birds",
+      "authors": "Laleh Asher",
+      "contributor_slugs": "zar-laleh"
+    },
+    {
+      "id": "83-p14-glad-esl-persian-culture-committee",
+      "from": "glad esl Persian Culture Committee",
+      "title": "Persian Culture Committee"
+    },
+    {
+      "id": "24-p3-religious-services-torah-9-ie-9-debate-sessions-",
+      "from": "Religious Services Torah. 9 ie. 9. Debate sessions took place amongst the youth with the cooperation of",
+      "title": "Board of Directors Report"
+    },
+    {
+      "id": "28-p10-z-is-f-cane-a-38-89-graduates-and-or-their-paren",
+      "from": "Z is F cane a 38-89 graduates and/or their parents to come",
+      "title": "Attention Graduates"
+    },
+    {
+      "id": "31-p2-advertiser-ty-544-2972-and-preparation-of-budget",
+      "from": "Advertiser ty 544-2972 and preparation of budget proposals. In addition, in",
+      "title": "Editorial",
+      "authors": "",
+      "contributor_slugs": ""
+    },
+    {
+      "id": "36-p12-whom-i-would",
+      "from": "whom i would",
+      "title": "Our Culture: A Scientific View",
+      "authors": "Shahram Aziz",
+      "contributor_slugs": "aziz-shahram"
+    },
+    {
+      "id": "38-p2-p-need-this-and-other-new-synagogues-in-order-to",
+      "from": "P need this and other new synagogues in order to",
+      "title": "Editorial: A Crossroads in Our History",
+      "authors": "",
+      "contributor_slugs": ""
+    },
+    {
+      "id": "38-p4-ls-et-ian-community-members-and-parents-how-to-a",
+      "from": "Ls eT iAN é . community members and parents how to ‘Also, on Saturday evening, August 15th, a dance",
+      "title": "Youth Committee Report",
+      "authors": "",
+      "contributor_slugs": ""
+    },
+    {
+      "id": "38-p15-a-sympathy-towards-the-long-oppressed-jew-we-liv",
+      "from": "A sympathy towards the long oppressed Jew. We live in ritualistic dogma others should adhere to; but they",
+      "title": "In Reply: Anti-Semitism and the Immortality of Jews",
+      "authors": "Robert Mashiha",
+      "contributor_slugs": "mashiha-robert"
+    },
+    {
+      "id": "39-p2-me-jose-no-ss-before-were-elected-to-the-united-",
+      "from": "“me Jose No. Ss before were elected to the United States Congress. bylaws that will extend to our women full",
+      "title": "Editorial: Year of the Women"
+    },
+    {
+      "id": "39-p7-c-anger-is-under-control-and-then-decide-what-yo",
+      "from": "C anger is under control and then decide what you want",
+      "title": "Parenthood",
+      "authors": "",
+      "contributor_slugs": ""
+    },
+    {
+      "id": "41-p11-aha-group-formed-to-research",
+      "from": "aha GROUP FORMED TO RESEARCH",
+      "title": "Group Formed to Research Community Center"
+    },
+    {
+      "id": "44-p4-rae-f-5-community-organizations-who-sent-myc",
+      "from": "rae ‘f 5 ‘community organizations who sent MYC",
+      "title": "Youth Committee Report",
+      "authors": "Mehran Etessami",
+      "contributor_slugs": "etessami-mehran"
+    },
+    {
+      "id": "44-p10-wa-m-4-since-you-are-the-only-one-who-are-tired",
+      "from": "WA m & 4 since you are the only one who are tired",
+      "title": "Fake Letters to the Fake Editor",
+      "authors": "",
+      "contributor_slugs": ""
+    },
+    {
+      "id": "45-p9-se-es-ballroom-miss-yaghoubi-has-recently-r-2-up",
+      "from": "Se es Ballroom. Miss Yaghoubi has recently r 2 up on myself.",
+      "title": "A Passion for Learning",
+      "authors": "Katrin Yaghoubi",
+      "contributor_slugs": "yagubi-katrin"
+    },
+    {
+      "id": "47-p6-mashadi-jaguars-subcommittee-directors-in-the-de",
+      "from": "Mashadi Jaguars: subcommittee directors. In the December - Megillah Subcommittee, Managing Cc Ni",
+      "title": "Mashadi Jaguars",
+      "authors": "",
+      "contributor_slugs": ""
+    },
+    {
+      "id": "48-p2-se-occupation-of-the-byzantine-empire-and-its-re",
+      "from": "Se occupation of the Byzantine Empire, and its residents were community's publications. They are studying, and raising,",
+      "title": "Editorial: Mashadi Women's Rights",
+      "authors": "Behrouz Dilmanian",
+      "contributor_slugs": "dilmanian-behruz"
+    },
+    {
+      "id": "49-p2-f-weighs-about-three-pounds-but-its-capacities-a",
+      "from": "F weighs about three pounds, but its capacities and complexity and anxiety of winning and losing money provides an",
+      "title": "Betting Our Brains",
+      "authors": "Mehran Etessami",
+      "contributor_slugs": "etessami-mehran"
+    },
+    {
+      "id": "50-p10-israel-x-s-peers",
+      "from": "ISRAEL x S peers",
+      "title": "Israel '91"
+    },
+    {
+      "id": "51-p11-the-meeting-thought-it-unreal-finally-here-was-s",
+      "from": "The Meeting thought it unreal. Finally, here was someone who knew a",
+      "title": "Peace of My Heart: My Struggle with the Assassination and Israel",
+      "authors": "Bazmeh Davoudian",
+      "contributor_slugs": "davudian-bazmeh"
+    },
+    {
+      "id": "53-p2-editorial-the-youth-committee-will-have-to-take-",
+      "from": "Editorial the Youth Committee will have to take the lead. For big",
+      "title": "Editorial: Swans on the Shore",
+      "authors": "Natascha Nassimi",
+      "contributor_slugs": "nassimi-natasxa"
+    },
+    {
+      "id": "53-p3-wills-trusts-estate-time-approaching-to-make-maj",
+      "from": "Wills, Trusts & Estate time, approaching. to make ‘major ——",
+      "title": "Wills, Trusts & Estate Planning Seminar",
+      "authors": "Edward Nassimi",
+      "contributor_slugs": "nassimi-edward"
+    },
+    {
+      "id": "53-p13-an-survived-assassination-attempts-and-a-coup-to",
+      "from": "An survived assassination attempts and a coup to the moon. They mist have seemed like",
+      "title": "Think Mashad!: Letter to My Children",
+      "authors": "Shahrouz Rahmanan & Vanessa Rahmanan",
+      "contributor_slugs": "rahmanan-shahruz;rahmanan-vanessa"
+    },
+    {
+      "id": "55-p11-q-fall-looks-like-the-world-upside-down-a-ge-4",
+      "from": "Q)) Fall looks like the world upside down “A ge 4",
+      "title": "Poets Corner"
+    },
+    {
+      "id": "57-p8-nasa-symbol-let-us-ceremony-the-fist-graders-per",
+      "from": "NASA) symbol. Let us Ceremony, the fist graders performed & heir family values. At the end of the children, and the chaperoning parents, their parents. We have in our library a",
+      "title": "Talmud Torah of Queens"
+    },
+    {
+      "id": "59-p11-die-ti-c-o-t-n-m-m-m",
+      "from": "die Ti C.O.T.N.M.M.M",
+      "title": "C.O.T.N.M.M.M.: The Coalition of the Newly Married Mashadi Men"
+    },
+    {
+      "id": "62-p2-h-ss-m-d-winston-churchill-once-said-democracy-i",
+      "from": "H Ss M D Winston Churchill once said: “Democracy is the worst won't make any decisions, lest they offend anybody? Are we",
+      "title": "Editorial: How to Vote",
+      "authors": "Mehran Etessami",
+      "contributor_slugs": "etessami-mehran"
+    },
+    {
+      "id": "62-p3-economics-and-international-business-in-harvard-",
+      "from": "Economics and International Business in Harvard University. He received his Naomi Miriam, daughter of Suzy & Farshid Liviem — * Debbie Aziz",
+      "title": "Community Member Becomes Authority on the Asian Economic Crisis",
+      "authors": "",
+      "contributor_slugs": ""
+    },
+    {
+      "id": "69-p2-online-brokers-and-free-enterprise-but-somehow-i",
+      "from": "ONLINE BROKERS and free enterprise. But somehow, it seems like money and Aleichem, and takes place in turn of the century Russia. this",
+      "title": "Editorial: Who Wants to Be a Millionaire?",
+      "authors": "Mehran Etessami",
+      "contributor_slugs": "etessami-mehran"
+    },
+    {
+      "id": "70-p10-young-talents-ss-by-brian-hakimian-award",
+      "from": "“Young Talents SS ~~ By: Brian Hakimian Award \\ \\\"",
+      "title": "\"Young Talents\" Award",
+      "authors": "Brian Hakimian",
+      "contributor_slugs": "hakimian-brian"
+    },
+    {
+      "id": "72-p10-shaare-shalom-q-lon-boys-learned-the-techniques-",
+      "from": "Shaare Shalom. q LON boys learned the techniques and skills",
+      "title": "Community News"
+    },
+    {
+      "id": "78-p15-sal-is-now-more-critical-than-ever-that-nassau-c",
+      "from": "Sal * is now more critical than ever that Nassau County property identifying several school districts that will have substantial",
+      "title": "Protect Your Rights: Real Property Reassessment",
+      "authors": "Robert Bichoupan",
+      "contributor_slugs": "bixupan-robert"
+    },
+    {
+      "id": "99-p1-editorial",
+      "from": "Editorial",
+      "title": "Philanthropy",
+      "authors": "Mehran Etessami",
+      "contributor_slugs": "etessami-mehran",
+      "section": "feature-editorials"
+    }
+  ],
+  "drop": [
+    {
+      "id": "6-p1-es-id-oreo",
+      "from": "ES id oreo"
+    },
+    {
+      "id": "10-p1-p-address-correction-requested",
+      "from": "P ADDRESS CORRECTION REQUESTED"
+    },
+    {
+      "id": "24-p1-tb-ways-ave-pleasant-ways-an-all-its-paths-are-p",
+      "from": "Tb ways ave pleasant ways an all its paths are peace."
+    },
+    {
+      "id": "24-p20-er-ca-b-on",
+      "from": "ER CA B oN"
+    },
+    {
+      "id": "25-p1-e-se-shes-ay",
+      "from": "E Se Shes Ay"
+    },
+    {
+      "id": "25-p26-pore-ne-on",
+      "from": "pore, (ne on °"
+    },
+    {
+      "id": "28-p22-ia-mm-isle-51",
+      "from": "ia mM isle 51"
+    },
+    {
+      "id": "30-p15-me-ca-ea-die",
+      "from": "Me cA ea Die"
+    },
+    {
+      "id": "31-p13-s81-c-middle-neck-road-great-neck-n-11023",
+      "from": "S81-C Middle Neck Road Great Neck N.¥. 11023"
+    },
+    {
+      "id": "31-p22-wu-boss-pate-ip",
+      "from": "WU BOSS pate Ip"
+    },
+    {
+      "id": "28-p9-map-published-tel-ts-re",
+      "from": "MAP PUBLISHED tel Ts! ; re"
+    },
+    {
+      "id": "34-p15-sh-o42-stash",
+      "from": "Sh. O42 Stash"
+    },
+    {
+      "id": "38-p27-y-ii-i-special-discount-for-the-jewish-holidays",
+      "from": "Y ii I Special discount for the Jewish Holidays ."
+    },
+    {
+      "id": "40-p24-dhs-sea-ex",
+      "from": "dhs Sea ex"
+    },
+    {
+      "id": "41-p18-ems-es-ca-designer-floor-covering",
+      "from": "ems es Ca DESIGNER FLOOR COVERING"
+    },
+    {
+      "id": "41-p28-se-se-si-eats-ta-2",
+      "from": "Se se SI eats Ta 2"
+    },
+    {
+      "id": "41-p27-ci-9b-bb-0390-ply",
+      "from": "Ci 9b BB 0390 Ply"
+    },
+    {
+      "id": "41-p21-os-723-lady-ss-stop-g",
+      "from": "os 723 LADY Ss STOP g"
+    },
+    {
+      "id": "44-p2-abc-fe-1-jewel",
+      "from": "ABC FE 1 JEWEL"
+    },
+    {
+      "id": "44-p22-re-new-location-in-long-island",
+      "from": "Re New Location In Long Island"
+    },
+    {
+      "id": "45-p21-ay-it-reasonable-prices",
+      "from": "ay it ‘ Reasonable prices"
+    },
+    {
+      "id": "50-p17-if-vein-ri",
+      "from": "if VEIN ri"
+    },
+    {
+      "id": "52-p24-we-can-arc-a",
+      "from": "We can arc! a"
+    },
+    {
+      "id": "55-p13-wedding-boat-table-arrangement-manager",
+      "from": "Wedding Boat Table Arrangement Manager! ;"
+    },
+    {
+      "id": "55-p26-ay-ow-if-le-yo",
+      "from": "ay ow if le yo"
+    },
+    {
+      "id": "55-p27-i-she-dentist-anesthesiologist-is-me",
+      "from": "i She Dentist Anesthesiologist Is me"
+    },
+    {
+      "id": "56-p1-an-2-ie-i-57-me",
+      "from": "AN 2, ie i 57> » Me)"
+    },
+    {
+      "id": "56-p10-yes-for-only-12-95-month-per-beeper-you-can-send",
+      "from": "Yes! For only $12.95/month per beeper you can send underestimated the hard work it will require and that people of the Central Board. We shouldn’t underestimate the hard work"
+    },
+    {
+      "id": "58-p22-a-i-ft-yb-ay-le",
+      "from": "a “i ft yb ay Le,"
+    },
+    {
+      "id": "63-p27-mr-re-oe-oe-a",
+      "from": "MR re oe oe A"
+    },
+    {
+      "id": "77-p2-our-hearts-and-minds-are-with-israel-these-days-",
+      "from": "Our hearts and minds are with Israel these days. As the that documents instances of biased reporting along with facts"
+    },
+    {
+      "id": "79-p31-soles-ti-capital-corp",
+      "from": "soles! ti Capital Corp"
+    },
+    {
+      "id": "79-p32-pees-tee-wa-oe-tel-516-829-1990",
+      "from": "Pees Tee WA oe Tel: (516) 829-1990"
+    },
+    {
+      "id": "84-p35-s-finn-winter-singles-trip-to-argentina",
+      "from": "S finn. ‘Winter Singles Trip to Argentina"
+    },
+    {
+      "id": "1-p1-this-newsletter-is-printed-monthly-by-the-newsle",
+      "from": "This newsletter is printed monthly by the newsletter division of the Youth Committee of Congregation Shaare Tova. All contributions to"
+    },
+    {
+      "id": "43-p2-importers-manufacturers-wholesalers-not-the-symp",
+      "from": "Importers, Manufacturers, Wholesalers NOT THE SYMPTOMS the community, the members of the Joint Board stopped holding meetings. For unknown reasons, all"
+    },
+    {
+      "id": "53-p1-great-neck-n-y-11021-great-neck-n-y-permit-no-7",
+      "from": "Great Neck, N.Y. 11021 Great Neck, N.Y. Permit No. 7"
+    },
+    {
+      "id": "75-p1-great-neck-n-y-11024-e-permit-no-7-ii",
+      "from": "Great Neck, N.Y. 11024 e Permit No.7 ii"
+    },
+    {
+      "id": "82-p11-call-us-for-all-your-computing-and-digital-imagi",
+      "from": "Call us for all your Computing and Digital Imaging needs: was given weekly until, May 2003. Z _"
+    },
+    {
+      "id": "33-p1-le-oe-oe",
+      "from": "Le oe oe."
+    },
+    {
+      "id": "39-p1-tee-me-sat-rd-et-keen-os-wed-es",
+      "from": "Tee Me sat rd et, _ keen os wed es"
+    },
+    {
+      "id": "44-p1-a-ie-tie-oe-oe",
+      "from": "A ie: tie oe oe"
+    },
+    {
+      "id": "57-p1-se-aa-an-t-se",
+      "from": "Se! Aa? aN t Se"
+    },
+    {
+      "id": "62-p1-m91-cutter-mill-road-s-paid-great-neck-n-y-11021",
+      "from": "M91 Cutter Mill Road / : s PAID Great Neck, N.Y. 11021 f : Great NON."
+    },
+    {
+      "id": "63-p1-a-es-lees2aa",
+      "from": "a es lees2aa"
+    },
+    {
+      "id": "66-p5-be-es-a-x-b-7b-pa",
+      "from": "Be ES a x b 7B. pa"
+    },
+    {
+      "id": "82-p1-were-fl-op-a-ie",
+      "from": "Were. FL OP) A Ie"
+    },
+    {
+      "id": "83-p1-j-big-a-ra",
+      "from": "“ =, J Big a ‘. ra <. > ‘"
+    },
+    {
+      "id": "57-p22-law-offices-of-lg-pee",
+      "from": "Law Offices of lg pee ™"
+    }
+  ],
+  "add": [
+    {
+      "article_id": "67-p3-central-board-report",
+      "issue": 67,
+      "date": "2000-01-01T05:00:00.000Z",
+      "page_start": 3,
+      "page_end": 3,
+      "title": "Central Board Report",
+      "authors": "Edward Nassimi",
+      "contributor_slugs": "nassimi-edward",
+      "topics": "",
+      "section": "community-updates",
+      "summary": "",
+      "confidence": "high"
+    },
+    {
+      "article_id": "67-p3-central-board-position-report-sefardic-hebrew-ac",
+      "issue": 67,
+      "date": "2000-01-01T05:00:00.000Z",
+      "page_start": 3,
+      "page_end": 3,
+      "title": "Central Board Position Report: Sephardic Hebrew Academy of North Shore (SHANS)",
+      "authors": "",
+      "contributor_slugs": "",
+      "topics": "",
+      "section": "community-updates",
+      "summary": "",
+      "confidence": "high"
+    },
+    {
+      "article_id": "67-p4-sisterhud-report",
+      "issue": 67,
+      "date": "2000-01-01T05:00:00.000Z",
+      "page_start": 4,
+      "page_end": 4,
+      "title": "Sisterhood Report",
+      "authors": "Anna Carmili",
+      "contributor_slugs": "carmili-anna",
+      "topics": "",
+      "section": "community-updates",
+      "summary": "",
+      "confidence": "high"
+    },
+    {
+      "article_id": "67-p5-xanukah-party-1999",
+      "issue": 67,
+      "date": "2000-01-01T05:00:00.000Z",
+      "page_start": 5,
+      "page_end": 5,
+      "title": "Chanukah Party 1999",
+      "authors": "",
+      "contributor_slugs": "",
+      "topics": "",
+      "section": "community-updates",
+      "summary": "",
+      "confidence": "high"
+    },
+    {
+      "article_id": "67-p7-the-mashadi-magic-are-back",
+      "issue": 67,
+      "date": "2000-01-01T05:00:00.000Z",
+      "page_start": 7,
+      "page_end": 7,
+      "title": "The Mashadi Magic Are Back!",
+      "authors": "",
+      "contributor_slugs": "",
+      "topics": "",
+      "section": "community-updates",
+      "summary": "",
+      "confidence": "high"
+    },
+    {
+      "article_id": "67-p8-uja-federation-dinner",
+      "issue": 67,
+      "date": "2000-01-01T05:00:00.000Z",
+      "page_start": 8,
+      "page_end": 8,
+      "title": "UJA Federation Dinner",
+      "authors": "",
+      "contributor_slugs": "",
+      "topics": "",
+      "section": "community-updates",
+      "summary": "",
+      "confidence": "high"
+    },
+    {
+      "article_id": "67-p8-dr-roland-nassim",
+      "issue": 67,
+      "date": "2000-01-01T05:00:00.000Z",
+      "page_start": 8,
+      "page_end": 8,
+      "title": "Dr. Roland Nassim",
+      "authors": "",
+      "contributor_slugs": "",
+      "topics": "",
+      "section": "community-updates",
+      "summary": "",
+      "confidence": "high"
+    },
+    {
+      "article_id": "67-p9-stock-market-investment-lecture",
+      "issue": 67,
+      "date": "2000-01-01T05:00:00.000Z",
+      "page_start": 9,
+      "page_end": 9,
+      "title": "Stock Market Investment Lecture",
+      "authors": "Tina Namdar",
+      "contributor_slugs": "livian-tina",
+      "topics": "",
+      "section": "community-updates",
+      "summary": "",
+      "confidence": "high"
+    },
+    {
+      "article_id": "67-p10-mazal-tov",
+      "issue": 67,
+      "date": "2000-01-01T05:00:00.000Z",
+      "page_start": 10,
+      "page_end": 10,
+      "title": "Mazal-Tov",
+      "authors": "Elena Hajibai",
+      "contributor_slugs": "hajibai-elena",
+      "topics": "",
+      "section": "community-updates",
+      "summary": "",
+      "confidence": "high"
+    },
+    {
+      "article_id": "67-p10-points-of-reflection",
+      "issue": 67,
+      "date": "2000-01-01T05:00:00.000Z",
+      "page_start": 10,
+      "page_end": 10,
+      "title": "Points of Reflection",
+      "authors": "",
+      "contributor_slugs": "",
+      "topics": "",
+      "section": "feature-editorials",
+      "summary": "",
+      "confidence": "high"
+    },
+    {
+      "article_id": "67-p11-addiction",
+      "issue": 67,
+      "date": "2000-01-01T05:00:00.000Z",
+      "page_start": 11,
+      "page_end": 11,
+      "title": "Addiction",
+      "authors": "Dr. Nissan Bamdad",
+      "contributor_slugs": "bamdad-nissan",
+      "topics": "",
+      "section": "feature-editorials",
+      "summary": "",
+      "confidence": "high"
+    },
+    {
+      "article_id": "67-p11-parentxild-communication",
+      "issue": 67,
+      "date": "2000-01-01T05:00:00.000Z",
+      "page_start": 11,
+      "page_end": 11,
+      "title": "Parent–Child Communication",
+      "authors": "Dana Rafinia",
+      "contributor_slugs": "bassali-dana",
+      "topics": "",
+      "section": "feature-editorials",
+      "summary": "",
+      "confidence": "high"
+    },
+    {
+      "article_id": "67-p12-the-facts-abut-drugs",
+      "issue": 67,
+      "date": "2000-01-01T05:00:00.000Z",
+      "page_start": 12,
+      "page_end": 12,
+      "title": "The Facts About Drugs...",
+      "authors": "",
+      "contributor_slugs": "",
+      "topics": "",
+      "section": "feature-editorials",
+      "summary": "",
+      "confidence": "high"
+    },
+    {
+      "article_id": "67-p13-tinagers-and-drugs",
+      "issue": 67,
+      "date": "2000-01-01T05:00:00.000Z",
+      "page_start": 13,
+      "page_end": 13,
+      "title": "Teenagers and Drugs",
+      "authors": "",
+      "contributor_slugs": "",
+      "topics": "",
+      "section": "feature-editorials",
+      "summary": "",
+      "confidence": "high"
+    },
+    {
+      "article_id": "67-p15-estate-tax-planning-do-i-nid-a-will",
+      "issue": 67,
+      "date": "2000-01-01T05:00:00.000Z",
+      "page_start": 15,
+      "page_end": 15,
+      "title": "Estate Tax Planning: Do I Need A Will?",
+      "authors": "David Eshagh Pour",
+      "contributor_slugs": "pur-david",
+      "topics": "",
+      "section": "feature-editorials",
+      "summary": "",
+      "confidence": "high"
+    },
+    {
+      "article_id": "67-p15-letters-to-megillah",
+      "issue": 67,
+      "date": "2000-01-01T05:00:00.000Z",
+      "page_start": 15,
+      "page_end": 15,
+      "title": "Letters To Megillah",
+      "authors": "",
+      "contributor_slugs": "",
+      "topics": "",
+      "section": "community-updates",
+      "summary": "",
+      "confidence": "high"
+    },
+    {
+      "article_id": "67-p16-memories-from-mashad",
+      "issue": 67,
+      "date": "2000-01-01T05:00:00.000Z",
+      "page_start": 16,
+      "page_end": 16,
+      "title": "Memories from Mashad",
+      "authors": "Farajollah Nasrolahoff",
+      "contributor_slugs": "nasrolahoff-farajollah",
+      "topics": "",
+      "section": "feature-editorials",
+      "summary": "",
+      "confidence": "high"
+    },
+    {
+      "article_id": "51-p4-talmud-torah-studies-of-long-island-report",
+      "issue": 51,
+      "date": "1996-01-01T05:00:00.000Z",
+      "page_start": 4,
+      "page_end": 4,
+      "title": "Talmud Torah Studies of Long Island Report",
+      "authors": "Rimona Yaghoubi",
+      "contributor_slugs": "yagubi-rimona",
+      "topics": "",
+      "section": "community-updates",
+      "summary": "",
+      "confidence": "high"
+    },
+    {
+      "article_id": "66-p13-my-brother-s-condition",
+      "issue": 66,
+      "date": "1999-10-01T04:00:00.000Z",
+      "page_start": 13,
+      "page_end": 13,
+      "title": "My Brother's Condition",
+      "authors": "Neal Hakimi",
+      "contributor_slugs": "hakimi-neal",
+      "topics": "",
+      "section": "feature-editorials",
+      "summary": "",
+      "confidence": "high"
+    }
+  ]
+}

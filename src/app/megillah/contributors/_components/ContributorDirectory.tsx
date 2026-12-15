@@ -69,24 +69,24 @@ export default function ContributorDirectory({ people }: { people: ContributorRo
       {groups.map((group) => (
         <section key={group.initial} id={`letter-${group.initial}`} className="mt-8 scroll-mt-24">
           <h2 className="megillah-rule font-serif text-2xl">{group.initial}</h2>
-          <ul className="mt-2 divide-y divide-[#e7e0d2] border-y border-[#e7e0d2] sm:mt-4 sm:grid sm:grid-cols-2 sm:gap-4 sm:divide-y-0 sm:border-0 xl:grid-cols-3">
+          <ul className="mt-3 divide-y divide-[#d9cfba] border-y border-[#d9cfba]">
             {group.people.map((person) => {
               const years = yearsActiveLabel(person.firstYear, person.lastYear);
               const count = `${person.count} ${person.count === 1 ? "article" : "articles"}`;
               return (
-                <li key={person.slug} className="sm:megillah-card">
-                  <Link href={`/megillah/contributors/${person.slug}`} className="flex items-baseline justify-between gap-3 py-2 hover:text-brand sm:h-full sm:items-start sm:gap-3 sm:p-4 sm:hover:bg-[#f7f3ea] sm:hover:text-inherit">
-                    <Portrait name={person.name} photoPath={person.photoPath} className="hidden h-14 w-14 shrink-0 sm:block" />
-                    <span className="min-w-0 sm:flex-1">
+                <li key={person.slug} className="bg-[#faf7f0] transition-colors hover:bg-[#fdfbf6]">
+                  <Link
+                    href={`/megillah/contributors/${person.slug}`}
+                    className="flex w-full items-center gap-3 px-3 py-3 hover:text-brand sm:gap-4 sm:px-4"
+                  >
+                    <Portrait name={person.name} photoPath={person.photoPath} className="hidden h-12 w-12 shrink-0 sm:block" />
+                    <span className="min-w-0 flex-1">
                       <span className="block font-serif text-lg leading-tight sm:text-xl">{person.name}</span>
                       {person.maidenName && (
-                        <span className="mt-0.5 hidden font-sans text-xs text-muted-foreground sm:block">née {person.maidenName.split(" ").pop()}</span>
+                        <span className="mt-0.5 block font-sans text-xs text-muted-foreground">née {person.maidenName.split(" ").pop()}</span>
                       )}
-                      <span className="mt-1 hidden font-sans text-sm text-muted-foreground sm:block">
-                        {count} · {years}
-                      </span>
                     </span>
-                    <span className="shrink-0 font-sans text-xs text-muted-foreground sm:hidden">
+                    <span className="shrink-0 text-right font-sans text-xs text-muted-foreground sm:text-sm">
                       {count} · {years}
                     </span>
                   </Link>

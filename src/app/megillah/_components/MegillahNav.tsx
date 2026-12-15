@@ -5,9 +5,9 @@ import { usePathname } from "next/navigation";
 
 const LINKS = [
   { href: "/megillah", label: "Home" },
-  { href: "/megillah/today", label: "Today in Megillah" },
   { href: "/megillah/issues", label: "All issues" },
-  { href: "/megillah/sections", label: "Sections" },
+  { href: "/megillah/sections", label: "By Section" },
+  { href: "/megillah/today", label: "This Month in Megillah" },
   { href: "/megillah/contributors", label: "Contributors" },
 ];
 

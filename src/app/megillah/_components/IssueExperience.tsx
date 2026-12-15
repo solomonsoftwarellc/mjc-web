@@ -7,9 +7,13 @@ import { SUBJECT_TAGS, type Mention } from "~/lib/megillah-public";
 import { Button } from "~/components/ui/button";
 import BookViewer from "./BookViewer";
 import Comments from "./Comments";
-import LikeButton from "./LikeButton";
+import IssueCornerLabel from "./IssueCornerLabel";
 import { useMegillah } from "./MegillahProviders";
 import TrackedPdfLink from "./TrackedPdfLink";
+import IssueCardBody from "./IssueCardBody";
+import { IssueCover } from "./MegillahItem/MegillahItem";
+import type { IssueSectionGroup } from "~/lib/megillah-sections";
+import type { CSSProperties } from "react";
 
 export type PublicArticle = {
   id: string;
@@ -31,7 +35,11 @@ export default function IssueExperience({
   imagesReady,
   pageCount,
   initialPage,
+  spreadScan,
   articles,
+  sections,
+  cardStyle,
+  coverDate,
 }: {
   issue: number;
   dateLabel: string;
@@ -42,7 +50,11 @@ export default function IssueExperience({
   imagesReady: boolean;
   pageCount: number;
   initialPage: number;
+  spreadScan: boolean;
   articles: PublicArticle[];
+  sections: IssueSectionGroup[];
+  cardStyle: CSSProperties;
+  coverDate: string | null;
 }) {
   const router = useRouter();
   const visibleArticles = articles.filter((article) => article.title.trim().length > 0);
@@ -63,23 +75,21 @@ export default function IssueExperience({
         )}
         <div className="flex-1">
           <h1 className="font-serif text-5xl">Issue {issue}</h1>
-          <p className="eyebrow mt-2 text-muted-foreground">{dateLabel}</p>
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-4 sm:justify-start">
-            <LikeButton issue={issue} initialCount={likeCount} prominent />
-            {pdfUrl && (
+          <p className="mt-2 font-sans text-sm font-semibold tracking-wide text-muted-foreground">{dateLabel}</p>
+          {pdfUrl && (
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-4 sm:justify-start">
               <TrackedPdfLink href={pdfUrl} issue={issue} className="font-sans text-sm text-muted-foreground underline-offset-4 hover:underline">
                 Download PDF
               </TrackedPdfLink>
-            )}
-          </div>
+            </div>
+          )}
         </div>
       </header>
 
-      <BookViewer issue={issue} pageCount={pageCount} initialPage={initialPage} imagesReady={imagesReady} />
+      <BookViewer issue={issue} pageCount={pageCount} initialPage={initialPage} imagesReady={imagesReady} spreadScan={spreadScan} />
 
       <section aria-label="In this issue" className="mt-16 border-t border-border pt-10">
         <h2 className="font-serif text-4xl">In this issue</h2>
-        {blurb && <p className="mt-4 text-xl leading-relaxed text-muted-foreground">{blurb}</p>}
         {session?.isAdmin && (
           <BlurbEditor
             issue={issue}
@@ -93,48 +103,41 @@ export default function IssueExperience({
             }
           />
         )}
-        {visibleArticles.length === 0 ? (
-          <p className="mt-6 text-muted-foreground">
-            Article records appear here after this issue is ingested.
-          </p>
-        ) : (
-          <ol className="mt-8 divide-y divide-border border-y border-border">
-            {visibleArticles.map((article) => (
-              <li key={article.id} className="py-4">
-                <div className="flex flex-wrap items-baseline justify-between gap-3">
-                  <button
-                    type="button"
-                    className="text-left font-serif text-2xl hover:text-brand"
-                    onClick={() => {
-                      setPageNote(article.pageStart);
-                      const url = new URL(window.location.href);
-                      url.searchParams.set("page", String(article.pageStart));
-                      window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
-                      window.dispatchEvent(new CustomEvent("megillah-goto", { detail: article.pageStart }));
-                    }}
-                  >
-                    {article.title}
-                  </button>
-                  <span className="eyebrow text-muted-foreground">
-                    {article.pageStart === article.pageEnd
-                      ? `p. ${article.pageStart}`
-                      : `pp. ${article.pageStart}–${article.pageEnd}`}
-                  </span>
-                </div>
-                {article.authors.length > 0 && (
-                  <p className="mt-1 font-sans text-sm text-muted-foreground">{article.authors.join(", ")}</p>
-                )}
-                {article.tags.length > 0 && (
-                  <p className="mt-2 font-sans text-xs uppercase tracking-wider text-muted-foreground">
-                    {article.tags.join(" · ")}
-                  </p>
-                )}
-                {session?.isAdmin && (
+        <div className="megillah-card megillah-issue-card mt-6 px-4 pb-4 sm:px-6 sm:pb-6" style={cardStyle}>
+          <IssueCornerLabel issue={issue} date={coverDate} />
+          <IssueCardBody
+            issue={issue}
+            sections={sections}
+            onOpenPiece={(page) => {
+              setPageNote(page);
+              const url = new URL(window.location.href);
+              url.searchParams.set("page", String(page));
+              window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+              window.dispatchEvent(new CustomEvent("megillah-goto", { detail: page }));
+            }}
+            cover={
+              <IssueCover
+                megillah={{ issue, releaseDate: coverDate, thumbnailUrl } as React.ComponentProps<typeof IssueCover>["megillah"]}
+                hideCaption
+              />
+            }
+          />
+          {visibleArticles.length === 0 && sections.length === 0 && (
+            <p className="mt-4 text-black/70">Article records appear here after this issue is ingested.</p>
+          )}
+        </div>
+        {session?.isAdmin && visibleArticles.length > 0 && (
+          <details className="mt-6 font-sans text-sm">
+            <summary className="cursor-pointer text-muted-foreground">Edit articles (admin)</summary>
+            <ol className="mt-3 divide-y divide-border border-y border-border">
+              {visibleArticles.map((article) => (
+                <li key={article.id} className="py-3">
+                  <p className="font-serif text-lg">{article.title}</p>
                   <ArticleEditor article={article} issue={issue} onSaved={() => router.refresh()} save={authFetch} />
-                )}
-              </li>
-            ))}
-          </ol>
+                </li>
+              ))}
+            </ol>
+          </details>
         )}
         <p className="sr-only">Opened at page {pageNote}</p>
       </section>

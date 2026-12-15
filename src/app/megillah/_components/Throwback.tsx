@@ -30,10 +30,10 @@ export default function Throwback({
   }
 
   return (
-    <section aria-label="Today in Megillah history" className={page ? "mt-10" : "mt-20 border-t border-border pt-10"}>
+    <section aria-label="This Month in Megillah history" className={page ? "mt-10" : "mt-20 border-t border-border pt-10"}>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="eyebrow text-brand">{fallback ? "From the archive" : "Today in Megillah history"}</p>
+          <p className="eyebrow text-brand">{fallback ? "From the archive" : "This Month in Megillah history"}</p>
           <h2 className="megillah-rule mt-2 font-serif text-4xl">
             {fallback ? "A throwback while this month is quiet" : "This month, in earlier years"}
           </h2>

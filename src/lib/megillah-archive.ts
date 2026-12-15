@@ -3,7 +3,7 @@ import { loadLiveCatalog } from "~/lib/megillah-live";
 import { accentFor } from "~/lib/megillah-accent";
 import { sectionsForIssue, type IssueSectionGroup } from "~/lib/megillah-sections";
 import { selectThrowbacks } from "~/lib/megillah-text";
-import { decadeLabel } from "~/lib/megillah-public";
+import { decadesByIssue } from "~/lib/megillah-public";
 import { firestoreQuery } from "~/lib/firestore-rest";
 import { getLikeCounts, getMegillahs, type ResolvedMegillah } from "~/lib/megillahs";
 
@@ -56,8 +56,9 @@ export async function loadArchive() {
 
 export function groupByDecade(issues: ArchiveIssue[]) {
   const groups = new Map<string, ArchiveIssue[]>();
+  const decades = decadesByIssue(issues.map((megillah) => ({ issue: megillah.issue, date: megillah.releaseDate })));
   for (const megillah of issues) {
-    const label = decadeLabel(megillah.releaseDate);
+    const label = decades.get(megillah.issue) ?? "Undated";
     const list = groups.get(label) ?? [];
     list.push(megillah);
     groups.set(label, list);

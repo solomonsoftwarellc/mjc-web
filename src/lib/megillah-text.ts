@@ -1327,7 +1327,7 @@ export function selectThrowbacks(
   const lines = [
     fallback
       ? `From the Megillah archive (${monthName} ${year})`
-      : `Today in Megillah history — ${monthName}`,
+      : `This Month in Megillah history — ${monthName}`,
     "",
     ...chosen.map(
       (item) =>

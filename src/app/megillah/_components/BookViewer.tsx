@@ -63,11 +63,12 @@ async function centerStage(stage: HTMLElement, token: { current: number }, id: n
   window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
 }
 
-function viewFor(anchor: number, count: number, single: boolean) {
+function viewFor(anchor: number, count: number, single: boolean, spreadScan = false) {
   const page = Math.min(count, Math.max(1, anchor));
   if (count < 1) return [];
   // Phones and narrow windows stay on one page, including page 1 of a desktop spread.
-  if (single || page <= 1) return [page];
+  // Spread-scanned issues (85 and below): each PDF page is already a two-page spread, so show one PDF page.
+  if (single || spreadScan || page <= 1) return [page];
   const left = page % 2 === 0 ? page : page - 1;
   return left + 1 <= count ? [left, left + 1] : [left];
 }
@@ -77,11 +78,14 @@ export default function BookViewer({
   pageCount,
   initialPage,
   imagesReady,
+  spreadScan = false,
 }: {
   issue: number;
   pageCount: number;
   initialPage: number;
   imagesReady: boolean;
+  /** True when each PDF page is already a two-page spread: show one PDF page at a time. */
+  spreadScan?: boolean;
 }) {
   const [page, setPage] = useState(() => Math.min(Math.max(initialPage > 0 ? initialPage : 1, 1), Math.max(pageCount, 1)));
   const [single, setSingle] = useState(true);
@@ -98,6 +102,7 @@ export default function BookViewer({
   const hideBar = useRef<number | null>(null);
   const centerToken = useRef(0);
   const shouldCenter = useRef(false);
+  const [landscapePages, setLandscapePages] = useState<Set<number>>(new Set());
 
   useEffect(() => {
     // A two-page spread only on a wide screen. Phones in landscape stay single-page.
@@ -169,7 +174,31 @@ export default function BookViewer({
     return () => observer.disconnect();
   }, [full]);
 
-  const shown = viewFor(page, pageCount, single);
+  const shown = viewFor(page, pageCount, single, spreadScan);
+
+  // In a spread-scanned issue the cover and back cover are portrait single pages; the rest are landscape spreads.
+  useEffect(() => {
+    if (!spreadScan || pageCount < 1) return;
+    let cancelled = false;
+    const found = new Set<number>();
+    let pending = pageCount;
+    for (let n = 1; n <= pageCount; n += 1) {
+      const img = new Image();
+      const done = () => {
+        pending -= 1;
+        if (pending === 0 && !cancelled) setLandscapePages(new Set(found));
+      };
+      img.onload = () => {
+        if (img.naturalWidth > img.naturalHeight * 1.05) found.add(n);
+        done();
+      };
+      img.onerror = done;
+      img.src = pageImageUrl(issue, n);
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, [spreadScan, issue, pageCount]);
 
   useEffect(() => {
     const node = scrollerRef.current;
@@ -184,7 +213,7 @@ export default function BookViewer({
       const target = Math.min(pageCount, Math.max(1, next));
       if (target === page || leaf) return;
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const current = viewFor(page, pageCount, single);
+      const current = viewFor(page, pageCount, single, spreadScan);
       const turning = dir === "next" ? current[current.length - 1] : current[0];
       if (!reduce && turning) setLeaf({ dir, page: turning });
       setPage(target);
@@ -193,20 +222,20 @@ export default function BookViewer({
       hideBar.current = window.setTimeout(() => setBar(false), 1500);
       window.setTimeout(() => setLeaf(null), reduce ? 0 : 560);
     },
-    [leaf, page, pageCount, single],
+    [leaf, page, pageCount, single, spreadScan],
   );
 
   const next = useCallback(() => {
-    const current = viewFor(page, pageCount, single);
+    const current = viewFor(page, pageCount, single, spreadScan);
     const last = current[current.length - 1] ?? page;
     go(last + 1, "next");
-  }, [go, page, pageCount, single]);
+  }, [go, page, pageCount, single, spreadScan]);
 
   const prev = useCallback(() => {
-    const current = viewFor(page, pageCount, single);
+    const current = viewFor(page, pageCount, single, spreadScan);
     const first = current[0] ?? page;
-    go(single ? first - 1 : first <= 2 ? 1 : first - 2, "prev");
-  }, [go, page, pageCount, single]);
+    go(single || spreadScan ? first - 1 : first <= 2 ? 1 : first - 2, "prev");
+  }, [go, page, pageCount, single, spreadScan]);
 
   useEffect(() => {
     function onGoto(event: Event) {
@@ -333,11 +362,15 @@ export default function BookViewer({
       >
         {shown.length === 1 && (
           full ? (
-            <FitStage zoom={zoom} viewport={stageSize} pages={1}>
+            <FitStage zoom={zoom} viewport={stageSize} pages={1} aspect={spreadScan && landscapePages.has(shown[0] ?? 1) ? 1.52 : undefined}>
               <PageFrame issue={issue} page={shown[0] ?? 1} full className="flex h-full w-full items-center justify-center" />
             </FitStage>
           ) : (
-            <PageFrame issue={issue} page={shown[0] ?? 1} className="max-w-xl" />
+            <PageFrame
+              issue={issue}
+              page={shown[0] ?? 1}
+              className={spreadScan && landscapePages.has(shown[0] ?? 1) ? "w-full max-w-4xl" : "max-w-xl"}
+            />
           )
         )}
         {shown.length === 2 && (
@@ -452,17 +485,20 @@ function FitStage({
   zoom,
   viewport,
   pages,
+  aspect: aspectProp,
   children,
 }: {
   zoom: number;
   viewport: { w: number; h: number };
   pages: number;
+  /** Width / height of the fitted area. Defaults to a portrait page (0.78) or two of them side by side. */
+  aspect?: number;
   children: ReactNode;
 }) {
   const margin = 28;
   const availW = Math.max(1, viewport.w - margin * 2);
   const availH = Math.max(1, viewport.h - margin * 2);
-  const aspect = 0.78 * pages;
+  const aspect = aspectProp ?? 0.78 * pages;
   let fitH = availH;
   let fitW = fitH * aspect;
   if (fitW > availW) {

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { decadeLabel, formatIssueDate, pageImageUrl } from "~/lib/megillah-public";
+import { decadeLabel, decadesByIssue, formatIssueDate, pageImageUrl } from "~/lib/megillah-public";
+import { listMegillahMeta } from "~/lib/megillahs";
 import { loadLiveCatalog } from "~/lib/megillah-live";
 import { articleAuthors, PHOTO_GROUPS, photoGroupOf, photoYearOf, sectionBySlug, type PhotoGroupSlug } from "~/lib/megillah-sections";
 import SiteShell from "~/components/SiteShell";
@@ -22,10 +23,17 @@ export default async function SectionPage({ params, searchParams }: { params: Pa
   const section = sectionBySlug(params.slug);
   if (!section) notFound();
   const catalog = (await loadLiveCatalog()).filter((article) => (article.section || "community-updates") === section.slug);
-  const decades = [...new Set(catalog.map((article) => decadeLabel(article.date)))].sort();
+  const issueDecades = decadesByIssue(
+    (await listMegillahMeta().catch(() => [])).map((row) => ({ issue: row.issue, date: row.releaseDate })),
+  );
+  const decadeOf = (article: { issue: number; date?: string | null }) => {
+    const own = decadeLabel(article.date);
+    return own !== "Undated" ? own : (issueDecades.get(article.issue) ?? own);
+  };
+  const decades = [...new Set(catalog.map((article) => decadeOf(article)))].sort();
   const decade = decades.includes(searchParams.decade ?? "") ? searchParams.decade ?? "all" : "all";
   const sort = searchParams.sort === "oldest" ? "oldest" : "newest";
-  const inDecade = catalog.filter((article) => decade === "all" || decadeLabel(article.date) === decade);
+  const inDecade = catalog.filter((article) => decade === "all" || decadeOf(article) === decade);
   const issues = [...new Set(inDecade.map((article) => article.issue))].sort((a, b) => b - a);
   const issueNumber = Number(searchParams.issue);
   const issue = issues.includes(issueNumber) ? issueNumber : 0;

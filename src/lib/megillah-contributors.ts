@@ -116,7 +116,9 @@ export function groupBylines(rows: BylineRow[], merges: AuthorMerge[] = []): Con
     };
   });
 
-  return people.sort((a, b) => lastName(a.name).localeCompare(lastName(b.name)) || a.name.localeCompare(b.name));
+  return withDisplayNames(people).sort(
+    (a, b) => lastName(a.name).localeCompare(lastName(b.name)) || a.name.localeCompare(b.name),
+  );
 }
 
 export function contributorSlug(name: string) {
@@ -130,6 +132,25 @@ export function contributorSlug(name: string) {
 export function yearsActiveLabel(first: number | null, last: number | null): string {
   if (first == null || last == null) return "Years not recorded";
   return first === last ? String(first) : `${first}–${last}`;
+}
+
+/** Display names that carry a title. Slugs and URLs stay based on the catalog name. */
+const DISPLAY_NAMES: Record<string, string> = {
+  "sabzevari-adam": "Rabbi Adam Sabzevari",
+  "livi-mixael": "Rabbi Michael Livi",
+  "bitton-yosef": "Rabbi Yosef Bitton",
+  "aziz-mosheh": "Rabbi Mosheh Aziz",
+};
+
+export function displayNameForSlug(slug: string | undefined, fallback: string): string {
+  return (slug && DISPLAY_NAMES[slug]) ?? fallback;
+}
+
+export function withDisplayNames(people: Contributor[]): Contributor[] {
+  return people.map((person) => {
+    const name = displayNameForSlug(person.slug, person.name);
+    return name === person.name ? person : { ...person, name };
+  });
 }
 
 export function lastName(name: string) {

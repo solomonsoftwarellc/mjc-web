@@ -1,4 +1,4 @@
-import { canonicalName, contributorSlug, contributorsFromCatalog, lastName, withRecordedNames, type AuthorMerge, type Contributor } from "./megillah-contributors";
+import { displayNameForSlug, canonicalName, contributorSlug, contributorsFromCatalog, lastName, withRecordedNames, type AuthorMerge, type Contributor } from "./megillah-contributors";
 import { clipByline, fold, isCleanByline } from "./megillah-text";
 import { formatIssueDate } from "./megillah-public";
 
@@ -11,7 +11,7 @@ export type SectionDef = {
 
 /** The five categories. Colors stay the same on every issue. */
 export const SECTIONS: SectionDef[] = [
-  { slug: "feature-editorials", name: "Feature Articles", color: "#0d224f", description: "Essays, editorials, interviews, Torah, and personal stories." },
+  { slug: "feature-editorials", name: "Featured Articles", color: "#0d224f", description: "Essays, editorials, interviews, Torah, and personal stories." },
   { slug: "community-updates", name: "Community Updates", color: "#7a3048", description: "Reports, announcements, simchas, and community news." },
   { slug: "israel-news", name: "Israel News", color: "#0072b0", description: "Israel, Zionism, antisemitism, war, hostages, and Israeli politics." },
   { slug: "photos", name: "Photos", color: "#1f6b4a", description: "Photo spreads and pictured events." },
@@ -166,7 +166,7 @@ export function articleAuthors(raw: string | undefined, slugsRaw?: string): Issu
     if (!person || !isCleanByline(person)) return { name };
     const slug = slugs[slugAt] ?? contributorSlug(canonicalName(person));
     slugAt += 1;
-    return { name, slug };
+    return { name: displayNameForSlug(slug, name), slug };
   });
 }
 export type IssueSectionGroup = {
@@ -280,7 +280,7 @@ export function searchEntities(
     .sort((a, b) => lastName(a.name).localeCompare(lastName(b.name)) || a.name.localeCompare(b.name))
     .slice(0, 12)
     .map((person) => ({
-      name: canonicalName(person.name, options.merges ?? []),
+      name: person.name,
       slug: person.slug,
       aliases: person.aliases,
       count: person.count,
@@ -303,7 +303,7 @@ export function searchEntities(
         title: article.title,
         issue: article.issue,
         page: article.page_start,
-        author: article.authors,
+        author: articleAuthors(article.authors, (article as { contributor_slugs?: string }).contributor_slugs)?.map((author) => author.name).join(" & ") ?? article.authors,
         section: article.section && isSectionSlug(article.section) ? article.section : "community-updates",
       });
       if (titleHits.length >= 40) break;

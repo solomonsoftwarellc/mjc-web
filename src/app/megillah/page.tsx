@@ -46,7 +46,7 @@ export default async function MegillahPage() {
       )}
       <section className="megillah-card mt-10 flex flex-col gap-4 p-6 sm:flex-row sm:items-end sm:justify-between sm:p-8">
         <div>
-          <p className="eyebrow text-brand">Today in Megillah</p>
+          <p className="eyebrow text-brand">This Month in Megillah</p>
           <h2 className="mt-2 font-serif text-3xl">
             {throwback.fallback ? "From the archive" : "This month, in earlier years"}
           </h2>
@@ -56,7 +56,7 @@ export default async function MegillahPage() {
           href="/megillah/today"
           className="mt-6 inline-flex h-11 shrink-0 items-center rounded-md border border-border bg-background px-5 font-sans text-sm font-medium hover:bg-secondary sm:mt-0"
         >
-          Open Today in Megillah
+          Open This Month in Megillah
         </Link>
       </section>
       <div className="mt-10 flex justify-center">
