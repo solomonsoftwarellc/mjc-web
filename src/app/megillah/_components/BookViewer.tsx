@@ -6,7 +6,8 @@ import { pageImageUrl } from "~/lib/megillah-public";
 const ZOOM_MIN = 30;
 const ZOOM_MAX = 200;
 const ZOOM_STEP = 5;
-const ZOOM_DEFAULT = 80;
+/** Full screen opens at 95% of the fitted page. The normal reader uses CSS size, not this percent. */
+const ZOOM_DEFAULT = 95;
 
 function clampZoom(percent: number) {
   return Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, percent));
@@ -324,7 +325,11 @@ export default function BookViewer({
     <div
       id="reader"
       ref={stageRef}
-      className={full ? "reader-full fixed inset-0 z-50 h-screen w-screen overflow-hidden bg-[#141414] text-white" : "mt-8"}
+      className={
+        full
+          ? "reader-full fixed inset-0 z-50 h-screen w-screen overflow-hidden bg-[#141414] text-white"
+          : "mt-8 md:relative md:left-1/2 md:w-screen md:max-w-[100vw] md:-translate-x-1/2"
+      }
       onMouseMove={(event) => {
         if (!full || coarse) return;
         const rect = event.currentTarget.getBoundingClientRect();
@@ -369,7 +374,11 @@ export default function BookViewer({
             <PageFrame
               issue={issue}
               page={shown[0] ?? 1}
-              className={spreadScan && landscapePages.has(shown[0] ?? 1) ? "w-full max-w-4xl" : "max-w-xl"}
+              className={
+                spreadScan && landscapePages.has(shown[0] ?? 1)
+                  ? "w-full max-w-4xl md:max-w-[min(73rem,calc(100vw-3rem))]"
+                  : "max-w-xl md:max-w-[46rem]"
+              }
             />
           )
         )}
@@ -382,7 +391,7 @@ export default function BookViewer({
               </div>
             </FitStage>
           ) : (
-            <div className="flex w-full max-w-5xl items-center justify-center">
+            <div className="flex w-full max-w-5xl items-center justify-center md:max-w-[min(79.5rem,calc(100vw-3rem))]">
               <PageFrame issue={issue} page={shown[0] ?? 1} spread className="w-1/2" />
               <PageFrame issue={issue} page={shown[1] ?? 2} spread spine className="w-1/2" />
             </div>
@@ -554,7 +563,11 @@ function PageFrame({
             src={pageImageUrl(issue, page)}
             alt={`Issue ${issue}, page ${page}`}
             className={`relative mx-auto block object-contain ${
-              full ? "h-full w-full" : spread ? "h-auto max-h-[78vh] w-full" : "h-auto max-h-[78vh] max-w-full"
+              full
+                ? "h-full w-full"
+                : spread
+                  ? "h-auto max-h-[78vh] w-full md:max-h-[102vh]"
+                  : "h-auto max-h-[78vh] max-w-full md:max-h-[102vh]"
             }`}
             draggable={false}
             onLoad={() => setLoaded(true)}
