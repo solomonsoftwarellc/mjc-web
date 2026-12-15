@@ -242,8 +242,14 @@ type CatalogRow = {
   section?: string;
 };
 
+const HONORIFIC = /^(?:rabbi|dr|mr|mrs|ms|commissioner)\.?\s+/i;
+
 function namesOf(person: Contributor): string[] {
-  return [person.name, ...person.aliases, ...(person.maidenName ? [person.maidenName] : [])];
+  const names = [person.name, ...person.aliases, ...(person.maidenName ? [person.maidenName] : [])];
+  const bare = names
+    .map((name) => name.replace(HONORIFIC, "").trim())
+    .filter((name) => name.length > 0 && !names.some((existing) => fold(existing) === fold(name)));
+  return [...names, ...bare];
 }
 
 /** Full-name match. A one-word query matches a first or last name, and each person stays separate. */

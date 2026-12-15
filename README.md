@@ -60,7 +60,7 @@ Reading is public. Commenting and liking require a signed-in account:
 - Email and password
 - Email sign-in link
 
-The first time someone signs in they choose a unique public username. Comments show that username, not the email. One like per person per issue; tapping again removes it. Likes are enforced as the document id `{issue}_{uid}`. Comments are limited to one every 30 seconds by the document id, plus a length limit.
+Signing in never asks for a username. A comment shows the account’s display name, or the part of the email before the @ when the account has no name. Older comments keep the username they were posted with. One like per person per issue; tapping again removes it. Likes are enforced as the document id `{issue}_{uid}`. Comments are limited to one every 30 seconds by the document id, plus a length limit.
 
 Admins (verified email on the list below) see **Delete** on each comment. `/admin/comments` lists recent comments, can block or unblock a user, and exports the notification list as CSV.
 

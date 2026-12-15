@@ -1,7 +1,7 @@
+import { publicAccountName } from "~/lib/account-name";
 import { asErrorResponse, isBlocked, json, requireAdmin, requireUser } from "~/lib/megillah-server";
 import {
   firestoreCreate,
-  firestoreGet,
   firestoreQuery,
   FirestoreRestError,
 } from "~/lib/firestore-rest";
@@ -62,9 +62,7 @@ export async function POST(request: Request) {
     if (await isBlocked(user.uid, user.token)) {
       return json({ error: "This account can’t comment." }, 403);
     }
-    const profile = await firestoreGet("users", user.uid, user.token);
-    const username = typeof profile?.data.username === "string" ? profile.data.username : "";
-    if (!username) return json({ error: "Choose a username before commenting." }, 400);
+    const username = publicAccountName({ name: user.name, email: user.email });
     const bucket = Math.floor(Date.now() / 30000);
     const id = `${user.uid}_${bucket}`;
     try {

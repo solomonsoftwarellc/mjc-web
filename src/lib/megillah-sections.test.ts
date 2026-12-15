@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
-import { classifySection, personQueryMatches, photoGroupOf, photoYearOf, searchEntities } from "./megillah-sections";
-import { contributorsFromCatalog } from "./megillah-contributors";
+import { publicAccountName } from "./account-name";
+import { classifySection, personQueryMatches, photoGroupOf, photoYearOf, searchEntities, articleAuthors } from "./megillah-sections";
+import { contributorsFromCatalog, neeLabel } from "./megillah-contributors";
 
 const articles = [
   { title: "Peace In Our Time", authors: "Mehran Etessami", issue: 104, date: "2024-01-01T05:00:00.000Z", page_start: 6, summary: "", topics: "opinion", section: "editorials-opinion" },
@@ -100,6 +101,74 @@ assert.deepEqual(byKashi.people.map((person) => person.name), ["Pamela Kashanian
 const byKashanian = searchEntities(pamelaArticles, { q: "Pamela Kashanian", merges: pamelaMerges, maidens: pamelaMaiden });
 assert.deepEqual(byKashanian.people.map((person) => person.name), ["Pamela Kashanian"]);
 assert.equal(contributorsFromCatalog([{ title: "Shavuot", authors: "God. In Pesach", issue: 10, date: "1984-06-01T04:00:00.000Z", page_start: 5, summary: "", topics: "" }]).length, 0);
+
+const renamedMerges = [
+  { canonical: "Gabriella Ismailinow", aliases: ["Gabriella Nassimiha"] },
+  { canonical: "Karen Koren", aliases: ["Karen Karmely"] },
+  { canonical: "Kayla Gorjian", aliases: ["Kayla Hakimian"] },
+  { canonical: "Anna Carmili", aliases: ["Anna Carmi"] },
+  { canonical: "Charlotte Kamali", aliases: ["Charlotte Dilmanian"] },
+];
+const renamedArticles = [
+  { title: "Exercise", authors: "Gabriella Ismailinow", issue: 105, date: "2025-02-01T05:00:00.000Z", page_start: 28, summary: "", topics: "", section: "feature-editorials" },
+  { title: "Fashion", authors: "Karen Koren & Sarah Hakimian", issue: 64, date: "1999-04-01T05:00:00.000Z", page_start: 15, summary: "", topics: "", section: "feature-editorials" },
+  { title: "Picky", authors: "Karen Koren", issue: 104, date: "2024-04-01T04:00:00.000Z", page_start: 54, summary: "", topics: "", section: "feature-editorials" },
+  { title: "Year-end", authors: "Kayla Gorjian", issue: 103, date: "2023-10-01T04:00:00.000Z", page_start: 24, summary: "", topics: "", section: "community-updates" },
+  { title: "Sisterhood", authors: "Anna Carmili", issue: 57, date: "1997-07-01T04:00:00.000Z", page_start: 4, summary: "", topics: "", section: "community-updates" },
+  { title: "Sisterhood again", authors: "Anna Carmili", issue: 59, date: "1998-01-01T05:00:00.000Z", page_start: 4, summary: "", topics: "", section: "community-updates" },
+  { title: "Trip", authors: "Charlotte Kamali", issue: 103, date: "2023-10-01T04:00:00.000Z", page_start: 27, summary: "", topics: "", section: "community-updates" },
+];
+const renamed = contributorsFromCatalog(renamedArticles, renamedMerges);
+assert.deepEqual(renamed.map((person) => person.name), [
+  "Anna Carmili",
+  "Kayla Gorjian",
+  "Sarah Hakimian",
+  "Gabriella Ismailinow",
+  "Charlotte Kamali",
+  "Karen Koren",
+]);
+assert.equal(renamed.find((person) => person.name === "Karen Koren")?.count, 2);
+assert.equal(renamed.find((person) => person.name === "Anna Carmili")?.count, 2);
+assert.equal(renamed.find((person) => person.slug === "carmi-anna"), undefined);
+assert.equal(neeLabel("Dilmanian"), "née Dilmanian");
+const byOld = searchEntities(renamedArticles, { q: "Gabriella Nassimiha", merges: renamedMerges, maidens: [{ slug: "ismailinow-gabriella", maidenName: "Nassimiha" }] });
+assert.deepEqual(byOld.people.map((person) => person.name), ["Gabriella Ismailinow"]);
+const bylines = articleAuthors("Karen Koren & Sarah Hakimian & Blanche Zabihi", "koren-karen;hakimian-sarah;zabihi-blanxe");
+assert.equal(bylines?.[0]?.name, "Karen Koren");
+assert.equal(bylines?.[0]?.slug, "koren-karen");
+assert.equal(articleAuthors("Dr. Justin Loloi", "loloi-justin")?.[0]?.name, "Dr. Justin Loloi");
+assert.equal(articleAuthors("Patrick Ryder", "ryder-patrick")?.[0]?.name, "Commissioner Patrick Ryder");
+assert.equal(articleAuthors("Dr. Ariel Nassim", "nassim-ariel")?.[0]?.name, "Dr. Ariel Nassim");
+const titled = contributorsFromCatalog(
+  [
+    { title: "Infertility", authors: "Dr. Justin Loloi", issue: 107, date: "2026-06-01T04:00:00.000Z", page_start: 58, summary: "", topics: "", section: "feature-editorials" },
+    { title: "Safety", authors: "Patrick Ryder", issue: 103, date: "2023-10-01T04:00:00.000Z", page_start: 39, summary: "", topics: "", section: "community-updates" },
+  ],
+  [],
+);
+assert.equal(titled.find((person) => person.slug === "loloi-justin")?.name, "Dr. Justin Loloi");
+assert.equal(titled.find((person) => person.slug === "ryder-patrick")?.name, "Commissioner Patrick Ryder");
+const titledSearch = searchEntities(
+  [
+    { title: "Infertility", authors: "Dr. Justin Loloi", issue: 107, date: "2026-06-01T04:00:00.000Z", page_start: 58, summary: "", topics: "", section: "feature-editorials", contributor_slugs: "loloi-justin" },
+  ],
+  { q: "Justin Loloi" },
+);
+assert.deepEqual(titledSearch.people.map((person) => person.name), ["Dr. Justin Loloi"]);
+const lawrence = searchEntities(
+  [
+    { title: "A", authors: "Larry Levian", issue: 25, date: "1990-01-01T05:00:00.000Z", page_start: 9, summary: "", topics: "", section: "feature-editorials" },
+    { title: "B", authors: "Larry Levian", issue: 26, date: "1990-04-01T04:00:00.000Z", page_start: 6, summary: "", topics: "", section: "feature-editorials" },
+    { title: "C", authors: "Larry Levian", issue: 36, date: "1992-01-01T05:00:00.000Z", page_start: 9, summary: "", topics: "", section: "feature-editorials" },
+    { title: "D", authors: "Larry Levian", issue: 44, date: "1994-01-01T05:00:00.000Z", page_start: 8, summary: "", topics: "", section: "feature-editorials" },
+  ],
+  { q: "Lawrence Levian", merges: [{ canonical: "Larry Levian", aliases: ["Lawrence Levian"] }] },
+);
+assert.deepEqual(lawrence.people.map((person) => person.name), ["Larry Levian"]);
+assert.equal(lawrence.people[0]?.count, 4);
+assert.equal(publicAccountName({ displayName: "Adam Etessami", email: "adam@example.com" }), "Adam Etessami");
+assert.equal(publicAccountName({ displayName: "  ", email: "ada.m@example.com" }), "ada.m");
+assert.equal(publicAccountName({ email: null, name: null }), "Member");
 assert.equal(contributorsFromCatalog([{ title: "Permit", authors: "Time Value", issue: 45, date: "1994-07-01T04:00:00.000Z", page_start: 1, summary: "", topics: "" }]).length, 0);
 
 console.log("megillah-sections tests passed");

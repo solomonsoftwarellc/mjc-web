@@ -10,6 +10,14 @@
     { "name": "Laleh Zar", "slug": "zar-laleh", "maidenName": "Asher" },
     { "name": "Natascha Shaer", "slug": "shaer-natasxa", "maidenName": "Nassimi" },
     { "name": "Ella Aziz", "slug": "aziz-ella", "maidenName": "Hakimian" },
-    { "name": "Pamela Kashanian", "slug": "kashanian-pamela", "maidenName": "Kashi" }
+    { "name": "Pamela Kashanian", "slug": "kashanian-pamela", "maidenName": "Kashi" },
+    { "name": "Gabriella Ismailinow", "slug": "ismailinow-gabriella", "maidenName": "Nassimiha" },
+    { "name": "Karen Koren", "slug": "koren-karen", "maidenName": "Karmely" },
+    { "name": "Kayla Gorjian", "slug": "gorjian-kayla", "maidenName": "Hakimian" },
+    { "name": "Charlotte Kamali", "slug": "kamali-xarlotte", "maidenName": "Dilmanian" },
+    { "name": "Caroline Namdar", "slug": "namdar-caroline", "maidenName": "Etessami" },
+    { "name": "Sofia Hadjibay", "slug": "hadjibay-sofia", "maidenName": "Ijadi" },
+    { "name": "Odelia Namdar", "slug": "namdar-odelia", "maidenName": "Hakimi" },
+    { "name": "Blanche Nassim", "slug": "nassim-blanxe", "maidenName": "Zabihi" }
   ]
 }

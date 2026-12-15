@@ -39,6 +39,16 @@ const maidens = [
   { name: "Natascha Shaer", maiden: "Nassimi", aliases: [] as string[] },
   { name: "Ella Aziz", maiden: "Hakimian", aliases: ["Ella Hakimian"] },
   { name: "Pamela Kashanian", maiden: "Kashi", aliases: ["Pamela Kashi"] },
+  { name: "Gabriella Ismailinow", maiden: "Nassimiha", aliases: ["Gabriella Nassimiha"] },
+  { name: "Karen Koren", maiden: "Karmely", aliases: ["Karen Karmely"] },
+  { name: "Kayla Gorjian", maiden: "Hakimian", aliases: ["Kayla Hakimian"] },
+  { name: "Charlotte Kamali", maiden: "Dilmanian", aliases: ["Charlotte Dilmanian"] },
+  { name: "Anna Carmili", maiden: "", aliases: ["Anna Carmi"] },
+  { name: "Caroline Namdar", maiden: "Etessami", aliases: ["Caroline Etessami"] },
+  { name: "Sofia Hadjibay", maiden: "Ijadi", aliases: ["Sofia Ijadi"] },
+  { name: "Larry Levian", maiden: "", aliases: ["Lawrence Levian"] },
+  { name: "Odelia Namdar", maiden: "Hakimi", aliases: ["Odelia Hakimi"] },
+  { name: "Blanche Nassim", maiden: "Zabihi", aliases: ["Blanche Zabihi"] },
 ];
 
 for (const person of maidens) {

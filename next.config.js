@@ -29,6 +29,56 @@ const config = {
         destination: "/megillah/contributors/kashanian-pamela",
         permanent: true,
       },
+      {
+        source: "/megillah/contributors/nassimiha-gabriella",
+        destination: "/megillah/contributors/ismailinow-gabriella",
+        permanent: true,
+      },
+      {
+        source: "/megillah/contributors/karmely-karen",
+        destination: "/megillah/contributors/koren-karen",
+        permanent: true,
+      },
+      {
+        source: "/megillah/contributors/hakimian-kayla",
+        destination: "/megillah/contributors/gorjian-kayla",
+        permanent: true,
+      },
+      {
+        source: "/megillah/contributors/carmi-anna",
+        destination: "/megillah/contributors/carmili-anna",
+        permanent: true,
+      },
+      {
+        source: "/megillah/contributors/dilmanian-xarlotte",
+        destination: "/megillah/contributors/kamali-xarlotte",
+        permanent: true,
+      },
+      {
+        source: "/megillah/contributors/etessami-caroline",
+        destination: "/megillah/contributors/namdar-caroline",
+        permanent: true,
+      },
+      {
+        source: "/megillah/contributors/ijadi-sofia",
+        destination: "/megillah/contributors/hadjibay-sofia",
+        permanent: true,
+      },
+      {
+        source: "/megillah/contributors/levian-lawrence",
+        destination: "/megillah/contributors/levian-larry",
+        permanent: true,
+      },
+      {
+        source: "/megillah/contributors/hakimi-odelia",
+        destination: "/megillah/contributors/namdar-odelia",
+        permanent: true,
+      },
+      {
+        source: "/megillah/contributors/zabihi-blanxe",
+        destination: "/megillah/contributors/nassim-blanxe",
+        permanent: true,
+      },
     ];
   },
   async rewrites() {

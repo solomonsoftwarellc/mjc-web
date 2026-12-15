@@ -140,6 +140,9 @@ const DISPLAY_NAMES: Record<string, string> = {
   "livi-mixael": "Rabbi Michael Livi",
   "bitton-yosef": "Rabbi Yosef Bitton",
   "aziz-mosheh": "Rabbi Mosheh Aziz",
+  "loloi-justin": "Dr. Justin Loloi",
+  "nassim-ariel": "Dr. Ariel Nassim",
+  "ryder-patrick": "Commissioner Patrick Ryder",
 };
 
 export function displayNameForSlug(slug: string | undefined, fallback: string): string {
