@@ -39,7 +39,7 @@ const maidens = [
   { name: "Natascha Shaer", maiden: "Nassimi", aliases: [] as string[] },
   { name: "Ella Aziz", maiden: "Hakimian", aliases: ["Ella Hakimian"] },
   { name: "Pamela Kashanian", maiden: "Kashi", aliases: ["Pamela Kashi"] },
-  { name: "Gabriella Ismailinow", maiden: "Nassimiha", aliases: ["Gabriella Nassimiha"] },
+  { name: "Gabriella Ismaili", maiden: "Nassimiha", aliases: ["Gabriella Nassimiha", "Gabriella Ismailinow"] },
   { name: "Karen Koren", maiden: "Karmely", aliases: ["Karen Karmely"] },
   { name: "Kayla Gorjian", maiden: "Hakimian", aliases: ["Kayla Hakimian"] },
   { name: "Charlotte Kamali", maiden: "Dilmanian", aliases: ["Charlotte Dilmanian"] },
