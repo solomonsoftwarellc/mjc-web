@@ -67,6 +67,7 @@ export function classifySection(article: Classifiable & { pageText?: string }): 
   const photoWords = PHOTO_RE.test(title) || (letters > 0 && PHOTO_RE.test(opening.slice(0, 180)));
   const eventTitle = PHOTO_EVENT_RE.test(title) && !/\?|\bhow to\b|\bproblem\b|\brecap\b/i.test(title) && title.split(/\s+/).length <= 10;
   const thinEvent = letters > 0 && letters < 900 && PHOTO_EVENT_RE.test(opening.slice(0, 220));
+  if (/bar mitzvah in jerusalem/i.test(title) && !/\brecap\b/i.test(title)) return "photos";
   if (photoWords || eventTitle || thinEvent || (trip && (photoWords || (letters > 0 && letters < 550)))) return "photos";
   if (trip) return "community-updates";
 
@@ -83,8 +84,69 @@ export function classifySection(article: Classifiable & { pageText?: string }): 
   return "feature-editorials";
 }
 
+export const PHOTO_GROUPS = [
+  { slug: "myc-purim", name: "MYC Purim Party" },
+  { slug: "jamaati", name: "Bat Mitzvah Jamaati" },
+  { slug: "bar-mitzvah-trip", name: "Israel Bar Mitzvah Trip" },
+  { slug: "discovery-trip", name: "Israel Discovery Trip" },
+  { slug: "seneca", name: "MYC Seneca Trip" },
+  { slug: "winter-trip", name: "MYC Winter Trip" },
+  { slug: "other", name: "Other photos" },
+] as const;
+
+export type PhotoGroupSlug = (typeof PHOTO_GROUPS)[number]["slug"];
+
+/** Years read off the photo page when they are not the issue’s release year. */
+const PHOTO_YEAR_ON_PAGE: Record<string, number> = {
+  "100:21": 2019,
+  "102:22": 2022,
+  "103:31": 2023,
+  "104:37": 2023,
+  "105:37": 2024,
+  "107:38": 2025,
+};
+
+const PHOTO_GROUP_ON_PAGE: Record<string, PhotoGroupSlug> = {
+  "100:21": "myc-purim",
+};
+
+export function photoGroupOf(title: string, issue?: number, page?: number): PhotoGroupSlug {
+  const forced = issue != null && page != null ? PHOTO_GROUP_ON_PAGE[`${issue}:${page}`] : undefined;
+  if (forced) return forced;
+  const text = title.replace(/\s+/g, " ");
+  if (/purim\s+(party|carnival)/i.test(text) && /\bmyc\b|friendship circle/i.test(text)) return "myc-purim";
+  if (/jamaati/i.test(text)) return "jamaati";
+  if (/bar mitzvah/i.test(text) && /jerusalem|israel/i.test(text) && !/\brecap\b/i.test(text)) return "bar-mitzvah-trip";
+  if (/discovery trip/i.test(text) && /photo|gallery/i.test(text)) return "discovery-trip";
+  if (/seneca/i.test(text) || /myc summer trip/i.test(text)) return "seneca";
+  if (/winter trip|s['’]?winter/i.test(text)) return "winter-trip";
+  return "other";
+}
+
+export function photoGroupName(slug: string): string {
+  return PHOTO_GROUPS.find((group) => group.slug === slug)?.name ?? "Other photos";
+}
+
+/** A year printed on the title or the photo page. Otherwise the issue’s release year. */
+export function photoYearOf(title: string, issueDate: string | null | undefined, issue?: number, page?: number): number | null {
+  const printed = issue != null && page != null ? PHOTO_YEAR_ON_PAGE[`${issue}:${page}`] : undefined;
+  if (printed) return printed;
+  const inTitle = title.match(/\b(?:19|20)\d{2}\b/g);
+  const fromTitle = inTitle?.[inTitle.length - 1];
+  if (fromTitle) return Number(fromTitle);
+  if (!issueDate) return null;
+  const year = new Date(issueDate).getUTCFullYear();
+  return Number.isFinite(year) ? year : null;
+}
+
 export type IssueAuthor = { name: string; slug?: string };
-export type IssuePiece = { title: string; page: number; authors?: IssueAuthor[] };
+export type IssuePiece = {
+  title: string;
+  page: number;
+  authors?: IssueAuthor[];
+  photoGroup?: PhotoGroupSlug;
+  photoYear?: number | null;
+};
 
 const ORG_BYLINE = /staff|committee|board|council|sisterhood|\bmyc\b|editorial|branches of bracha|fake editor|synagogue|organization|umjca|kanissa/i;
 
@@ -116,14 +178,21 @@ export type IssueSectionGroup = {
 };
 
 export function sectionsForIssue(
-  articles: { title: string; page_start: number; section?: string; authors?: string; contributor_slugs?: string }[],
+  articles: { title: string; page_start: number; section?: string; authors?: string; contributor_slugs?: string; date?: string | null; issue?: number }[],
 ): IssueSectionGroup[] {
   const groups = new Map<string, IssuePiece[]>();
   for (const article of articles) {
     const slug = article.section && isSectionSlug(article.section) ? article.section : "community-updates";
     const list = groups.get(slug) ?? [];
     const authors = articleAuthors(article.authors, article.contributor_slugs);
-    list.push(authors ? { title: article.title, page: article.page_start, authors } : { title: article.title, page: article.page_start });
+    const piece: IssuePiece = authors
+      ? { title: article.title, page: article.page_start, authors }
+      : { title: article.title, page: article.page_start };
+    if (slug === "photos") {
+      piece.photoGroup = photoGroupOf(article.title, article.issue, article.page_start);
+      piece.photoYear = photoYearOf(article.title, article.date, article.issue, article.page_start);
+    }
+    list.push(piece);
     groups.set(slug, list);
   }
   return SECTIONS.flatMap((section) => {

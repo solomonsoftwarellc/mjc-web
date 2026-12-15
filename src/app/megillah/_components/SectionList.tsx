@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import type { IssueSectionGroup } from "~/lib/megillah-sections";
+import { photoGroupName, type IssueSectionGroup } from "~/lib/megillah-sections";
 
 export default function SectionList({ issue, sections }: { issue: number; sections: IssueSectionGroup[] }) {
   const [open, setOpen] = useState<string | null>(null);
@@ -54,6 +54,12 @@ export default function SectionList({ issue, sections }: { issue: number; sectio
                       )}
                     </span>
                   ))}
+                </span>
+              )}
+              {piece.photoGroup && (
+                <span className="mt-0.5 block text-xs text-muted-foreground">
+                  {photoGroupName(piece.photoGroup)}
+                  {piece.photoYear ? ` · ${piece.photoYear}` : ""}
                 </span>
               )}
               <span className="text-muted-foreground"> · p. {piece.page}</span>

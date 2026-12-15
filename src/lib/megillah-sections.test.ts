@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { classifySection, personQueryMatches, searchEntities } from "./megillah-sections";
+import { classifySection, personQueryMatches, photoGroupOf, photoYearOf, searchEntities } from "./megillah-sections";
 import { contributorsFromCatalog } from "./megillah-contributors";
 
 const articles = [
@@ -61,6 +61,23 @@ assert.equal(classifySection({ title: "Fake Letters to the Fake Editor" }), "hum
 assert.equal(classifySection({ title: "The Party Problem: How to Remake Mashadi Weddings?" }), "feature-editorials");
 assert.equal(classifySection({ title: "Youth Committee Report" }), "community-updates");
 assert.equal(classifySection({ title: "MYC Winter Trip Photos" }), "photos");
+assert.equal(classifySection({ title: "Community Bar Mitzvah in Jerusalem" }), "photos");
+assert.equal(classifySection({ title: "Community Bar Mitzvah Trip Recap" }), "community-updates");
+assert.equal(photoGroupOf("MYC Winter Trip Photos"), "winter-trip");
+assert.equal(photoGroupOf("MYC S'winter Trip to Greek Peak"), "winter-trip");
+assert.equal(photoGroupOf("MYC Purim Party"), "myc-purim");
+assert.equal(photoGroupOf("MYC & Friendship Circle Purim Carnival Photos"), "myc-purim");
+assert.equal(photoGroupOf("Gallery: Bat Mitzvah Jamaati: August 2022"), "jamaati");
+assert.equal(photoGroupOf("Community Bar Mitzvah in Jerusalem"), "bar-mitzvah-trip");
+assert.equal(photoGroupOf("MYC Israel Discovery Trip Photos"), "discovery-trip");
+assert.equal(photoGroupOf("Recap of the 2025 Israel Discovery Trip"), "other");
+assert.equal(photoGroupOf("MYC Summer Trip: Camp Seneca"), "seneca");
+assert.equal(photoGroupOf("Senior Club Picnic"), "other");
+assert.equal(photoYearOf("Gallery: Bat Mitzvah Jamaati: August 2022", "2022-09-01T04:00:00.000Z"), 2022);
+assert.equal(photoYearOf("MYC Summer Trip", "2023-04-01T04:00:00.000Z", 102, 22), 2022);
+assert.equal(photoYearOf("Community Bar Mitzvah in Jerusalem", "2025-02-01T05:00:00.000Z", 105, 37), 2024);
+assert.equal(photoYearOf("Bat Mitzvah Jamaati", "2026-06-01T04:00:00.000Z", 107, 38), 2025);
+assert.equal(photoYearOf("MYC Winter Trip", "2026-06-01T04:00:00.000Z", 107, 50), 2026);
 
 const ellaArticles = [
   { title: "March For Israel in Washington D.C.", authors: "Ella Hakimian", issue: 104, date: "2024-04-01T04:00:00.000Z", page_start: 28, summary: "", topics: "", section: "israel-news" },
