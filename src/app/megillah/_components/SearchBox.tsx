@@ -51,16 +51,16 @@ export default function SearchBox({ initialQuery = "", className = "" }: { initi
         <label htmlFor="megillah-search" className="eyebrow text-[10px] text-brand">
           Search the archive
         </label>
-        <div className="mt-2 flex gap-2">
+        <div className="mt-2 flex flex-col gap-2 sm:flex-row">
           <input
             id="megillah-search"
             value={q}
             onChange={(event) => setQ(event.target.value)}
-            placeholder="A person, article, section, or issue number"
+            placeholder="Name, title, or issue"
             autoComplete="off"
-            className="h-12 min-w-0 flex-1 rounded-md border border-input bg-background px-4 font-serif text-lg"
+            className="h-12 w-full rounded-md border border-input bg-background px-4 font-serif text-lg"
           />
-          <button type="submit" className="h-12 rounded-md bg-primary px-5 font-sans text-sm text-primary-foreground">
+          <button type="submit" className="h-12 w-full rounded-md bg-primary px-5 font-sans text-sm text-primary-foreground sm:w-auto">
             Search
           </button>
         </div>

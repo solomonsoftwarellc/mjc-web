@@ -59,7 +59,7 @@ export default function IssueExperience({
       <header className="mt-4 flex flex-col items-center gap-6 text-center sm:flex-row sm:items-end sm:text-left">
         {thumbnailUrl && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={thumbnailUrl} alt="" className="w-28 shadow-md ring-1 ring-border" />
+          <img src={thumbnailUrl} alt="" className="hidden w-28 shadow-md ring-1 ring-border sm:block" />
         )}
         <div className="flex-1">
           <h1 className="font-serif text-5xl">Issue {issue}</h1>
