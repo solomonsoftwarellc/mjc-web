@@ -20,6 +20,7 @@ export default function IssueCardBody({
   coverWidth = "7.25rem",
   coverWidthSm = "11.5rem",
   onOpenPiece,
+  showContents = false,
 }: {
   issue: number;
   sections: IssueSectionGroup[];
@@ -29,9 +30,12 @@ export default function IssueCardBody({
   coverWidthSm?: string;
   /** When set, clicking an article calls this instead of linking to the issue page (used on the issue page to jump the viewer). */
   onOpenPiece?: (page: number) => void;
+  /** Render every section's articles in the first HTML, not only after a click. */
+  showContents?: boolean;
 }) {
-  const [open, setOpen] = useState<string | null>(null);
+  const [open, setOpen] = useState<string | null>(showContents ? sections[0]?.slug ?? null : null);
   const active = sections.find((section) => section.slug === open) ?? null;
+  const listed = showContents ? sections : active ? [active] : [];
   const vars = { "--cover-w": coverWidth, "--cover-w-sm": coverWidthSm } as React.CSSProperties;
   return (
     <div className="megillah-issue-layout" style={vars}>
@@ -68,11 +72,13 @@ export default function IssueCardBody({
         </div>
       )}
       </div>
-      {active && (
-        <div id={`issue-${issue}-category`} className="megillah-issue-panel">
-          <p className="font-sans text-xs font-semibold uppercase tracking-wide" style={{ color: INK }}>{active.name}</p>
-          <ul className="mt-1 max-h-72 overflow-auto rounded-sm border border-black/15 bg-white/80">
-            {active.pieces.map((piece) => (
+      {listed.length > 0 && (
+        <div id={`issue-${issue}-category`} className="megillah-issue-panel space-y-4">
+          {listed.map((section) => (
+          <div key={section.slug}>
+          <p className="font-sans text-xs font-semibold uppercase tracking-wide" style={{ color: INK }}>{section.name}</p>
+          <ul className={`mt-1 rounded-sm border border-black/15 bg-white/80 ${showContents ? "" : "max-h-72 overflow-auto"}`}>
+            {section.pieces.map((piece) => (
               <li
                 key={`${piece.page}-${piece.title}`}
                 className="border-b border-black/10 px-3 py-2 font-sans text-[13px] leading-snug text-black last:border-b-0"
@@ -123,6 +129,8 @@ export default function IssueCardBody({
               </li>
             ))}
           </ul>
+          </div>
+          ))}
         </div>
       )}
       {actions && <div className="megillah-issue-foot">{actions}</div>}

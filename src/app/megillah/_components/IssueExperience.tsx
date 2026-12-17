@@ -174,6 +174,7 @@ export default function IssueExperience({
           <IssueCardBody
             issue={issue}
             sections={sections}
+            showContents
             onOpenPiece={(page) => {
               setPageNote(page);
               const url = new URL(window.location.href);
