@@ -169,7 +169,8 @@ export default function BookViewer({
   }, []);
 
   useEffect(() => {
-    setZoom(full ? ZOOM_DEFAULT : 100);
+    const narrow = window.matchMedia("(max-width: 699px)").matches;
+    setZoom(full ? (narrow ? 100 : ZOOM_DEFAULT) : 100);
     if (full) setBar(true);
   }, [full]);
 
@@ -488,7 +489,7 @@ export default function BookViewer({
       <div
         className={
           full
-            ? `pointer-events-none fixed inset-x-0 bottom-0 z-50 flex flex-nowrap items-center justify-center gap-1 bg-black/55 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] font-sans text-sm text-white backdrop-blur transition-opacity duration-200 ${
+            ? `pointer-events-none fixed inset-x-0 bottom-0 z-50 flex max-h-[40%] flex-wrap items-center justify-center gap-1 overflow-y-auto bg-black/70 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] font-sans text-xs text-white backdrop-blur transition-opacity duration-200 sm:text-sm ${
                 bar ? "pointer-events-auto opacity-100" : "opacity-0"
               }`
             : "mx-auto mt-4 flex max-w-3xl flex-wrap items-center justify-center gap-2 font-sans text-sm"
@@ -500,17 +501,18 @@ export default function BookViewer({
           if (full) scheduleHideBar();
         }}
       >
-        <button type="button" className="h-11 rounded-md border border-current/20 px-4" onClick={prev} disabled={page <= 1}>
-          Previous
+        <button type="button" className="h-10 shrink-0 rounded-md border border-current/20 px-2 sm:h-11 sm:px-4" onClick={prev} disabled={page <= 1}>
+          <span className="sm:hidden">Prev</span>
+          <span className="hidden sm:inline">Previous</span>
         </button>
-        <p className="eyebrow min-w-[10rem] text-center" aria-live="polite">
+        <p className="eyebrow min-w-0 px-1 text-center sm:min-w-[10rem]" aria-live="polite">
           {label}
         </p>
-        <button type="button" className="h-11 rounded-md border border-current/20 px-4" onClick={next} disabled={(shown[shown.length - 1] ?? page) >= pageCount}>
+        <button type="button" className="h-10 shrink-0 rounded-md border border-current/20 px-2 sm:h-11 sm:px-4" onClick={next} disabled={(shown[shown.length - 1] ?? page) >= pageCount}>
           Next
         </button>
         <form
-          className="flex items-center gap-2"
+          className={`${full ? "hidden sm:flex" : "flex"} items-center gap-2`}
           onSubmit={(event) => {
             event.preventDefault();
             const target = Number(jump);
@@ -531,18 +533,30 @@ export default function BookViewer({
             Go
           </button>
         </form>
-        <button type="button" className="h-11 rounded-md border border-current/20 px-4" onClick={toggleFull}>
-          {full ? "Exit full screen" : "Full screen"}
+        <button type="button" className="h-10 shrink-0 rounded-md border border-current/20 px-2 sm:h-11 sm:px-4" onClick={toggleFull}>
+          {full ? (
+            <>
+              <span className="sm:hidden">Exit</span>
+              <span className="hidden sm:inline">Exit full screen</span>
+            </>
+          ) : (
+            "Full screen"
+          )}
         </button>
         {full && (
           <>
-            <button type="button" className="h-11 rounded-md border border-current/20 px-3" onClick={() => setZoom((value) => clampZoom(value - ZOOM_STEP))} aria-label="Zoom out">
+            <button type="button" className="h-10 shrink-0 rounded-md border border-current/20 px-3 sm:h-11" onClick={() => setZoom((value) => clampZoom(value - ZOOM_STEP))} aria-label="Zoom out">
               −
             </button>
-            <button type="button" className="h-11 min-w-[4.5rem] rounded-md border border-current/20 px-3" onClick={() => setZoom(ZOOM_DEFAULT)} aria-label="Reset zoom">
+            <button
+              type="button"
+              className="h-10 min-w-[3.5rem] shrink-0 rounded-md border border-current/20 px-2 sm:h-11 sm:min-w-[4.5rem] sm:px-3"
+              onClick={() => setZoom(window.matchMedia("(max-width: 699px)").matches ? 100 : ZOOM_DEFAULT)}
+              aria-label="Reset zoom"
+            >
               {zoom}%
             </button>
-            <button type="button" className="h-11 rounded-md border border-current/20 px-3" onClick={() => setZoom((value) => clampZoom(value + ZOOM_STEP))} aria-label="Zoom in">
+            <button type="button" className="h-10 shrink-0 rounded-md border border-current/20 px-3 sm:h-11" onClick={() => setZoom((value) => clampZoom(value + ZOOM_STEP))} aria-label="Zoom in">
               +
             </button>
           </>
@@ -571,9 +585,11 @@ function FitStage({
   aspect?: number;
   children: ReactNode;
 }) {
-  const margin = 28;
+  const narrow = viewport.w > 0 && viewport.w < 700;
+  const margin = narrow ? 8 : 28;
+  const barReserve = narrow ? 76 : 0;
   const availW = Math.max(1, viewport.w - margin * 2);
-  const availH = Math.max(1, viewport.h - margin * 2);
+  const availH = Math.max(1, viewport.h - margin * 2 - barReserve);
   const aspect = aspectProp ?? 0.78 * pages;
   let fitH = availH;
   let fitW = fitH * aspect;
@@ -584,7 +600,10 @@ function FitStage({
   const width = Math.max(1, Math.round((fitW * zoom) / 100));
   const height = Math.max(1, Math.round((fitH * zoom) / 100));
   return (
-    <div className="flex min-h-full min-w-full items-center justify-center">
+    <div
+      className="flex min-h-full min-w-full items-center justify-center"
+      style={narrow ? { paddingBottom: barReserve } : undefined}
+    >
       <div className="flex shrink-0 items-center justify-center" style={{ width, height }}>
         {children}
       </div>
