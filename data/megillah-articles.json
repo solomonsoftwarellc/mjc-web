@@ -3866,6 +3866,20 @@
       "confidence": "medium"
     },
     {
+      "article_id": "58-p2-to-be-a-zionist",
+      "issue": 58,
+      "date": "1997-10-01T04:00:00.000Z",
+      "page_start": 2,
+      "page_end": 2,
+      "title": "To Be a Zionist",
+      "authors": "Mehran Etessami",
+      "contributor_slugs": "etessami-mehran",
+      "topics": "",
+      "section": "feature-editorials",
+      "summary": "",
+      "confidence": "high"
+    },
+    {
       "article_id": "58-p7-delivered-a-farewell-speech-he-mentioned",
       "issue": 58,
       "date": "1997-10-01T04:00:00.000Z",
@@ -4004,6 +4018,20 @@
       "section": "feature-editorials",
       "summary": "",
       "confidence": "medium"
+    },
+    {
+      "article_id": "60-p2-strengthening-zionism-in-the-community",
+      "issue": 60,
+      "date": "1998-04-01T05:00:00.000Z",
+      "page_start": 2,
+      "page_end": 2,
+      "title": "Strengthening Zionism in the Community As Israel Turns Fifty",
+      "authors": "Farrokh Dilmanian",
+      "contributor_slugs": "dilmanian-farrox",
+      "topics": "",
+      "section": "feature-editorials",
+      "summary": "",
+      "confidence": "high"
     },
     {
       "article_id": "60-p4-bar-mitzvah-1997-t-it-a-gee-rae",
