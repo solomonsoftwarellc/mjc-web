@@ -108,6 +108,8 @@ const PHOTO_YEAR_ON_PAGE: Record<string, number> = {
 
 const PHOTO_GROUP_ON_PAGE: Record<string, PhotoGroupSlug> = {
   "100:21": "myc-purim",
+  "108:42": "discovery-trip",
+  "108:45": "seneca",
 };
 
 export function photoGroupOf(title: string, issue?: number, page?: number): PhotoGroupSlug {

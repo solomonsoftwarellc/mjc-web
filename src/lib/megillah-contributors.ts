@@ -143,6 +143,7 @@ const DISPLAY_NAMES: Record<string, string> = {
   "aziz-mosheh": "Rabbi Mosheh Aziz",
   "loloi-justin": "Dr. Justin Loloi",
   "nassim-ariel": "Dr. Ariel Nassim",
+  "hakimi-mathew": "Dr. Mathew Hakimi",
   "ryder-patrick": "Commissioner Patrick Ryder",
 };
 
