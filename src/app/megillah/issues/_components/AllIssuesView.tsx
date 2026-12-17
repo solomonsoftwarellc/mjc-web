@@ -6,7 +6,6 @@ import type { CSSProperties } from "react";
 import { decadeSlug } from "~/lib/megillah-public";
 import { issueCardStyle } from "~/lib/megillah-accent";
 import DecadeBar from "../../_components/DecadeBar";
-import IssueCornerLabel from "../../_components/IssueCornerLabel";
 
 const STORAGE_KEY = "megillah-issues-view";
 
@@ -61,34 +60,60 @@ export default function AllIssuesView({
     <div className="mt-10">
       {labels.length > 0 && <DecadeBar labels={labels} end={toggle} />}
       <div className={view === "grid" ? "lg:hidden" : ""}>{list}</div>
-      <div className={view === "grid" ? "hidden lg:block" : "hidden"}>
-        {groups.map((group) => (
-          <section key={group.label} id={`decade-${decadeSlug(group.label)}-grid`} aria-label={group.label} className="scroll-mt-20 pt-12">
-            <h2 className="megillah-rule font-serif text-4xl">{group.label}</h2>
-            <ul className="mt-6 grid grid-cols-4 gap-x-5 gap-y-8 xl:grid-cols-5 2xl:grid-cols-6">
-              {group.issues.map((issue) => (
-                <li key={issue.id}>
-                  <Link
-                    href={`/megillah/${issue.issue}`}
-                    className="relative block pt-3"
-                    style={issueCardStyle(issue.accent) as CSSProperties}
-                  >
-                    <IssueCornerLabel issue={issue.issue} date={issue.date} />
-                    <span className="block overflow-hidden bg-[#f6f1e6] shadow-sm ring-1 ring-border">
-                      {issue.thumbnailUrl ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={issue.thumbnailUrl} alt={`Cover of issue ${issue.issue}`} className="block h-auto w-full" />
-                      ) : (
-                        <span className="flex aspect-[3/4] items-center justify-center font-serif text-3xl">{issue.issue}</span>
-                      )}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+      <div className={view === "grid" ? "hidden lg:ml-[calc(50%-50vw)] lg:block lg:w-screen lg:px-10" : "hidden"}>
+        <ul className="mt-8 grid grid-cols-4 gap-x-6 gap-y-10 xl:grid-cols-5 2xl:grid-cols-6">
+          {groups.flatMap((group) =>
+            group.issues.map((issue, index) => (
+              <li
+                key={issue.id}
+                id={index === 0 ? `decade-${decadeSlug(group.label)}-grid` : undefined}
+                className="scroll-mt-28"
+              >
+                <Link href={`/megillah/${issue.issue}`} className="block">
+                  <span className="block aspect-[3/4] w-full border border-black/10 bg-[#f6f1e6]">
+                    {issue.thumbnailUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={issue.thumbnailUrl}
+                        alt={`Cover of issue ${issue.issue}`}
+                        className="h-full w-full object-contain"
+                      />
+                    ) : (
+                      <span className="flex h-full items-center justify-center font-serif text-3xl">{issue.issue}</span>
+                    )}
+                  </span>
+                  <GridCaption issue={issue.issue} date={issue.date} accent={issue.accent} />
+                </Link>
+              </li>
+            )),
+          )}
+        </ul>
       </div>
     </div>
+  );
+}
+
+/** Full-width caption under the cover. The bar matches the cover's left and right edges. */
+function GridCaption({ issue, date, accent }: { issue: number; date: Date | string | null; accent: string }) {
+  const parsed = date ? new Date(date) : null;
+  const label =
+    parsed && !Number.isNaN(parsed.getTime())
+      ? parsed.toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" })
+      : null;
+  return (
+    <span
+      className="mt-3 flex h-9 w-full items-center gap-2 overflow-hidden px-2.5 font-sans text-[13px] font-bold leading-none"
+      style={{ ...issueCardStyle(accent), background: "var(--issue-bar)", color: "var(--issue-on-bar)" } as CSSProperties}
+    >
+      <span className="shrink-0">#{issue}</span>
+      {label && (
+        <>
+          <span className="shrink-0 font-normal opacity-80" aria-hidden="true">
+            |
+          </span>
+          <span className="min-w-0 truncate">{label}</span>
+        </>
+      )}
+    </span>
   );
 }
