@@ -90,7 +90,9 @@ export default function BookViewer({
 }) {
   const [page, setPage] = useState(() => Math.min(Math.max(initialPage > 0 ? initialPage : 1, 1), Math.max(pageCount, 1)));
   const [single, setSingle] = useState(true);
-  const [full, setFull] = useState(false);
+  const [nativeFull, setNativeFull] = useState(false);
+  const [fallbackFull, setFallbackFull] = useState(false);
+  const full = nativeFull || fallbackFull;
   const [jump, setJump] = useState(String(initialPage > 0 ? initialPage : 1));
   const [leaf, setLeaf] = useState<null | { dir: "next" | "prev"; page: number }>(null);
   const [coarse, setCoarse] = useState(false);
@@ -100,6 +102,10 @@ export default function BookViewer({
   const stageRef = useRef<HTMLDivElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
+  const pinched = useRef(false);
+  const pinchStart = useRef<{ dist: number; zoom: number } | null>(null);
+  const zoomRef = useRef(zoom);
+  zoomRef.current = zoom;
   const hideBar = useRef<number | null>(null);
   const centerToken = useRef(0);
   const shouldCenter = useRef(false);
@@ -150,7 +156,8 @@ export default function BookViewer({
       const doc = document as Document & { webkitFullscreenElement?: Element | null };
       const active = document.fullscreenElement ?? doc.webkitFullscreenElement ?? null;
       const next = active === stageRef.current;
-      setFull(next);
+      setNativeFull(next);
+      if (next) setFallbackFull(false);
       if (!next) setBar(false);
     };
     document.addEventListener("fullscreenchange", onFull);
@@ -163,6 +170,7 @@ export default function BookViewer({
 
   useEffect(() => {
     setZoom(full ? ZOOM_DEFAULT : 100);
+    if (full) setBar(true);
   }, [full]);
 
   useEffect(() => {
@@ -200,6 +208,54 @@ export default function BookViewer({
       cancelled = true;
     };
   }, [spreadScan, issue, pageCount]);
+
+  useEffect(() => {
+    if (!fallbackFull) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [fallbackFull]);
+
+  useEffect(() => {
+    const node = scrollerRef.current;
+    if (!node || !full) return;
+    const distance = (a: Touch, b: Touch) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+    const onStart = (event: TouchEvent) => {
+      if (event.touches.length < 2) return;
+      const first = event.touches[0];
+      const second = event.touches[1];
+      if (!first || !second) return;
+      pinched.current = true;
+      pinchStart.current = { dist: distance(first, second), zoom: zoomRef.current };
+    };
+    const onMove = (event: TouchEvent) => {
+      const start = pinchStart.current;
+      if (!start || event.touches.length < 2) return;
+      const first = event.touches[0];
+      const second = event.touches[1];
+      if (!first || !second || start.dist <= 0) return;
+      event.preventDefault();
+      setZoom(clampZoom(Math.round((start.zoom * distance(first, second)) / start.dist)));
+    };
+    const onEnd = (event: TouchEvent) => {
+      if (event.touches.length < 2) pinchStart.current = null;
+      if (event.touches.length === 0) window.setTimeout(() => {
+        pinched.current = false;
+      }, 0);
+    };
+    node.addEventListener("touchstart", onStart, { passive: true });
+    node.addEventListener("touchmove", onMove, { passive: false });
+    node.addEventListener("touchend", onEnd);
+    node.addEventListener("touchcancel", onEnd);
+    return () => {
+      node.removeEventListener("touchstart", onStart);
+      node.removeEventListener("touchmove", onMove);
+      node.removeEventListener("touchend", onEnd);
+      node.removeEventListener("touchcancel", onEnd);
+    };
+  }, [full]);
 
   useEffect(() => {
     const node = scrollerRef.current;
@@ -257,6 +313,28 @@ export default function BookViewer({
     return () => window.removeEventListener("megillah-goto", onGoto);
   }, [go, page, pageCount]);
 
+  const toggleFull = useCallback(() => {
+    const node = stageRef.current as (HTMLElement & { webkitRequestFullscreen?: () => Promise<void> }) | null;
+    if (!node) return;
+    const doc = document as Document & { webkitFullscreenElement?: Element | null; webkitExitFullscreen?: () => Promise<void> };
+    const active = document.fullscreenElement ?? doc.webkitFullscreenElement ?? null;
+    if (active === node) {
+      const exit = document.exitFullscreen?.bind(document) ?? doc.webkitExitFullscreen?.bind(document);
+      void exit?.();
+      return;
+    }
+    if (fallbackFull) {
+      setFallbackFull(false);
+      return;
+    }
+    const request = node.requestFullscreen?.bind(node) ?? node.webkitRequestFullscreen?.bind(node);
+    if (!request) {
+      setFallbackFull(true);
+      return;
+    }
+    void request()?.catch(() => setFallbackFull(true));
+  }, [fallbackFull]);
+
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
       const target = event.target as HTMLElement | null;
@@ -275,6 +353,8 @@ export default function BookViewer({
         go(pageCount, "next");
       } else if (event.key.toLowerCase() === "f") {
         void toggleFull();
+      } else if (event.key === "Escape" && fallbackFull) {
+        setFallbackFull(false);
       } else if (full && (event.key === "+" || event.key === "=")) {
         event.preventDefault();
         setZoom((value) => clampZoom(value + ZOOM_STEP));
@@ -285,7 +365,7 @@ export default function BookViewer({
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [full, go, next, prev, pageCount]);
+  }, [fallbackFull, full, go, next, prev, pageCount, toggleFull]);
 
   function showBar() {
     setBar(true);
@@ -295,20 +375,6 @@ export default function BookViewer({
   function scheduleHideBar() {
     if (hideBar.current) window.clearTimeout(hideBar.current);
     hideBar.current = window.setTimeout(() => setBar(false), 1500);
-  }
-
-  function toggleFull() {
-    const node = stageRef.current as (HTMLElement & { webkitRequestFullscreen?: () => Promise<void> }) | null;
-    if (!node) return;
-    const doc = document as Document & { webkitFullscreenElement?: Element | null; webkitExitFullscreen?: () => Promise<void> };
-    const active = document.fullscreenElement ?? doc.webkitFullscreenElement ?? null;
-    if (active === node) {
-      const exit = document.exitFullscreen?.bind(document) ?? doc.webkitExitFullscreen?.bind(document);
-      void exit?.();
-      return;
-    }
-    const request = node.requestFullscreen?.bind(node) ?? node.webkitRequestFullscreen?.bind(node);
-    void request?.()?.catch(() => undefined);
   }
 
   const label = shown.length === 2 ? `Pages ${shown[0]}–${shown[1]} of ${pageCount}` : `Page ${shown[0] ?? 1} of ${pageCount}`;
@@ -327,7 +393,7 @@ export default function BookViewer({
       ref={stageRef}
       className={
         full
-          ? "reader-full fixed inset-0 z-50 h-screen w-screen overflow-hidden bg-[#141414] text-white"
+          ? `reader-full fixed z-50 overflow-hidden bg-[#141414] text-white ${fallbackFull ? "is-fallback" : "inset-0 h-[100dvh] w-screen"}`
           : "mt-8 md:relative md:left-1/2 md:w-screen md:max-w-[100vw] md:-translate-x-1/2"
       }
       onMouseMove={(event) => {
@@ -349,6 +415,7 @@ export default function BookViewer({
           const start = touch.current;
           const t = event.changedTouches[0];
           touch.current = null;
+          if (pinched.current || event.touches.length > 0) return;
           if (!start || !t) return;
           const target = event.target as HTMLElement | null;
           if (target?.closest("button, input, form, a")) return;
@@ -421,7 +488,7 @@ export default function BookViewer({
       <div
         className={
           full
-            ? `pointer-events-none fixed inset-x-0 bottom-0 z-50 flex flex-nowrap items-center justify-center gap-1 bg-black/55 px-2 py-2 font-sans text-sm text-white backdrop-blur transition-opacity duration-200 ${
+            ? `pointer-events-none fixed inset-x-0 bottom-0 z-50 flex flex-nowrap items-center justify-center gap-1 bg-black/55 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] font-sans text-sm text-white backdrop-blur transition-opacity duration-200 ${
                 bar ? "pointer-events-auto opacity-100" : "opacity-0"
               }`
             : "mx-auto mt-4 flex max-w-3xl flex-wrap items-center justify-center gap-2 font-sans text-sm"

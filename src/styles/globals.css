@@ -310,8 +310,16 @@
 .reader-full:fullscreen,
 .reader-full:-webkit-full-screen {
   width: 100vw;
-  height: 100vh;
+  height: 100dvh;
   background: #141414;
+}
+
+/* iOS Safari has no element fullscreen. This overlay is the same reader, inset from the notch. */
+.reader-full.is-fallback {
+  top: env(safe-area-inset-top);
+  right: env(safe-area-inset-right);
+  bottom: env(safe-area-inset-bottom);
+  left: env(safe-area-inset-left);
 }
 
 .megillah-leaf {

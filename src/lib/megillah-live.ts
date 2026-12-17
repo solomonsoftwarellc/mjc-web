@@ -106,7 +106,7 @@ async function readTopics(): Promise<TopicDef[]> {
   return loadTopics();
 }
 
-export const loadLiveCatalog = unstable_cache(readArticles, ["megillah-articles-v4"], {
+export const loadLiveCatalog = unstable_cache(readArticles, ["megillah-articles-v5"], {
   revalidate: 60,
   tags: ["megillah-catalog"],
 });
