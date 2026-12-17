@@ -4,6 +4,8 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Portrait } from "../../_components/ContributorEditor";
 import { lastName, yearsActiveLabel } from "~/lib/megillah-contributors";
+import { quickIndex } from "~/lib/quick-search";
+import { fold } from "~/lib/megillah-text";
 
 export type TopicChip = { slug: string; name: string; color: string };
 
@@ -18,6 +20,14 @@ export type ContributorRow = {
   topics: TopicChip[];
 };
 
+const indexed = new Map(quickIndex.people.map((person) => [person.slug, person]));
+
+function directoryNameMatches(person: ContributorRow, query: string): boolean {
+  const extra = indexed.get(person.slug);
+  const haystack = [person.name, person.maidenName ?? "", ...(extra?.aliases ?? []), extra?.maiden ?? ""].join(" ");
+  return fold(haystack).includes(fold(query.trim()));
+}
+
 export default function ContributorDirectory({ people }: { people: ContributorRow[] }) {
   const [query, setQuery] = useState("");
   const [letter, setLetter] = useState("");
@@ -30,8 +40,7 @@ export default function ContributorDirectory({ people }: { people: ContributorRo
     return [...found].sort();
   }, [people]);
   const shown = people.filter((person) => {
-    const name = `${person.name} ${person.maidenName ?? ""}`.toLowerCase();
-    if (query && !name.includes(query.trim().toLowerCase())) return false;
+    if (query && !directoryNameMatches(person, query)) return false;
     if (letter && lastName(person.name)[0]?.toUpperCase() !== letter) return false;
     return true;
   });

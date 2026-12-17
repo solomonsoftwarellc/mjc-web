@@ -5,7 +5,7 @@ import SearchBox from "../_components/SearchBox";
 
 export const metadata: Metadata = {
   title: "Search Megillah",
-  description: "Search people, article titles, sections, and issue numbers.",
+  description: "Find a contributor or an issue.",
 };
 
 type Search = { q?: string };
@@ -13,7 +13,7 @@ type Search = { q?: string };
 export default function SearchPage({ searchParams }: { searchParams: Search }) {
   return (
     <SiteShell archive>
-      <MegillahHeading title="Search" lede="A full name finds that person. A last name lists each person on their own." />
+      <MegillahHeading title="Search" lede="A name finds that person. An issue number opens that issue." />
       <SearchBox initialQuery={searchParams.q ?? ""} className="mt-6" />
     </SiteShell>
   );

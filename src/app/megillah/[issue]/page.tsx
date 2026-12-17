@@ -5,7 +5,7 @@ import { blurbFor, loadBundledBlurbs, loadIssueIndex } from "~/lib/megillah-data
 import { loadLiveCatalog } from "~/lib/megillah-live";
 import { formatIssueDate, storageMediaUrl } from "~/lib/megillah-public";
 import { firestoreQuery } from "~/lib/firestore-rest";
-import { getLikeCounts, getMegillah } from "~/lib/megillahs";
+import { getLikeCounts, getMegillah, listMegillahMeta } from "~/lib/megillahs";
 import SiteShell from "~/components/SiteShell";
 import IssueExperience from "../_components/IssueExperience";
 import { sectionsForIssue } from "~/lib/megillah-sections";
@@ -77,6 +77,17 @@ export default async function IssuePage({
     ? override ? override : null
     : blurbFor(issue, undefined) ?? bundled.get(issue) ?? null;
 
+  const listed = await listMegillahMeta().catch(() => []);
+  const numbers = [
+    ...new Set(
+      (listed.length > 0 ? listed.map((row) => row.issue) : catalog.map((article) => article.issue)).filter(
+        (value) => Number.isInteger(value) && value > 0,
+      ),
+    ),
+  ].sort((a, b) => a - b);
+  const olderIssue = [...numbers].reverse().find((value) => value < issue) ?? null;
+  const newerIssue = numbers.find((value) => value > issue) ?? null;
+
   const articles = catalog
     .filter((article) => article.issue === issue)
     .sort((a, b) => a.page_start - b.page_start)
@@ -114,6 +125,8 @@ export default async function IssuePage({
         sections={sectionsForIssue(catalog.filter((article) => article.issue === issue))}
         cardStyle={issueCardStyle(accentFor(megillah.issue, megillah.accentColor)) as React.CSSProperties}
         coverDate={release ? release.toISOString() : null}
+        newerIssue={newerIssue}
+        olderIssue={olderIssue}
       />
     </SiteShell>
   );

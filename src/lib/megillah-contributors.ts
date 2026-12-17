@@ -1,4 +1,5 @@
 import { issueYear } from "./megillah-public";
+import { legibleSnippet } from "./snippet-legibility";
 import { clipByline, fold, isCleanByline, looseKey, slugify } from "./megillah-text";
 
 export type AuthorMerge = { canonical: string; aliases: string[] };
@@ -74,7 +75,7 @@ export function contributorsFromCatalog(
         issue: article.issue,
         issueDate: article.date,
         page: article.page_start,
-        snippet: article.summary,
+        snippet: legibleSnippet(article.summary),
         topics: (article.topics ?? "").split(";").map((topic) => topic.trim()).filter(Boolean),
       });
     }

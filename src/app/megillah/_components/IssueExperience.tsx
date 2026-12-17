@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { SUBJECT_TAGS, type Mention } from "~/lib/megillah-public";
@@ -39,6 +39,8 @@ export default function IssueExperience({
   sections,
   cardStyle,
   coverDate,
+  newerIssue,
+  olderIssue,
 }: {
   issue: number;
   dateLabel: string;
@@ -54,14 +56,79 @@ export default function IssueExperience({
   sections: IssueSectionGroup[];
   cardStyle: CSSProperties;
   coverDate: string | null;
+  /** Next higher issue number. The left arrow and a left swipe open it. */
+  newerIssue: number | null;
+  /** Next lower issue number. The right arrow and a right swipe open it. */
+  olderIssue: number | null;
 }) {
   const router = useRouter();
+  const articleRef = useRef<HTMLElement>(null);
   const visibleArticles = articles.filter((article) => article.title.trim().length > 0);
   const { session, authFetch } = useMegillah();
   const [pageNote, setPageNote] = useState(initialPage);
 
+  useEffect(() => {
+    const root = articleRef.current;
+    if (!root) return;
+    let start: { x: number; y: number; skip: boolean } | null = null;
+    const onStart = (event: TouchEvent) => {
+      const touch = event.changedTouches[0];
+      if (!touch || event.touches.length > 1) return;
+      const target = event.target as HTMLElement | null;
+      start = {
+        x: touch.clientX,
+        y: touch.clientY,
+        skip: Boolean(target?.closest("#reader, [data-stage], a, button, input, textarea, select")),
+      };
+    };
+    const onEnd = (event: TouchEvent) => {
+      const from = start;
+      start = null;
+      if (!from || from.skip || event.touches.length > 0) return;
+      const touch = event.changedTouches[0];
+      if (!touch) return;
+      const dx = touch.clientX - from.x;
+      const dy = touch.clientY - from.y;
+      if (Math.abs(dx) < 72 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+      const target = dx < 0 ? newerIssue : olderIssue;
+      if (target != null) router.push(`/megillah/${target}`);
+    };
+    root.addEventListener("touchstart", onStart, { passive: true });
+    root.addEventListener("touchend", onEnd, { passive: true });
+    return () => {
+      root.removeEventListener("touchstart", onStart);
+      root.removeEventListener("touchend", onEnd);
+    };
+  }, [newerIssue, olderIssue, router]);
+
   return (
-    <article>
+    <article ref={articleRef}>
+      <nav aria-label="Adjacent issues" className="mb-6 flex items-center justify-between gap-3 font-sans text-sm">
+        {newerIssue != null ? (
+          <Link
+            href={`/megillah/${newerIssue}`}
+            className="inline-flex h-11 items-center gap-2 rounded-md border border-border px-3 hover:text-brand"
+            aria-label={`Newer issue, issue ${newerIssue}`}
+          >
+            <span aria-hidden="true">←</span>
+            <span>Issue {newerIssue}</span>
+          </Link>
+        ) : (
+          <span />
+        )}
+        {olderIssue != null ? (
+          <Link
+            href={`/megillah/${olderIssue}`}
+            className="inline-flex h-11 items-center gap-2 rounded-md border border-border px-3 hover:text-brand"
+            aria-label={`Older issue, issue ${olderIssue}`}
+          >
+            <span>Issue {olderIssue}</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+        ) : (
+          <span />
+        )}
+      </nav>
       <p className="eyebrow text-muted-foreground">
         <Link href="/megillah" className="hover:text-foreground">
           Megillah
