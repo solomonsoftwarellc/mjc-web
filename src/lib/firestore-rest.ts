@@ -89,12 +89,17 @@ export function documentIdFromName(name: string) {
   return decodeURIComponent(name.split("/").pop() ?? "");
 }
 
-export async function firestoreGet(collectionPath: string, id: string, idToken?: string) {
+export async function firestoreGet(
+  collectionPath: string,
+  id: string,
+  idToken?: string,
+  cache?: RequestCache,
+) {
   const url = withKey(
     `${BASE}/${collectionPath}/${encodeURIComponent(id)}`,
     idToken,
   );
-  const response = await fetch(url, { headers: authHeaders(idToken) });
+  const response = await fetch(url, { headers: authHeaders(idToken), cache });
   if (response.status === 404) return null;
   const body = (await parse(response)) as {
     name: string;
