@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { blurbFor, loadBundledBlurbs, loadIssueIndex } from "~/lib/megillah-data";
 import { loadLiveCatalog } from "~/lib/megillah-live";
 import { formatIssueDate, storageMediaUrl } from "~/lib/megillah-public";
-import { firestoreQuery } from "~/lib/firestore-rest";
+import { firestoreGet, firestoreQuery } from "~/lib/firestore-rest";
 import { getLikeCounts, getMegillah, listMegillahMeta } from "~/lib/megillahs";
 import SiteShell from "~/components/SiteShell";
 import IssueExperience from "../_components/IssueExperience";
@@ -62,11 +62,14 @@ export default async function IssuePage({
   const requested = Number(searchParams.page);
   const initialPage =
     Number.isInteger(requested) && requested > 0 ? requested : 1;
-  const [likes, blurbs, catalog] = await Promise.all([
+  const [likes, blurbs, catalog, views] = await Promise.all([
     getLikeCounts(),
     firestoreQuery({ collectionId: "megillahBlurbs" }).catch(() => []),
     loadLiveCatalog(),
+    firestoreGet("megillahViews", String(issue)).catch(() => null),
   ]);
+  const viewCount = Number(views?.data.count);
+  const shownViews = Number.isFinite(viewCount) && viewCount > 0 ? Math.floor(viewCount) : 0;
   const overrides = new Map<number, string>();
   for (const row of blurbs) {
     if (Number(row.id) === issue) overrides.set(issue, String(row.data.blurb ?? ""));
@@ -117,6 +120,7 @@ export default async function IssuePage({
         pdfUrl={megillah.pdfUrl}
         blurb={blurb}
         likeCount={likes.get(megillah.issue) ?? 0}
+        viewCount={shownViews}
         imagesReady={Boolean(index?.images)}
         pageCount={index?.pageCount ?? 0}
         initialPage={initialPage}

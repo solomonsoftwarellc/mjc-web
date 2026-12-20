@@ -25,6 +25,7 @@ export default async function AllIssuesPage() {
       date: issue.releaseDate,
       thumbnailUrl: issue.thumbnailUrl,
       accent: issue.accent,
+      viewCount: issue.viewCount,
     })),
   }));
   const list = labels.map((label) => (

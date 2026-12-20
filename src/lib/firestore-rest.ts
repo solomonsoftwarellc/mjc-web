@@ -200,6 +200,26 @@ export async function firestoreQuery(options: {
     }));
 }
 
+/** Add one to a counter. Creates the document when it does not exist yet. */
+export async function firestoreIncrement(collectionId: string, id: string, field: string) {
+  const url = withKey(`${BASE}:commit`);
+  const response = await fetch(url, {
+    method: "POST",
+    headers: authHeaders(),
+    body: JSON.stringify({
+      writes: [
+        {
+          transform: {
+            document: `projects/${PROJECT}/databases/(default)/documents/${collectionId}/${encodeURIComponent(id)}`,
+            fieldTransforms: [{ fieldPath: field, increment: { integerValue: "1" } }],
+          },
+        },
+      ],
+    }),
+  });
+  return parse(response);
+}
+
 /** Up to 500 writes. Used to seed the article catalog. */
 export async function firestoreCommit(
   writes: { collectionId: string; id: string; data: Record<string, unknown>; mask?: string[] }[],

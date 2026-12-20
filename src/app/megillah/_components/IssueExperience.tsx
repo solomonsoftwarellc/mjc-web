@@ -12,6 +12,7 @@ import { useMegillah } from "./MegillahProviders";
 import TrackedPdfLink from "./TrackedPdfLink";
 import IssueCardBody from "./IssueCardBody";
 import { IssueCover } from "./MegillahItem/MegillahItem";
+import IssueViewTracker from "./IssueViewTracker";
 import type { IssueSectionGroup } from "~/lib/megillah-sections";
 import type { CSSProperties } from "react";
 
@@ -31,6 +32,7 @@ export default function IssueExperience({
   thumbnailUrl,
   pdfUrl,
   blurb,
+  viewCount,
   imagesReady,
   pageCount,
   initialPage,
@@ -48,6 +50,7 @@ export default function IssueExperience({
   pdfUrl: string | null;
   blurb: string | null;
   likeCount: number;
+  viewCount: number;
   imagesReady: boolean;
   pageCount: number;
   initialPage: number;
@@ -142,6 +145,9 @@ export default function IssueExperience({
         <div className="flex-1">
           <h1 className="font-serif text-5xl">Issue {issue}</h1>
           <p className="mt-2 font-sans text-sm font-semibold tracking-wide text-muted-foreground">{dateLabel}</p>
+          <div className="mt-2 flex justify-center sm:justify-start">
+            <IssueViewTracker issue={issue} initial={viewCount} />
+          </div>
           {pdfUrl && (
             <div className="mt-4 flex flex-wrap items-center justify-center gap-4 sm:justify-start">
               <TrackedPdfLink href={pdfUrl} issue={issue} className="font-sans text-sm text-muted-foreground underline-offset-4 hover:underline">

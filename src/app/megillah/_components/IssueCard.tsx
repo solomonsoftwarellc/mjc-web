@@ -5,6 +5,7 @@ import { issueCardStyle } from "~/lib/megillah-accent";
 import IssueCardBody from "./IssueCardBody";
 import IssueCornerLabel from "./IssueCornerLabel";
 import { IssueCover } from "./MegillahItem/MegillahItem";
+import ViewCount from "./ViewCount";
 
 export default function IssueCard({
   issue,
@@ -28,6 +29,9 @@ export default function IssueCard({
           </Link>
         }
       />
+      <div className="mt-3 flex justify-end">
+        <ViewCount count={issue.viewCount} />
+      </div>
     </li>
   );
 }
