@@ -6,10 +6,12 @@ import { selectThrowbacks } from "~/lib/megillah-text";
 import { decadesByIssue } from "~/lib/megillah-public";
 import { firestoreQuery } from "~/lib/firestore-rest";
 import { getLikeCounts, getMegillahs, type ResolvedMegillah } from "~/lib/megillahs";
+import { loadViewCounts, viewCountOf } from "~/lib/megillah-views";
 
 export type ArchiveIssue = ResolvedMegillah & {
   blurb: string | null;
   likeCount: number;
+  viewCount: number;
   sections: IssueSectionGroup[];
   accent: string;
 };
@@ -17,10 +19,11 @@ export type ArchiveIssue = ResolvedMegillah & {
 const DECADE_ORDER = ["2020s", "2010s", "2000s", "1990s", "1980s", "Undated"];
 
 export async function loadArchive() {
-  const [megillahs, likes, blurbOverrides] = await Promise.all([
+  const [megillahs, likes, blurbOverrides, views] = await Promise.all([
     getMegillahs(),
     getLikeCounts(),
     firestoreQuery({ collectionId: "megillahBlurbs" }).catch(() => []),
+    loadViewCounts().catch(() => ({})),
   ]);
   const overrides = new Map<number, string>();
   for (const row of blurbOverrides) {
@@ -35,6 +38,7 @@ export async function loadArchive() {
       ? (overrides.get(megillah.issue)?.trim() ? overrides.get(megillah.issue)?.trim() ?? null : null)
       : (blurbFor(megillah.issue) ?? bundled.get(megillah.issue)?.trim() ?? null),
     likeCount: likes.get(megillah.issue) ?? 0,
+    viewCount: viewCountOf(views, megillah.issue),
     sections: sectionsForIssue(catalog.filter((article) => article.issue === megillah.issue)),
     accent: accentFor(megillah.issue, megillah.accentColor),
   }));

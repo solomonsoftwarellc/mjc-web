@@ -6,6 +6,7 @@ import type { CSSProperties } from "react";
 import { decadeSlug } from "~/lib/megillah-public";
 import { issueCardStyle } from "~/lib/megillah-accent";
 import DecadeBar from "../../_components/DecadeBar";
+import ViewCount from "../../_components/ViewCount";
 
 const STORAGE_KEY = "megillah-issues-view";
 
@@ -15,6 +16,7 @@ export type GridIssue = {
   date: Date | string | null;
   thumbnailUrl: string | null;
   accent: string;
+  viewCount: number;
 };
 
 export default function AllIssuesView({
@@ -67,9 +69,9 @@ export default function AllIssuesView({
               <li
                 key={issue.id}
                 id={index === 0 ? `decade-${decadeSlug(group.label)}-grid` : undefined}
-                className="scroll-mt-28"
+                className="flex h-full scroll-mt-28 flex-col"
               >
-                <Link href={`/megillah/${issue.issue}`} className="block">
+                <Link href={`/megillah/${issue.issue}`} className="flex h-full flex-col">
                   <span className="block aspect-[3/4] w-full border border-black/10 bg-[#f6f1e6]">
                     {issue.thumbnailUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
@@ -83,6 +85,9 @@ export default function AllIssuesView({
                     )}
                   </span>
                   <GridCaption issue={issue.issue} date={issue.date} accent={issue.accent} />
+                  <span className="mt-1.5 flex h-5 w-full items-center justify-end">
+                    <ViewCount count={issue.viewCount} />
+                  </span>
                 </Link>
               </li>
             )),

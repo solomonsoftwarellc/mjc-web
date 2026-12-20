@@ -5,6 +5,7 @@ import { issueCardStyle } from "~/lib/megillah-accent";
 import IssueCardBody from "./IssueCardBody";
 import IssueCornerLabel from "./IssueCornerLabel";
 import { IssueCover } from "./MegillahItem/MegillahItem";
+import ViewCount from "./ViewCount";
 
 export default function FeaturedIssue({ issue }: { issue: ArchiveIssue }) {
   return (
@@ -35,6 +36,9 @@ export default function FeaturedIssue({ issue }: { issue: ArchiveIssue }) {
           </div>
         }
       />
+      <div className="mt-3 flex justify-end">
+        <ViewCount count={issue.viewCount} />
+      </div>
     </article>
   );
 }
