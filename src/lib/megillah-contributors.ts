@@ -33,12 +33,28 @@ export type BylineRow = ContributorArticle & { author: string };
  * and the surname both match. Different first names stay separate, even
  * when the surname is the same.
  */
-export function canonicalName(name: string, merges: AuthorMerge[] = []): string {
-  const folded = fold(name);
+const mergeMaps = new WeakMap<AuthorMerge[], Map<string, string>>();
+
+/** First matching merge wins, same as scanning the merge list in order. */
+function mergeMap(merges: AuthorMerge[]): Map<string, string> {
+  const cached = mergeMaps.get(merges);
+  if (cached) return cached;
+  const map = new Map<string, string>();
   for (const merge of merges) {
-    if (fold(merge.canonical) === folded || merge.aliases.some((alias) => fold(alias) === folded)) return merge.canonical;
+    const canonical = fold(merge.canonical);
+    if (canonical && !map.has(canonical)) map.set(canonical, merge.canonical);
+    for (const alias of merge.aliases) {
+      const folded = fold(alias);
+      if (folded && !map.has(folded)) map.set(folded, merge.canonical);
+    }
   }
-  return name;
+  mergeMaps.set(merges, map);
+  return map;
+}
+
+export function canonicalName(name: string, merges: AuthorMerge[] = []): string {
+  if (merges.length === 0) return name;
+  return mergeMap(merges).get(fold(name)) ?? name;
 }
 
 export function mergeAliasLists(file: AuthorMerge[], extra: { alias: string; canonical: string }[]): AuthorMerge[] {

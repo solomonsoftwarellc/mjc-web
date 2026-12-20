@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { maidenRecords } from "~/lib/megillah-data";
-import { loadLiveAuthorAliases, loadLiveCatalog, loadLiveTopics } from "~/lib/megillah-live";
-import { contributorsFromCatalog, withRecordedNames } from "~/lib/megillah-contributors";
+import { loadContributorIndex, loadLiveAuthorAliases, loadLiveTopics } from "~/lib/megillah-live";
+import { withRecordedNames } from "~/lib/megillah-contributors";
 import { firestoreQuery } from "~/lib/firestore-rest";
 import SiteShell from "~/components/SiteShell";
 import { MegillahHeading } from "../_components/MegillahNav";
@@ -15,8 +15,8 @@ export const metadata: Metadata = {
 };
 
 export default async function ContributorsPage() {
-  const [catalog, topics, profiles, merges] = await Promise.all([
-    loadLiveCatalog(),
+  const [peopleIndex, topics, profiles, merges] = await Promise.all([
+    loadContributorIndex(),
     loadLiveTopics(),
     firestoreQuery({ collectionId: "contributors", limit: 500 }).catch(() => []),
     loadLiveAuthorAliases(),
@@ -28,7 +28,7 @@ export default async function ContributorsPage() {
   const maidens = maidenRecords(
     profiles.map((profile) => ({ slug: profile.id, maidenName: typeof profile.data.maidenName === "string" ? profile.data.maidenName : "" })),
   );
-  const people = withRecordedNames(contributorsFromCatalog(catalog, merges), merges, maidens).map((person) => {
+  const people = withRecordedNames(peopleIndex, merges, maidens).map((person) => {
     const counts = new Map<string, number>();
     for (const article of person.articles) {
       for (const slug of article.topics) counts.set(slug, (counts.get(slug) ?? 0) + 1);

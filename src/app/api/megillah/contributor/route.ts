@@ -31,7 +31,10 @@ export async function POST(request: Request) {
         admin.token,
       );
       revalidateTag("megillah-catalog");
+      revalidateTag("megillah-aliases");
+      revalidateTag("megillah-contributors");
       revalidatePath("/megillah/contributors");
+      revalidatePath("/megillah/contributors/[slug]", "page");
       revalidatePath("/admin/contributors");
       return json({ ok: true });
     }
@@ -67,6 +70,8 @@ export async function POST(request: Request) {
         );
       }
       revalidateTag("megillah-catalog");
+      revalidateTag("megillah-aliases");
+      revalidateTag("megillah-contributors");
       revalidatePath("/megillah/contributors");
       revalidatePath(`/megillah/contributors/${slug}`);
       revalidatePath("/admin/contributors");
@@ -96,6 +101,8 @@ export async function POST(request: Request) {
       admin.token,
     );
     revalidateTag("megillah-catalog");
+    revalidateTag("megillah-contributors");
+    revalidatePath("/megillah/contributors");
     revalidatePath(`/megillah/contributors/${slug}`);
     revalidatePath("/admin/contributors");
     return json({ ok: true });

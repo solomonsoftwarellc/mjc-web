@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { maidenRecords } from "~/lib/megillah-data";
-import { loadLiveAuthorAliases, loadLiveCatalog, loadLiveTopics } from "~/lib/megillah-live";
-import { contributorsFromCatalog, displayNameForSlug, neeLabel, withRecordedNames, yearsActiveLabel } from "~/lib/megillah-contributors";
+import { loadContributorIndex, loadLiveAuthorAliases, loadLiveTopics } from "~/lib/megillah-live";
+import { displayNameForSlug, neeLabel, withRecordedNames, yearsActiveLabel } from "~/lib/megillah-contributors";
 import { formatIssueDate, pageImageUrl } from "~/lib/megillah-public";
 import { firestoreGet } from "~/lib/firestore-rest";
 import SiteShell from "~/components/SiteShell";
@@ -11,21 +11,27 @@ import MegillahNav from "../../_components/MegillahNav";
 import ContributorEditor, { Portrait } from "../../_components/ContributorEditor";
 
 export const revalidate = 60;
+export const dynamicParams = true;
 
 type Params = { slug: string };
 
+export async function generateStaticParams() {
+  const people = await loadContributorIndex().catch(() => []);
+  return people.map((person) => ({ slug: person.slug }));
+}
+
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
-  const person = contributorsFromCatalog(await loadLiveCatalog(), await loadLiveAuthorAliases()).find((item) => item.slug === params.slug);
+  const person = (await loadContributorIndex()).find((item) => item.slug === params.slug);
   return { title: person?.name ?? "Contributor" };
 }
 
 export default async function ContributorPage({ params }: { params: Params }) {
-  const [catalog, topics, merges] = await Promise.all([loadLiveCatalog(), loadLiveTopics(), loadLiveAuthorAliases()]);
+  const [people, topics, merges] = await Promise.all([loadContributorIndex(), loadLiveTopics(), loadLiveAuthorAliases()]);
   const profile = await firestoreGet("contributors", params.slug).catch(() => null);
   const maidenName = maidenRecords([
     { slug: params.slug, maidenName: typeof profile?.data.maidenName === "string" ? profile.data.maidenName : "" },
   ]).find((row) => row.slug === params.slug)?.maidenName ?? "";
-  const person = withRecordedNames(contributorsFromCatalog(catalog, merges), merges, [{ slug: params.slug, maidenName }]).find((item) => item.slug === params.slug);
+  const person = withRecordedNames(people, merges, [{ slug: params.slug, maidenName }]).find((item) => item.slug === params.slug);
   if (!person) notFound();
   const storedName = typeof profile?.data.displayName === "string" && profile.data.displayName ? profile.data.displayName : person.name;
   const displayName = displayNameForSlug(person.slug, storedName);

@@ -116,7 +116,7 @@ export const loadLiveTopics = unstable_cache(readTopics, ["megillah-topics-v1"],
   tags: ["megillah-topics"],
 });
 
-export async function loadLiveAuthorAliases(): Promise<AuthorMerge[]> {
+async function readAuthorAliases(): Promise<AuthorMerge[]> {
   const extra = await firestoreQuery({ collectionId: "authorAliases", limit: 200 }).catch(() => []);
   return mergeAliasLists(
     loadAuthorAliases(),
@@ -126,3 +126,20 @@ export async function loadLiveAuthorAliases(): Promise<AuthorMerge[]> {
     })),
   );
 }
+
+export const loadLiveAuthorAliases = unstable_cache(readAuthorAliases, ["megillah-aliases-v1"], {
+  revalidate: 60,
+  tags: ["megillah-aliases", "megillah-catalog"],
+});
+
+async function readContributorIndex() {
+  const [catalog, merges] = await Promise.all([loadLiveCatalog(), loadLiveAuthorAliases()]);
+  const { contributorsFromCatalog } = await import("./megillah-contributors");
+  return contributorsFromCatalog(catalog, merges);
+}
+
+/** Grouped bylines for contributor pages. Cached so each profile does not regroup the catalog. */
+export const loadContributorIndex = unstable_cache(readContributorIndex, ["megillah-contributors-v1"], {
+  revalidate: 60,
+  tags: ["megillah-contributors", "megillah-catalog", "megillah-aliases"],
+});
