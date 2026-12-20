@@ -20,14 +20,15 @@ export async function POST(request: Request) {
   const issue = issueNumber(body?.issue);
   if (!issue) return Response.json({ error: "Missing issue." }, { status: 400 });
   try {
-    const megillah = await firestoreGet("megillahs", String(issue));
+    const megillah = await firestoreGet("megillahs", String(issue), undefined, "no-store");
     if (!megillah) return Response.json({ error: "Unknown issue." }, { status: 404 });
     await firestoreIncrement("megillahViews", String(issue), "count");
-    const saved = await firestoreGet("megillahViews", String(issue));
+    const saved = await firestoreGet("megillahViews", String(issue), undefined, "no-store");
     const count = Number(saved?.data.count);
     revalidateTag("megillah-views");
     revalidatePath("/megillah");
     revalidatePath("/megillah/issues");
+    revalidatePath(`/megillah/${issue}`);
     return Response.json({ counted: true, count: Number.isFinite(count) ? count : null });
   } catch (error) {
     console.error(error);

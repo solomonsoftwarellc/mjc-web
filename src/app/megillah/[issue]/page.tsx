@@ -66,7 +66,7 @@ export default async function IssuePage({
     getLikeCounts(),
     firestoreQuery({ collectionId: "megillahBlurbs" }).catch(() => []),
     loadLiveCatalog(),
-    firestoreGet("megillahViews", String(issue)).catch(() => null),
+    firestoreGet("megillahViews", String(issue), undefined, "no-store").catch(() => null),
   ]);
   const viewCount = Number(views?.data.count);
   const shownViews = Number.isFinite(viewCount) && viewCount > 0 ? Math.floor(viewCount) : 0;
