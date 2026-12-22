@@ -12,10 +12,12 @@ export const dynamic = "force-dynamic";
 function refresh() {
   revalidateTag("megillah-catalog");
   revalidateTag("megillah-topics");
+  revalidateTag("megillah-contributors");
   revalidatePath("/megillah");
   revalidatePath("/megillah/topics");
   revalidatePath("/megillah/sections");
   revalidatePath("/megillah/contributors");
+  revalidatePath("/megillah/contributors/[slug]", "page");
   revalidatePath("/admin/articles");
 }
 
