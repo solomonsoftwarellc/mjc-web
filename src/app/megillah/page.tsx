@@ -26,7 +26,7 @@ export default async function MegillahPage() {
     <SiteShell archive>
       <MegillahHeading
         title="Megillah"
-        lede="The magazine of our community, in photographs and words."
+        lede="The flagship magazine of the Mashadi Jewish Community."
       />
       <SearchBox className="mt-6" />
       {latest ? (
