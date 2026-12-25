@@ -3,7 +3,7 @@ import { FinishSignIn } from "../_components/MegillahProviders";
 
 export default function FinishSignInPage() {
   return (
-    <SiteShell>
+    <SiteShell archive>
       <FinishSignIn />
     </SiteShell>
   );

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Logo from "~/components/Logo";
+import MegillahNav from "~/app/megillah/_components/MegillahNav";
 
 export function SiteFooter() {
   return (
@@ -36,17 +37,7 @@ export default function SiteShell({
 
   return (
     <div className="megillah-paper flex min-h-screen flex-col">
-      <header className="bg-primary text-primary-foreground">
-        <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-4">
-          <Link href="/" aria-label="mashadi.io home">
-            <Logo className="text-3xl text-primary-foreground" />
-          </Link>
-          <Link href="/" className="eyebrow py-2 text-primary-foreground/80 hover:text-white">
-            Home
-          </Link>
-        </div>
-        <div className="h-1 bg-brand" aria-hidden="true" />
-      </header>
+      <MegillahNav />
       <main className="mx-auto w-full max-w-5xl flex-1 px-6 pb-16">{children}</main>
       <footer className="eyebrow border-t border-[#d9d2c3] px-6 py-8 text-center text-muted-foreground">
         mashadi.io

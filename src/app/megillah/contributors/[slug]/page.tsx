@@ -7,7 +7,6 @@ import { displayNameForSlug, neeLabel, withRecordedNames, yearsActiveLabel } fro
 import { formatIssueDate, pageImageUrl } from "~/lib/megillah-public";
 import { firestoreGet } from "~/lib/firestore-rest";
 import SiteShell from "~/components/SiteShell";
-import MegillahNav from "../../_components/MegillahNav";
 import ContributorEditor, { Portrait } from "../../_components/ContributorEditor";
 
 export const revalidate = 60;
@@ -51,10 +50,7 @@ export default async function ContributorPage({ params }: { params: Params }) {
 
   return (
     <SiteShell archive>
-      <header className="pt-2 sm:pt-4">
-        <p className="eyebrow text-muted-foreground">Mashadi Youth Committee</p>
-        <MegillahNav />
-      </header>
+      <p className="eyebrow mt-6 text-muted-foreground">Mashadi Youth Committee</p>
       <section className="megillah-card mt-6">
         <div className="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:p-8">
           <Portrait name={displayName} photoPath={photoPath} className="h-24 w-24 text-3xl" />
